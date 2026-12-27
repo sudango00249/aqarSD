@@ -72,6 +72,7 @@ async function home(){
   app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1>عقار السودان</h1><small>بيع وإيجار الشقق والبيوت والأراضي والمزارع</small></div></div>
   <div class="actions"><button class="main" onclick="${user?'newAd()':'login()'}">+ أضف إعلان</button>
   ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button>':''}
+  ${user?'<button onclick="payPage()">دفع السعي</button>':''}
   <button onclick="${user?'logout()':'login()'}">${user?'خروج':'دخول'}</button></div></header>`+
   `<div class="cats">${[['','الكل'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>
   ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
@@ -107,7 +108,8 @@ async function openAdmin(){
   const info=a=>`<b>${esc(a.title)}</b>${a.deleted?' (حذفه المعلن)':''}<br>${esc(a.type)} لل${esc(a.purpose)}، ${esc(a.city)}، ${money(a.price)}<br>المعلن: <bdi dir="ltr">${esc(a.phone)}</bdi><br>`;
   const waiting=a=>!a.approved&&!a.rejected&&!a.deleted;
   const done=a=>a.status==='تم البيع'||a.status==='تم التأجير';
-  app.innerHTML=`${back}<h2>منتظرة المراجعة</h2>`+
+  const bank=await getBank();
+  app.innerHTML=`${back}<h2>حساب استلام السعي</h2><form onsubmit="saveBank(event)"><label>اسم البنك ورقم الحساب واسم صاحبه<textarea name="bank" rows="3">${esc(bank)}</textarea></label><button class="main">حفظ</button></form><h2>منتظرة المراجعة</h2>`+
   (ads.filter(waiting).map(a=>`<p>${info(a)}<button onclick="show(${a.id})">التفاصيل</button> <button class="main" onclick="reviewAd(${a.id},true)">موافقة</button> <button onclick="reviewAd(${a.id},false)">رفض</button></p>`).join('')||'<p>ما في إعلانات منتظرة.</p>')+
   '<h2>السعي</h2>'+
   (ads.filter(done).map(a=>`<p>${info(a)}${esc(a.status)}، السعي: <span class="price">${money(Math.round(a.price/100))}</span> ${paid.has(a.id)?'تم التحصيل':`<button onclick="markPaid(${a.id})">تم التحصيل</button>`}</p>`).join('')||'<p>ما في عقارات تم بيعها أو تأجيرها.</p>');
@@ -123,6 +125,28 @@ async function markPaid(id){
   const {error}=await sb.from('commissions').insert({listing_id:id,amount:Math.round(a.price/100)});
   if(error)return alert(error.message);
   openAdmin();
+}
+
+async function getBank(){const {data}=await sb.from('settings').select('bank').single();return data?.bank||''}
+async function payPage(value=''){
+  const bank=await getBank();
+  app.innerHTML=`${back}<h2>دفع السعي (1%)</h2><form onsubmit="return false">
+  <label>قيمة البيع أو الشراء بالجنيه<input type="number" min="0" inputmode="numeric" value="${esc(value)}" oninput="calc(this.value)"></label>
+  <label>مبلغ السعي<input id="fee" readonly></label></form>
+  <h2>رقم الحساب البنكي</h2>`+
+  (bank?`<p><b style="white-space:pre-line">${esc(bank)}</b></p><button id="copy" onclick="copyBank()">نسخ</button><p><small>اتأكد من اسم صاحب الحساب قبل التحويل، واحتفظ بإشعار التحويل.</small></p>`:'<p>لسه ما تمت إضافة رقم الحساب.</p>');
+  calc(value);
+}
+function calc(v){document.getElementById('fee').value=v>0?money(Math.round(v/100)):''}
+async function copyBank(){
+  try{await navigator.clipboard.writeText(await getBank());document.getElementById('copy').textContent='تم النسخ'}
+  catch(e){alert('ما قدرت أنسخ، اكتب الرقم يدوي')}
+}
+async function saveBank(e){
+  e.preventDefault();
+  const {data,error}=await sb.from('settings').update({bank:e.target.bank.value.trim()}).eq('id',1).select();
+  if(error||!data.length)return alert('ما اتحفظ: '+(error?.message||'غير مسموح'));
+  alert('تم الحفظ');
 }
 
 function login(){
@@ -200,7 +224,9 @@ function show(id){
 async function setStatus(id,status){
   const {error}=await sb.from('listings').update({status}).eq('id',id);
   if(error)return alert(error.message);
-  await home();show(id);
+  await home();
+  if(status.startsWith('تم'))return payPage(ads.find(a=>a.id===id)?.price);
+  show(id);
 }
 
 sb.auth.getSession().then(({data})=>{user=data.session?.user??null;home()});
