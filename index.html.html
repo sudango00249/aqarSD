@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عقار السودان</title>
+<style>
+:root{color-scheme:light dark;--nile:#0b7580;--gold:#b97f0c}
+body{max-width:720px;margin:auto;padding:16px;font:16px/1.7 Tahoma,sans-serif}
+h1{color:var(--nile)}button,input,select,textarea{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #8888}
+button{cursor:pointer}.main{background:var(--nile);color:#fff}
+label{display:block;margin:10px 0}label input,label select,label textarea{display:block;width:100%;box-sizing:border-box}
+.ad{display:block;width:100%;text-align:right;margin:10px 0;border-right:6px solid var(--nile)}
+img{max-width:100%;border-radius:8px;margin:4px 0}.ad img{display:block;max-height:180px}
+.price{color:var(--gold);font-weight:bold}[aria-pressed=true]{background:var(--nile);color:#fff}
+</style>
+</head>
+<body>
+<div id="app">جاري التحميل...</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const URL_='https://cvtruiabfczaeuowwbkr.supabase.co';
+// المفتاح العام فقط. لا تضع هنا مفتاح secret أو service_role أبداً
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN2dHJ1aWFiZmN6YWV1b3d3YmtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODY2MzQsImV4cCI6MjExMzg2MjYzNH0.O1hnTvpXS-PiT3Hjtw_y2g0HcWSuYCfsjsz8oo0wdao';
+const app=document.getElementById('app');
+const TYPES={'شقة':['غرف النوم','الحمامات','الدور'],'بيت':['غرف النوم','الحمامات','عدد الأدوار'],'أرض':['الأبعاد','نوع الملكية','الاستخدام'],'مزرعة':['مصدر المياه','الكهرباء','المحاصيل']};
+const sb=supabase.createClient(URL_,KEY);
+let user=null,ads=[],type='شقة';
+const filters={type:'',purpose:'',city:'',max:''};
+const pick=(a,v)=>a.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=n=>Number(n).toLocaleString('en')+' ج.س';
+const options=a=>a.map(o=>`<option>${o}</option>`).join('');
+const img=p=>`<img src="${esc(sb.storage.from('photos').getPublicUrl(p).data.publicUrl)}" alt="صورة العقار" loading="lazy">`;
+// تصغير الصورة قبل الرفع عشان الإنترنت الضعيف
+async function shrink(file){
+  const b=await createImageBitmap(file),k=Math.min(1,1280/Math.max(b.width,b.height));
+  const c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;
+  c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.75));
+}
+const back='<button onclick="home()">رجوع</button>';
+
+async function home(){
+  const res=await sb.from('listings').select('*').order('id',{ascending:false});
+  if(res.error){app.textContent='خطأ: '+res.error.message;return}
+  ads=res.data;
+  const isAdmin=user?(await sb.rpc('is_admin')).data===true:false;
+  app.innerHTML=`<h1>عقار السودان</h1>
+  ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button>':''}
+  <button class="main" onclick="${user?'newAd()':'login()'}">أضف إعلان</button>
+  <button onclick="${user?'logout()':'login()'}">${user?'خروج':'دخول'}</button>`+
+  `<div>
+  <select aria-label="نوع العقار" onchange="filters.type=this.value;showList()"><option value="">كل الأنواع</option>${pick(Object.keys(TYPES),filters.type)}</select>
+  <select aria-label="الغرض" onchange="filters.purpose=this.value;showList()"><option value="">بيع وإيجار</option>${pick(['بيع','إيجار'],filters.purpose)}</select>
+  <input aria-label="المدينة أو الحي" placeholder="المدينة أو الحي" value="${esc(filters.city)}" oninput="filters.city=this.value.trim();showList()">
+  <input aria-label="أعلى سعر" type="number" placeholder="أعلى سعر" value="${esc(filters.max)}" oninput="filters.max=this.value;showList()">
+  </div><div id="list"></div>`;
+  showList();
+}
+function showList(){
+  const f=filters;
+  // المباع والمؤجر ما يظهر في البحث، إلا لصاحبه
+  const found=ads.filter(a=>(!f.type||a.type===f.type)&&(!f.purpose||a.purpose===f.purpose)&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
+  document.getElementById('list').innerHTML=found.map(a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):''}<b>${esc(a.title)}</b><br><span class="price">${money(a.price)}</span><br>${esc(a.type)} لل${esc(a.purpose)}، ${esc(a.city)}، ${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</button>`).join('')||'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>';
+}
+
+async function openAdmin(){
+  const [l,c]=await Promise.all([sb.from('listings').select('*').order('id'),sb.from('commissions').select('*')]);
+  if(l.error||c.error)return alert((l.error||c.error).message);
+  ads=l.data;
+  const paid=new Set(c.data.map(x=>x.listing_id));
+  const info=a=>`<b>${esc(a.title)}</b><br>${esc(a.type)} لل${esc(a.purpose)}، ${esc(a.city)}، ${money(a.price)}<br>المعلن: <bdi dir="ltr">${esc(a.phone)}</bdi><br>`;
+  const waiting=a=>!a.approved&&!a.rejected;
+  const done=a=>a.status==='تم البيع'||a.status==='تم التأجير';
+  app.innerHTML=`${back}<h2>منتظرة المراجعة</h2>`+
+  (ads.filter(waiting).map(a=>`<p>${info(a)}<button onclick="show(${a.id})">التفاصيل</button> <button class="main" onclick="reviewAd(${a.id},true)">موافقة</button> <button onclick="reviewAd(${a.id},false)">رفض</button></p>`).join('')||'<p>ما في إعلانات منتظرة.</p>')+
+  '<h2>السعي</h2>'+
+  (ads.filter(done).map(a=>`<p>${info(a)}${esc(a.status)}، السعي: <span class="price">${money(Math.round(a.price/100))}</span> ${paid.has(a.id)?'تم التحصيل':`<button onclick="markPaid(${a.id})">تم التحصيل</button>`}</p>`).join('')||'<p>ما في عقارات تم بيعها أو تأجيرها.</p>');
+}
+async function reviewAd(listing,ok){
+  const {error}=await sb.rpc('review_listing',{listing,ok});
+  if(error)return alert(error.message);
+  openAdmin();
+}
+async function markPaid(id){
+  const a=ads.find(a=>a.id===id);
+  if(!confirm('تأكيد استلام السعي؟'))return;
+  const {error}=await sb.from('commissions').insert({listing_id:id,amount:Math.round(a.price/100)});
+  if(error)return alert(error.message);
+  openAdmin();
+}
+
+function login(){
+  app.innerHTML=`${back}<h2>الدخول</h2><form onsubmit="auth(event)">
+  <label>الإيميل<input name="email" type="email" required></label>
+  <label>كلمة السر<input name="password" type="password" minlength="6" required></label>
+  <button class="main" value="in">دخول</button> <button value="up">حساب جديد</button></form>`;
+}
+async function auth(e){
+  e.preventDefault();
+  const c=Object.fromEntries(new FormData(e.target));
+  const {data,error}=e.submitter.value==='up'?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);
+  if(error)return alert(error.message);
+  if(!data.session)return alert('أوقف خيار Confirm email في Supabase ثم جرّب بإيميل جديد');
+  user=data.session.user;home();
+}
+async function logout(){await sb.auth.signOut();user=null;home()}
+
+function newAd(){
+  app.innerHTML=`${back}<h2>إعلان جديد</h2><form onsubmit="publish(event)">
+  <label>نوع العقار<select name="type" onchange="setType(this.value)">${options(Object.keys(TYPES))}</select></label>
+  <label>الغرض<select name="purpose">${options(['بيع','إيجار'])}</select></label>
+  <label>عنوان الإعلان<input name="title" required></label>
+  <label>المدينة والحي<input name="city" required></label>
+  <label>المساحة بالمتر المربع<input name="area" type="number" min="1" required></label>
+  <label>السعر بالجنيه<input name="price" type="number" min="1" required></label>
+  <label>رقم التواصل<input name="phone" type="tel" required></label>
+  <div id="extra"></div>
+  <label>صور العقار (من 1 إلى 6)<input name="pics" type="file" accept="image/*" multiple required></label>
+  <label>وصف ومواصفات<textarea name="description"></textarea></label>
+  <label><input name="oath" type="checkbox" required style="display:inline;width:auto"> أقسم بالله العظيم أن أدفع 1% من قيمة البيع أو الإيجار سعياً لتطبيق عقار السودان، إذا تم البيع أو التأجير.</label>
+  <button class="main">أوافق وأنشر</button></form>`;
+  setType('شقة');
+}
+function setType(t){type=t;document.getElementById('extra').innerHTML=TYPES[t].map((k,i)=>`<label>${k}<input name="x${i}" required></label>`).join('')}
+async function publish(e){
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(e.target));
+  const details=Object.fromEntries(TYPES[type].map((k,i)=>[k,f['x'+i]]));
+  const {type:t,purpose,title,city,area,price,phone,description}=f;
+  const files=[...e.target.pics.files];
+  if(files.length>6)return alert('أقصى عدد 6 صور');
+  const btn=e.target.querySelector('.main');btn.disabled=true;btn.textContent='جاري رفع الصور...';
+  const fail=m=>{btn.disabled=false;btn.textContent='أوافق وأنشر';alert(m)};
+  const photos=[];
+  try{for(const file of files){
+    const path=`${user.id}/${crypto.randomUUID()}.jpg`;
+    const up=await sb.storage.from('photos').upload(path,await shrink(file),{contentType:'image/jpeg'});
+    if(up.error)throw up.error;
+    photos.push(path);
+  }}catch(err){return fail('تعذر رفع الصورة: '+err.message)}
+  const {error}=await sb.from('listings').insert({photos,type:t,purpose,title,city,area,price,phone,description,details,oath_accepted:true});
+  if(error)return fail(error.message);
+  alert('وصل إعلانك، وبيظهر للناس بعد موافقة الإدارة');home();
+}
+
+function show(id){
+  const a=ads.find(a=>a.id===id);
+  const done=a.purpose==='بيع'?'تم البيع':'تم التأجير';
+  app.innerHTML=`${back}<h2>${esc(a.title)}</h2>${(a.photos||[]).map(img).join('')}<p class="price">${money(a.price)}</p>
+  <p>${esc(a.type)} لل${esc(a.purpose)} في ${esc(a.city)}<br>المساحة: ${esc(a.area)} م²<br>
+  ${Object.entries(a.details).map(([k,v])=>esc(k)+': '+esc(v)).join('<br>')}</p>
+  <p>${esc(a.description)}</p><p>للتواصل: <bdi dir="ltr">${esc(a.phone)}</bdi></p>
+  <p>الحالة: ${esc(a.status)}</p>
+  <p><small>لا تدفع قبل التحقق من شهادة البحث في مكتب تسجيلات الأراضي.</small></p>`+
+  (user&&user.id===a.owner?['متاح','محجوز',done].map(s=>`<button aria-pressed="${a.status===s}" onclick="setStatus(${id},'${s}')">${s}</button> `).join(''):'');
+}
+async function setStatus(id,status){
+  const {error}=await sb.from('listings').update({status}).eq('id',id);
+  if(error)return alert(error.message);
+  await home();show(id);
+}
+
+sb.auth.getSession().then(({data})=>{user=data.session?.user??null;home()});
+</script>
+</body>
+</html>
