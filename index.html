@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
-<title>عقار السودان</title>
+<title>سودان دار</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0f7a3a">
@@ -69,7 +69,7 @@ async function home(){
   if(res.error){app.textContent='خطأ: '+res.error.message;return}
   ads=res.data;
   const isAdmin=user?(await sb.rpc('is_admin')).data===true:false;
-  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1>عقار السودان</h1><small>بيع وإيجار الشقق والبيوت والأراضي والمزارع</small></div></div>
+  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1>سودان دار</h1><small>بيع وإيجار الشقق والبيوت والأراضي والمزارع</small></div></div>
   <div class="actions"><button class="main" onclick="${user?'newAd()':'login()'}">+ أضف إعلان</button>
   ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button>':''}
   ${user?'<button onclick="payPage()">دفع السعي</button>':''}
@@ -218,7 +218,7 @@ function newAd(){
   <label>شهادة البحث (اختياري، تشوفها الإدارة فقط)<input name="deed" type="file" accept="image/jpeg,image/png,application/pdf"></label>
   <label>صور العقار (من 1 إلى 6)<input name="pics" type="file" accept="image/*" multiple required></label>
   <label>وصف ومواصفات<textarea name="description"></textarea></label>
-  <label><input name="oath" type="checkbox" required style="display:inline;width:auto"> أقسم بالله العظيم أن أدفع 1% من قيمة البيع أو الإيجار سعياً لتطبيق عقار السودان، إذا تم البيع أو التأجير.</label>
+  <label><input name="oath" type="checkbox" required style="display:inline;width:auto"> أقسم بالله العظيم أن أدفع 1% من قيمة البيع أو الإيجار سعياً لتطبيق سودان دار، إذا تم البيع أو التأجير.</label>
   <button class="main">أوافق وأنشر</button></form>`;
   setType('شقة');
 }
