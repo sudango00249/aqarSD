@@ -34,6 +34,8 @@ form{background:var(--card);border:1px solid var(--line);border-radius:18px;padd
 label{display:block;margin:10px 0}label input,label select,label textarea{display:block;width:100%}
 #app>p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .contact{display:flex;gap:8px;margin:10px 0}.contact a{flex:1;text-align:center;text-decoration:none}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:12px 0 0}.cats button{flex:1;white-space:nowrap;border-radius:99px}
+.search>select{grid-column:1/-1}.danger{color:#c62828;border-color:#c62828}.contact button{flex:1}
 </style>
 </head>
 <body>
@@ -47,7 +49,7 @@ const app=document.getElementById('app');
 const TYPES={'شقة':['غرف النوم','الحمامات','الدور'],'بيت':['غرف النوم','الحمامات','عدد الأدوار'],'أرض':['الأبعاد','نوع الملكية','الاستخدام'],'مزرعة':['مصدر المياه','الكهرباء','المحاصيل']};
 const sb=supabase.createClient(URL_,KEY);
 let user=null,ads=[],type='شقة';
-const filters={type:'',purpose:'',city:'',max:''};
+const filters={use:'',archive:false,type:'',purpose:'',city:'',max:''};
 const pick=(a,v)=>a.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const money=n=>Number(n).toLocaleString('en')+' ج.س';
@@ -71,18 +73,29 @@ async function home(){
   <div class="actions"><button class="main" onclick="${user?'newAd()':'login()'}">+ أضف إعلان</button>
   ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button>':''}
   <button onclick="${user?'logout()':'login()'}">${user?'خروج':'دخول'}</button></div></header>`+
-  `<div class="search">
-  <select aria-label="نوع العقار" onchange="filters.type=this.value;showList()"><option value="">كل الأنواع</option>${pick(Object.keys(TYPES),filters.type)}</select>
+  `<div class="cats">${[['','الكل'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>
+  ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
+  ${user?`<div class="cats"><button aria-pressed="${filters.archive}" onclick="toggleArchive()">أرشيفي</button></div>`:''}
+  <div class="search">
   <select aria-label="الغرض" onchange="filters.purpose=this.value;showList()"><option value="">بيع وإيجار</option>${pick(['بيع','إيجار'],filters.purpose)}</select>
   <input aria-label="المدينة أو الحي" placeholder="المدينة أو الحي" value="${esc(filters.city)}" oninput="filters.city=this.value.trim();showList()">
   <input aria-label="أعلى سعر" type="number" placeholder="أعلى سعر" value="${esc(filters.max)}" oninput="filters.max=this.value;showList()">
   </div><div id="list"></div>`;
   showList();
 }
+function setCat(v){filters.type=v;filters.use='';home()}
+function setUse(v){filters.use=v;home()}
+function toggleArchive(){filters.archive=!filters.archive;home()}
+async function manage(listing,action){
+  if(action==='delete'&&!confirm('متأكد من حذف الإعلان؟ ما بترجع تشوفه.'))return;
+  const {error}=await sb.rpc('manage_listing',{listing,action});
+  if(error)return alert(error.message);
+  home();
+}
 function showList(){
   const f=filters;
   // المباع والمؤجر ما يظهر في البحث، إلا لصاحبه
-  const found=ads.filter(a=>(!f.type||a.type===f.type)&&(!f.purpose||a.purpose===f.purpose)&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
+  const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.type||a.type===f.type)&&(!f.purpose||a.purpose===f.purpose)&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
   document.getElementById('list').innerHTML=found.map(a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(a.type)} لل${esc(a.purpose)}</span><b>${esc(a.title)}</b><span class="price">${money(a.price)}</span><small>${esc(a.city)}، ${esc(a.area)} م²، ${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`).join('')||'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>';
 }
 
@@ -91,8 +104,8 @@ async function openAdmin(){
   if(l.error||c.error)return alert((l.error||c.error).message);
   ads=l.data;
   const paid=new Set(c.data.map(x=>x.listing_id));
-  const info=a=>`<b>${esc(a.title)}</b><br>${esc(a.type)} لل${esc(a.purpose)}، ${esc(a.city)}، ${money(a.price)}<br>المعلن: <bdi dir="ltr">${esc(a.phone)}</bdi><br>`;
-  const waiting=a=>!a.approved&&!a.rejected;
+  const info=a=>`<b>${esc(a.title)}</b>${a.deleted?' (حذفه المعلن)':''}<br>${esc(a.type)} لل${esc(a.purpose)}، ${esc(a.city)}، ${money(a.price)}<br>المعلن: <bdi dir="ltr">${esc(a.phone)}</bdi><br>`;
+  const waiting=a=>!a.approved&&!a.rejected&&!a.deleted;
   const done=a=>a.status==='تم البيع'||a.status==='تم التأجير';
   app.innerHTML=`${back}<h2>منتظرة المراجعة</h2>`+
   (ads.filter(waiting).map(a=>`<p>${info(a)}<button onclick="show(${a.id})">التفاصيل</button> <button class="main" onclick="reviewAd(${a.id},true)">موافقة</button> <button onclick="reviewAd(${a.id},false)">رفض</button></p>`).join('')||'<p>ما في إعلانات منتظرة.</p>')+
@@ -144,7 +157,7 @@ function newAd(){
   <button class="main">أوافق وأنشر</button></form>`;
   setType('شقة');
 }
-function setType(t){type=t;document.getElementById('extra').innerHTML=TYPES[t].map((k,i)=>`<label>${k}<input name="x${i}" required></label>`).join('')}
+function setType(t){type=t;document.getElementById('extra').innerHTML=TYPES[t].map((k,i)=>`<label>${k}${k==='الاستخدام'?`<select name="x${i}" required><option value="">اختر</option><option>سكنية</option><option>زراعية</option></select>`:`<input name="x${i}" required>`}</label>`).join('')}
 async function publish(e){
   e.preventDefault();
   const f=Object.fromEntries(new FormData(e.target));
@@ -176,7 +189,7 @@ function show(id){
   <div class="contact"><a class="btn main" href="tel:${esc(a.phone)}">اتصال</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${String(a.phone).replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'249')}">واتساب</a></div>
   <p>الحالة: ${esc(a.status)}</p>
   <p><small>لا تدفع قبل التحقق من شهادة البحث في مكتب تسجيلات الأراضي.</small></p>`+
-  (user&&user.id===a.owner?['متاح','محجوز',done].map(s=>`<button aria-pressed="${a.status===s}" onclick="setStatus(${id},'${s}')">${s}</button> `).join(''):'');
+  (user&&user.id===a.owner?['متاح','محجوز',done].map(s=>`<button aria-pressed="${a.status===s}" onclick="setStatus(${id},'${s}')">${s}</button> `).join('')+`<div class="contact"><button onclick="manage(${id},'${a.archived?'restore':'archive'}')">${a.archived?'إرجاع من الأرشيف':'أرشفة'}</button><button class="danger" onclick="manage(${id},'delete')">حذف</button></div>`:'');
 }
 async function setStatus(id,status){
   const {error}=await sb.from('listings').update({status}).eq('id',id);
