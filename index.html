@@ -34,7 +34,7 @@ form{background:var(--card);border:1px solid var(--line);border-radius:18px;padd
 label{display:block;margin:10px 0}label input,label select,label textarea{display:block;width:100%}
 #app>p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .contact{display:flex;gap:8px;margin:10px 0}.contact a{flex:1;text-align:center;text-decoration:none}
-.cats{display:flex;gap:8px;overflow-x:auto;margin:12px 0 0}.cats button{flex:1;white-space:nowrap;border-radius:99px}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:12px 0 0}.cats button{flex:1 0 auto;white-space:nowrap;border-radius:99px}
 .search>select{grid-column:1/-1}.danger{color:#c62828;border-color:#c62828}.contact button{flex:1}
 </style>
 </head>
@@ -72,17 +72,35 @@ async function home(){
   app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1>سودان دار<br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>بيع وإيجار الشقق والبيوت والأراضي والمزارع</small></div></div>
   <div class="actions"><button class="main" onclick="${user?'newAd()':'login()'}">+ أضف إعلان</button>
   ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button>':''}
+  ${user?'<button onclick="myAds()">إعلاناتي</button>':''}
   ${user?'<button onclick="payPage()">دفع السعي</button>':''}
   <button onclick="${user?'logout()':'login()'}">${user?'خروج':'دخول'}</button></div></header>`+
   `<div class="cats">${[['','الكل'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>
   ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
-  ${user?`<div class="cats"><button aria-pressed="${filters.archive}" onclick="toggleArchive()">أرشيفي</button></div>`:''}
   <div class="search">
   <select aria-label="الغرض" onchange="filters.purpose=this.value;showList()"><option value="">بيع وإيجار</option>${pick(['بيع','إيجار'],filters.purpose)}</select>
   <input aria-label="المدينة أو الحي" placeholder="المدينة أو الحي" value="${esc(filters.city)}" oninput="filters.city=this.value.trim();showList()">
   <input aria-label="أعلى سعر" type="number" placeholder="أعلى سعر" value="${esc(filters.max)}" oninput="filters.max=this.value;showList()">
   </div><div id="list"></div>`;
   showList();
+}
+const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(a.type)} لل${esc(a.purpose)}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b>${esc(a.title)}</b><span class="price">${money(a.price)}</span><small>${esc(a.city)}، ${esc(a.area)} م²، ${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`;
+let myTab='available';
+const soldOut=a=>a.status.startsWith('تم');
+const myTabs={
+  available:['المتاحة',a=>a.approved&&!a.archived&&!soldOut(a)],
+  approved:['الموافق عليها',a=>a.approved&&!a.archived],
+  waiting:['قيد المراجعة',a=>!a.approved&&!a.archived],
+  sold:['المباعة والمؤجرة',a=>soldOut(a)&&!a.archived],
+  archived:['المؤرشفة',a=>a.archived]};
+async function myAds(tab=myTab){
+  myTab=tab;
+  const {data,error}=await sb.from('listings').select('*').eq('owner',user.id).eq('deleted',false).order('id',{ascending:false});
+  if(error)return alert(error.message);
+  ads=data;
+  const rows=data.filter(myTabs[tab][1]);
+  app.innerHTML=`${back}<h2>إعلاناتي</h2><div class="cats">${Object.entries(myTabs).map(([k,[name,test]])=>`<button aria-pressed="${k===tab}" onclick="myAds('${k}')">${name} (${data.filter(test).length})</button>`).join('')}</div>
+  <div id="list" style="margin-top:14px">${rows.map(card).join('')||'<p>ما في إعلانات في القسم ده.</p>'}</div>`;
 }
 function setCat(v){filters.type=v;filters.use='';home()}
 function setUse(v){filters.use=v;home()}
@@ -91,13 +109,13 @@ async function manage(listing,action){
   if(action==='delete'&&!confirm('متأكد من حذف الإعلان؟ ما بترجع تشوفه.'))return;
   const {error}=await sb.rpc('manage_listing',{listing,action});
   if(error)return alert(error.message);
-  home();
+  myAds();
 }
 function showList(){
   const f=filters;
   // المباع والمؤجر ما يظهر في البحث، إلا لصاحبه
   const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.type||a.type===f.type)&&(!f.purpose||a.purpose===f.purpose)&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
-  document.getElementById('list').innerHTML=found.map(a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(a.type)} لل${esc(a.purpose)}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b>${esc(a.title)}</b><span class="price">${money(a.price)}</span><small>${esc(a.city)}، ${esc(a.area)} م²، ${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`).join('')||'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>';
+  document.getElementById('list').innerHTML=found.map(card).join('')||'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>';
 }
 
 async function openAdmin(){
