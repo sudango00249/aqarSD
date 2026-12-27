@@ -128,14 +128,20 @@ async function markPaid(id){
 function login(){
   app.innerHTML=`${back}<h2>الدخول</h2><form onsubmit="auth(event)">
   <label>الإيميل<input name="email" type="email" required></label>
-  <label>كلمة السر<input name="password" type="password" minlength="6" required></label>
+  <label>كلمة السر<input name="password" type="password" minlength="6" dir="ltr" autocapitalize="none" required></label>
+  <label><input type="checkbox" style="display:inline;width:auto" onchange="this.form.password.type=this.checked?'text':'password'"> إظهار كلمة السر</label>
   <button class="main" value="in">دخول</button> <button value="up">حساب جديد</button></form>`;
+}
+function arabic(m){
+  const known=[['Invalid login','الإيميل أو كلمة السر غير صحيحة'],['already registered','الإيميل ده مسجل من قبل، اضغط دخول'],['at least 6','كلمة السر لازم تكون 6 خانات على الأقل'],['valid email','اكتب إيميل صحيح'],['invalid format','اكتب إيميل صحيح'],['rate limit','محاولات كتيرة، انتظر شوية وجرّب تاني'],['fetch','تأكد من اتصال الإنترنت']];
+  const hit=known.find(([k])=>m.toLowerCase().includes(k.toLowerCase()));
+  return hit?hit[1]:'حصل خطأ، جرّب تاني ('+m+')';
 }
 async function auth(e){
   e.preventDefault();
   const c=Object.fromEntries(new FormData(e.target));
   const {data,error}=e.submitter.value==='up'?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);
-  if(error)return alert(error.message);
+  if(error)return alert(arabic(error.message));
   if(!data.session)return alert('أوقف خيار Confirm email في Supabase ثم جرّب بإيميل جديد');
   user=data.session.user;home();
 }
