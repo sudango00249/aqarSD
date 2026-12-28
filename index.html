@@ -46,7 +46,7 @@ const URL_='https://cvtruiabfczaeuowwbkr.supabase.co';
 // المفتاح العام فقط. لا تضع هنا مفتاح secret أو service_role أبداً
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN2dHJ1aWFiZmN6YWV1b3d3YmtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODY2MzQsImV4cCI6MjExMzg2MjYzNH0.O1hnTvpXS-PiT3Hjtw_y2g0HcWSuYCfsjsz8oo0wdao';
 const app=document.getElementById('app');
-const TYPES={'شقة':['غرف النوم','الحمامات','الدور'],'بيت':['غرف النوم','الحمامات','عدد الأدوار'],'أرض':['الأبعاد','نوع الملكية','الاستخدام'],'مزرعة':['مصدر المياه','الكهرباء','المحاصيل']};
+const TYPES={'شقة':['غرف النوم','الحمامات','الدور'],'بيت':['غرف النوم','الحمامات','عدد الأدوار'],'أرض':['الأبعاد','نوع الملكية','الاستخدام'],'مزرعة':['مصدر المياه','الكهرباء','المحاصيل'],'محل':['النشاط المناسب','عدد الأبواب','الدور']};
 const sb=supabase.createClient(URL_,KEY);
 let user=null,ads=[],type='شقة';
 const filters={use:'',archive:false,type:'',purpose:'',city:'',max:''};
@@ -69,13 +69,13 @@ async function home(){
   if(res.error){app.textContent='خطأ: '+res.error.message;return}
   ads=res.data;
   const isAdmin=user?(await sb.rpc('is_admin')).data===true:false;
-  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1>سودان دار<br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>بيع وإيجار الشقق والبيوت والأراضي والمزارع</small></div></div>
+  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1>سودان دار<br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>بيع وإيجار الشقق والبيوت والأراضي والمزارع والمحلات</small></div></div>
   <div class="actions"><button class="main" onclick="${user?'newAd()':'login()'}">+ أضف إعلان</button>
   ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button>':''}
   ${user?'<button onclick="myAds()">إعلاناتي</button>':''}
   ${user?'<button onclick="payPage()">دفع السعي</button>':''}
   <button onclick="${user?'logout()':'login()'}">${user?'خروج':'دخول'}</button></div></header>`+
-  `<div class="cats">${[['','الكل'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>
+  `<div class="cats">${[['','الكل'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع'],['محل','محلات']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>
   ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
   <div class="search">
   <select aria-label="الغرض" onchange="filters.purpose=this.value;showList()"><option value="">بيع وإيجار</option>${pick(['بيع','إيجار'],filters.purpose)}</select>
