@@ -283,19 +283,59 @@ function login(){
   <label>الإيميل<input name="email" type="email" required></label>
   <label>كلمة السر<input name="password" type="password" minlength="6" dir="ltr" autocapitalize="none" required></label>
   <label><input type="checkbox" style="display:inline;width:auto" onchange="this.form.password.type=this.checked?'text':'password'"> إظهار كلمة السر</label>
-  <button class="main" value="in">دخول</button> <button value="up">حساب جديد</button><p><small>بالتسجيل أنت توافق على <a href="privacy.html">الشروط وسياسة الخصوصية</a></small></p></form>`;
+  <button class="main" value="in">دخول</button> <button value="up">حساب جديد</button> <button type="button" onclick="forgot(this.form.email.value)">نسيت كلمة السر؟</button><p><small>بالتسجيل أنت توافق على <a href="privacy.html">الشروط وسياسة الخصوصية</a></small></p></form>`;
 }
 function arabic(m){
-  const known=[['Invalid login','الإيميل أو كلمة السر غير صحيحة'],['already registered','الإيميل ده مسجل من قبل، اضغط دخول'],['at least 6','كلمة السر لازم تكون 6 خانات على الأقل'],['valid email','اكتب إيميل صحيح'],['invalid format','اكتب إيميل صحيح'],['rate limit','محاولات كتيرة، انتظر شوية وجرّب تاني'],['fetch','تأكد من اتصال الإنترنت']];
+  const known=[['Invalid login','الإيميل أو كلمة السر غير صحيحة'],['already registered','الإيميل ده مسجل من قبل، اضغط دخول'],['at least 6','كلمة السر لازم تكون 6 خانات على الأقل'],['valid email','اكتب إيميل صحيح'],['invalid format','اكتب إيميل صحيح'],['expired','الرمز غلط أو انتهت صلاحيته'],['sending','تعذر إرسال الرسالة، جرّب بعد شوية'],['security purposes','انتظر دقيقة قبل ما تطلب رمز تاني'],['different from the old','اختار كلمة سر غير القديمة'],['rate limit','محاولات كتيرة، انتظر شوية وجرّب تاني'],['fetch','تأكد من اتصال الإنترنت']];
   const hit=known.find(([k])=>m.toLowerCase().includes(k.toLowerCase()));
   return hit?hit[1]:'حصل خطأ، جرّب تاني ('+m+')';
+}
+function codeForm(email,kind){
+  app.innerHTML=`${back}<h2>${kind==='recovery'?'كلمة سر جديدة':'تأكيد الإيميل'}</h2><p>لو الإيميل صحيح هيوصلك رمز على <bdi dir="ltr">${esc(email)}</bdi>. شوف Spam كمان.</p>
+  <form onsubmit="checkCode(event,'${kind}')"><input name="email" type="hidden" value="${esc(email)}">
+  <label>الرمز<input name="token" dir="ltr" inputmode="numeric" autocomplete="one-time-code" required></label>
+  ${kind==='recovery'?'<label>كلمة السر الجديدة<input name="password" type="password" minlength="6" dir="ltr" autocapitalize="none" required></label>':''}
+  <button class="main">تأكيد</button> <button type="button" onclick="resendCode(this.form.email.value,'${kind}')">إرسال الرمز تاني</button></form>`;
+}
+let verified=false;
+async function checkCode(e,kind){
+  e.preventDefault();
+  const f=e.target,email=f.email.value;
+  if(!verified){
+    const {data,error}=await sb.auth.verifyOtp({email,token:f.token.value.trim(),type:kind==='recovery'?'recovery':'email'});
+    if(error)return alert(arabic(error.message));
+    user=data.session.user;verified=true;
+  }
+  if(kind==='recovery'){
+    const {error}=await sb.auth.updateUser({password:f.password.value});
+    if(error)return alert(arabic(error.message));
+    alert('تم تغيير كلمة السر');
+  }
+  verified=false;home();
+}
+async function resendCode(email,kind){
+  const {error}=kind==='recovery'?await sb.auth.resetPasswordForEmail(email):await sb.auth.resend({type:'signup',email});
+  alert(error?arabic(error.message):'تم الإرسال');
+}
+async function forgot(email){
+  if(!email.includes('@'))return alert('اكتب إيميلك في خانة الإيميل أولاً');
+  const {error}=await sb.auth.resetPasswordForEmail(email);
+  if(error)return alert(arabic(error.message));
+  verified=false;codeForm(email,'recovery');
 }
 async function auth(e){
   e.preventDefault();
   const c=Object.fromEntries(new FormData(e.target));
   const {data,error}=e.submitter.value==='up'?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);
-  if(error)return alert(arabic(error.message));
-  if(!data.session)return alert('أوقف خيار Confirm email في Supabase ثم جرّب بإيميل جديد');
+  if(error){
+    if(error.message.toLowerCase().includes('not confirmed')){
+      const again=await sb.auth.resend({type:'signup',email:c.email});
+      if(again.error)alert(arabic(again.error.message));
+      return codeForm(c.email,'signup');
+    }
+    return alert(arabic(error.message));
+  }
+  if(!data.session)return codeForm(c.email,'signup');
   user=data.session.user;home();
 }
 async function logout(){await sb.auth.signOut();user=null;home()}
