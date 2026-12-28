@@ -68,6 +68,7 @@ async function home(){
   const res=await sb.from('listings').select('*').order('id',{ascending:false});
   if(res.error){app.textContent='خطأ: '+res.error.message;return}
   ads=res.data;
+  if(user){const {data}=await sb.from('blocks').select('blocked');const no=new Set((data||[]).map(x=>x.blocked));ads=ads.filter(a=>!no.has(a.owner))}
   const isAdmin=user?(await sb.rpc('is_admin')).data===true:false;
   app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1>سودان دار<br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>بيع وإيجار الشقق والبيوت والأراضي والمزارع والمحلات</small></div></div>
   <div class="actions"><button class="main" onclick="${user?'newAd()':'login()'}">+ أضف إعلان</button>
@@ -81,7 +82,7 @@ async function home(){
   <select aria-label="الغرض" onchange="filters.purpose=this.value;showList()"><option value="">بيع وإيجار</option>${pick(['بيع','إيجار'],filters.purpose)}</select>
   <input aria-label="المدينة أو الحي" placeholder="المدينة أو الحي" value="${esc(filters.city)}" oninput="filters.city=this.value.trim();showList()">
   <input aria-label="أعلى سعر" type="number" placeholder="أعلى سعر" value="${esc(filters.max)}" oninput="filters.max=this.value;showList()">
-  </div><div id="list"></div>`;
+  </div><div id="list"></div><p style="text-align:center"><a href="privacy.html">الخصوصية والشروط</a></p>`;
   showList();
 }
 const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(a.type)} لل${esc(a.purpose)}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b>${esc(a.title)}</b><span class="price">${money(a.price)}</span><small>${esc(a.city)}، ${esc(a.area)} م²، ${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`;
@@ -101,7 +102,7 @@ async function myAds(tab=myTab){
   const rows=data.filter(myTabs[tab][1]);
   app.innerHTML=`${back}<h2>إعلاناتي</h2><div class="cats">${Object.entries(myTabs).map(([k,[name,test]])=>`<button aria-pressed="${k===tab}" onclick="myAds('${k}')">${name} (${data.filter(test).length})</button>`).join('')}</div>
   <div id="list" style="margin-top:14px">${rows.map(card).join('')||'<p>ما في إعلانات في القسم ده.</p>'}</div>
-  <p style="margin-top:32px"><button class="danger" onclick="deleteAccount()">حذف حسابي نهائياً</button></p>`;
+  <p style="margin-top:32px"><button class="danger" onclick="deleteAccount()">حذف حسابي نهائياً</button> <button onclick="unblockAll()">إلغاء حظر كل المعلنين</button></p>`;
 }
 function setCat(v){filters.type=v;filters.use='';home()}
 function setUse(v){filters.use=v;home()}
@@ -129,10 +130,10 @@ async function openAdmin(){
   const done=a=>a.status==='تم البيع'||a.status==='تم التأجير';
   const bank=await getBank();
   const deeds=await deedSection();
-  const reports=await reportSection(), debts=await debtSection();
+  const reports=await reportSection(), debts=await debtSection(), banned=await bannedSection();
   app.innerHTML=`${back}<h2>حساب استلام السعي</h2><form onsubmit="saveBank(event)"><label>اسم البنك ورقم الحساب واسم صاحبه<textarea name="bank" rows="3">${esc(bank)}</textarea></label><button class="main">حفظ</button></form><h2>منتظرة المراجعة</h2>`+
   (ads.filter(waiting).map(a=>`<p>${info(a)}<button onclick="show(${a.id})">التفاصيل</button> <button class="main" onclick="reviewAd(${a.id},true)">موافقة</button> <button onclick="reviewAd(${a.id},false)">رفض</button></p>`).join('')||'<p>ما في إعلانات منتظرة.</p>')+
-  reports+deeds+debts+'<h2>السعي</h2>'+
+  reports+banned+deeds+debts+'<h2>السعي</h2>'+
   (ads.filter(done).map(a=>`<p>${info(a)}${esc(a.status)}، السعي: <span class="price">${money(Math.round(a.price/100))}</span> ${paid.has(a.id)?'تم التحصيل':`<button onclick="markPaid(${a.id})">تم التحصيل</button>`}</p>`).join('')||'<p>ما في عقارات تم بيعها أو تأجيرها.</p>');
 }
 async function reviewAd(listing,ok){
@@ -219,7 +220,7 @@ async function sendReport(e,id){
 async function reportSection(){
   const {data,error}=await sb.from('reports').select('*').eq('resolved',false).order('id');
   if(error)return '<p>'+esc(error.message)+'</p>';
-  return '<h2>البلاغات</h2>'+(data.map(x=>{const a=ads.find(a=>a.id===x.listing_id);return `<p><b>${esc(a?.title)}</b><br>${esc(x.reason)}<br><button onclick="show(${x.listing_id})">التفاصيل</button> <button class="danger" onclick="closeReport(${x.id},${x.listing_id},true)">إخفاء الإعلان</button> <button onclick="closeReport(${x.id},${x.listing_id},false)">تجاهل</button></p>`}).join('')||'<p>ما في بلاغات.</p>');
+  return '<h2>البلاغات</h2>'+(data.map(x=>{const a=ads.find(a=>a.id===x.listing_id);return `<p><b>${esc(a?.title)}</b><br>${esc(x.reason)}<br><button onclick="show(${x.listing_id})">التفاصيل</button> <button class="danger" onclick="closeReport(${x.id},${x.listing_id},true)">إخفاء الإعلان</button> <button onclick="closeReport(${x.id},${x.listing_id},false)">تجاهل</button> ${a?`<button class="danger" onclick="banUser('${esc(a.owner)}',true)">حظر المعلن</button>`:''}</p>`}).join('')||'<p>ما في بلاغات.</p>');
 }
 async function closeReport(id,listing,hide){
   if(hide){
@@ -253,12 +254,36 @@ async function deleteAccount(){
   user=null;alert('تم حذف حسابك');home();
 }
 
+async function blockUser(blocked){
+  if(!user)return login();
+  if(!confirm('ما هتشوف إعلانات المعلن ده تاني. متأكد؟'))return;
+  const {error}=await sb.from('blocks').insert({blocked});
+  if(error&&error.code!=='23505')return alert(arabic(error.message));
+  home();
+}
+async function unblockAll(){
+  const {error}=await sb.from('blocks').delete().eq('blocker',user.id);
+  if(error)return alert(arabic(error.message));
+  home();
+}
+async function banUser(user_id,ban){
+  if(!confirm(ban?'حظر المعلن وإخفاء كل إعلاناته؟':'إلغاء الحظر؟'))return;
+  const {error}=ban?await sb.from('banned').insert({user_id}):await sb.from('banned').delete().eq('user_id',user_id);
+  if(error&&error.code!=='23505')return alert(error.message);
+  openAdmin();
+}
+async function bannedSection(){
+  const {data}=await sb.from('banned').select('user_id');
+  if(!data?.length)return '';
+  return '<h2>المعلنين المحظورين</h2>'+data.map(x=>{const a=ads.find(a=>a.owner===x.user_id);return `<p><bdi dir="ltr">${esc(a?.phone||x.user_id)}</bdi> <button onclick="banUser('${esc(x.user_id)}',false)">إلغاء الحظر</button></p>`}).join('');
+}
+
 function login(){
   app.innerHTML=`${back}<h2>الدخول</h2><form onsubmit="auth(event)">
   <label>الإيميل<input name="email" type="email" required></label>
   <label>كلمة السر<input name="password" type="password" minlength="6" dir="ltr" autocapitalize="none" required></label>
   <label><input type="checkbox" style="display:inline;width:auto" onchange="this.form.password.type=this.checked?'text':'password'"> إظهار كلمة السر</label>
-  <button class="main" value="in">دخول</button> <button value="up">حساب جديد</button></form>`;
+  <button class="main" value="in">دخول</button> <button value="up">حساب جديد</button><p><small>بالتسجيل أنت توافق على <a href="privacy.html">الشروط وسياسة الخصوصية</a></small></p></form>`;
 }
 function arabic(m){
   const known=[['Invalid login','الإيميل أو كلمة السر غير صحيحة'],['already registered','الإيميل ده مسجل من قبل، اضغط دخول'],['at least 6','كلمة السر لازم تكون 6 خانات على الأقل'],['valid email','اكتب إيميل صحيح'],['invalid format','اكتب إيميل صحيح'],['rate limit','محاولات كتيرة، انتظر شوية وجرّب تاني'],['fetch','تأكد من اتصال الإنترنت']];
@@ -328,7 +353,7 @@ function show(id){
   <p>الحالة: ${esc(a.status)}</p>
   ${a.verified?'<p><span class="tag">✓ موثّق</span> <small>الإدارة راجعت مستند الإعلان. ده ما ضمان للملكية.</small></p>':''}
   <p><small>لا تدفع قبل التحقق من شهادة البحث في مكتب تسجيلات الأراضي.</small></p>`+
-  (user?.id===a.owner?'':`<button class="danger" onclick="reportForm(${id})">إبلاغ عن الإعلان</button>`)+
+  (user?.id===a.owner?'':`<button class="danger" onclick="reportForm(${id})">إبلاغ عن الإعلان</button> <button onclick="blockUser('${esc(a.owner)}')">حظر المعلن</button>`)+
   (user&&user.id===a.owner?['متاح','محجوز',done].map(s=>`<button aria-pressed="${a.status===s}" onclick="setStatus(${id},'${s}')">${s}</button> `).join('')+`<label>رفع شهادة البحث (تشوفها الإدارة فقط)<input type="file" accept="image/jpeg,image/png,application/pdf" onchange="sendDeed(${id},this)"></label><div class="contact"><button onclick="manage(${id},'${a.archived?'restore':'archive'}')">${a.archived?'إرجاع من الأرشيف':'أرشفة'}</button><button class="danger" onclick="manage(${id},'delete')">حذف</button></div>`:'');
 }
 async function setStatus(id,status){
