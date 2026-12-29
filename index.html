@@ -84,7 +84,7 @@ const carLine=a=>a.type!=='سيارة'?'':[a.details?.['الممشى بالكي�
 const label=a=>a.type==='خدمة'?'خدمة: '+(a.details?.['نوع الخدمة']||''):a.type+' لل'+a.purpose;
 let user=null,ads=[],type='شقة';
 const STATES=['الخرطوم','الجزيرة','البحر الأحمر','نهر النيل','الشمالية','القضارف','كسلا','سنار','النيل الأزرق','النيل الأبيض','شمال كردفان','جنوب كردفان','غرب كردفان','شمال دارفور','جنوب دارفور','شرق دارفور','غرب دارفور','وسط دارفور'];
-const filters={cat:'',sub:'',brand:'',car:'',state:'',use:'',archive:false,type:'',purpose:'',city:'',max:''};
+const filters={cat:'',sub:'',brand:'',car:'',year:'',state:'',use:'',archive:false,type:'',purpose:'',city:'',max:''};
 const pick=(a,v)=>a.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const money=n=>Number(n).toLocaleString('en')+' ج.س';
@@ -118,6 +118,7 @@ async function home(){
   ${SUB[CATS[filters.cat]?.[0]]?`<select aria-label="النوع" onchange="filters.sub=this.value;filters.brand='';filters.car='';home()"><option value="">كل الأنواع</option>${pick(CHOICES[SUB[CATS[filters.cat][0]]],filters.sub)}</select>`:''}
   ${filters.cat==='السيارات'?`<select aria-label="الماركة" onchange="filters.brand=this.value;filters.car='';home()"><option value="">كل الماركات</option>${pick(brandsOf(filters.sub),filters.brand)}</select>`:''}
   ${filters.cat==='السيارات'&&CARS[filters.brand]?`<select aria-label="فئة السيارة" onchange="filters.car=this.value;showList()"><option value="">كل سيارات ${esc(filters.brand)}</option>${pick(carsOf(filters.brand,filters.sub),filters.car)}</select>`:''}
+  ${filters.cat==='السيارات'?`<select aria-label="الموديل" onchange="filters.year=this.value;showList()"><option value="">كل الموديلات (السنة)</option>${pick(CHOICES['الموديل'],filters.year)}</select>`:''}
   <select aria-label="الغرض" onchange="filters.purpose=this.value;showList()"><option value="">بيع وإيجار</option>${pick(['بيع','إيجار'],filters.purpose)}</select>
   <select aria-label="الولاية" onchange="filters.state=this.value;showList()"><option value="">كل الولايات</option>${pick(STATES,filters.state)}</select>
   <input aria-label="المدينة أو الحي" placeholder="المدينة أو الحي" value="${esc(filters.city)}" oninput="filters.city=this.value.trim();showList()">
@@ -144,7 +145,7 @@ async function myAds(tab=myTab){
   <div id="list" style="margin-top:14px">${rows.map(card).join('')||'<p>ما في إعلانات في القسم ده.</p>'}</div>
   <p style="margin-top:32px"><button class="danger" onclick="deleteAccount()">حذف حسابي نهائياً</button> <button onclick="unblockAll()">إلغاء حظر كل المعلنين</button></p>`;
 }
-function setMain(v){filters.cat=v;filters.type='';filters.sub='';filters.brand='';filters.car='';filters.use='';home()}
+function setMain(v){filters.cat=v;filters.type='';filters.sub='';filters.brand='';filters.car='';filters.year='';filters.use='';home()}
 function setCat(v){filters.type=v;filters.use='';home()}
 function setUse(v){filters.use=v;home()}
 function toggleArchive(){filters.archive=!filters.archive;home()}
@@ -157,7 +158,7 @@ async function manage(listing,action){
 function showList(){
   const f=filters;
   // المباع والمؤجر ما يظهر في البحث، إلا لصاحبه
-  const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.type||a.type===f.type)&&(!f.cat||catOf(a.type)===f.cat)&&(!f.sub||a.details?.[SUB[a.type]]===f.sub)&&(!f.brand||a.details?.['الماركة']===f.brand)&&(!f.car||a.details?.['فئة السيارة']===f.car)&&(!f.purpose||a.purpose===f.purpose)&&(!f.state||a.city.startsWith(f.state+'، '))&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
+  const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.type||a.type===f.type)&&(!f.cat||catOf(a.type)===f.cat)&&(!f.sub||a.details?.[SUB[a.type]]===f.sub)&&(!f.brand||a.details?.['الماركة']===f.brand)&&(!f.car||a.details?.['فئة السيارة']===f.car)&&(!f.year||a.details?.['الموديل']===f.year)&&(!f.purpose||a.purpose===f.purpose)&&(!f.state||a.city.startsWith(f.state+'، '))&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
   document.getElementById('list').innerHTML=found.map(card).join('')||'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>';
 }
 
