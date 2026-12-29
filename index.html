@@ -47,7 +47,7 @@ const URL_='https://cvtruiabfczaeuowwbkr.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN2dHJ1aWFiZmN6YWV1b3d3YmtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODY2MzQsImV4cCI6MjExMzg2MjYzNH0.O1hnTvpXS-PiT3Hjtw_y2g0HcWSuYCfsjsz8oo0wdao';
 const app=document.getElementById('app');
 const TYPES={'شقة':['غرف النوم','الحمامات','الدور'],'بيت':['غرف النوم','الحمامات','عدد الأدوار'],'أرض':['الأبعاد','نوع الملكية','الاستخدام'],'مزرعة':['مصدر المياه','الكهرباء','المحاصيل'],'محل':['النشاط المناسب','عدد الأبواب','الدور'],
-'سيارة':['نوع السيارة','الماركة','اسم السيارة','الموديل','الفئة','الممشى بالكيلومتر','حجم الماكينة','ناقل الحركة','الوقود','الحالة','اللون'],
+'سيارة':['نوع السيارة','الماركة','فئة السيارة','الموديل','التجهيز','الممشى بالكيلومتر','حجم الماكينة','ناقل الحركة','الوقود','الحالة','اللون'],
 'أثاث':['صنف الأثاث','الحالة','المقاس أو عدد القطع','الخامة','اللون'],
 'خدمة':['نوع الخدمة','منطقة الخدمة','سنوات الخبرة','أوقات العمل']};
 const sb=supabase.createClient(URL_,KEY);
@@ -57,9 +57,14 @@ const isRealty=t=>catOf(t)==='العقارات';
 // الحقل الأول في كل قسم هو نوعه، ونفلتر بيه
 const SUB={'سيارة':'نوع السيارة','أثاث':'صنف الأثاث','خدمة':'نوع الخدمة'};
 // الماركات وموديلاتها، والمعلن يقدر يكتب موديل ما موجود في القائمة
-const CARS={'تويوتا':['بوكس','كورولا','كامري','يارس','أفانزا','راش','هايلكس','لاندكروزر','برادو','فورتشنر','راف 4','إف جي كروزر','هايس','كوستر','دينا','ستارلت','كارينا','كورونا','فيتز'],'هيونداي':['أكسنت','إلنترا','سوناتا','أتوس','i10','i20','جيتز','كريتا','توسان','سانتافي','H1','H100','كاونتي','HD65','HD72'],'كيا':['بيكانتو','ريو','سيراتو','أوبتيما','سبورتاج','سورينتو','كارنفال','K2700','K3000'],'نيسان':['صني','تيدا','سنترا','ألتيما','ماكسيما','إكس تريل','باترول','باثفايندر','نافارا','بيك أب','أورفان','سيفيليان'],'ميتسوبيشي':['لانسر','أتراج','أوتلاندر','باجيرو','L200','كانتر','روزا','فوسو'],'سوزوكي':['ألتو','سويفت','ديزاير','سياز','إرتيجا','فيتارا','جيمني','كاري'],'هوندا':['سيتي','سيفيك','أكورد','CR-V','بايلوت'],'مازدا':['مازدا 2','مازدا 3','مازدا 6','CX-5','BT-50'],'إيسوزو':['ديماكس','MU-X','NPR','NQR','FVR'],'دايهاتسو':['تيريوس','شاريد','جران ماكس','دلتا'],'شيفروليه':['أفيو','كروز','كابتيفا','تاهو','سلفرادو'],'فورد':['فوكس','إكسبلورر','إكسبيديشن','رينجر','F-150'],'مرسيدس':['C-Class','E-Class','S-Class','G-Class','سبرنتر','أكتروس','أتيجو'],'بي إم دبليو':['الفئة 3','الفئة 5','الفئة 7','X3','X5'],'لكزس':['ES','LS','RX','GX','LX'],'بيجو':['301','405','406','504','بارتنر'],'رينو':['لوجان','سانديرو','داستر'],'فولكس فاجن':['جولف','باسات','تيجوان','أماروك'],'جيلي':['إمجراند','كولراي','أزكارا'],'شيري':['تيجو 2','تيجو 4','تيجو 7','تيجو 8','أريزو 5'],'شانجان':['إيدو','السفن','CS35','CS75'],'جريت وول وهافال':['وينجل','بوير','H6','جوليان'],'جاك':['J3','S3','T6','T8'],'فوتون':['تونلاند','أومارك','أومان'],'سينوتراك':['هوو'],'مان':['TGA','TGS'],'فولفو':['FH','FM'],'ماسي فيرجسون':['MF 290','MF 375','MF 385','MF 399'],'جون دير':['5 Series','6 Series'],'باجاج':['RE (ركشة)','بوكسر','بلسر'],'تي في إس':['King (ركشة)','HLX','أباتشي'],'هاوجي':['HJ125','HJ150']};
+const CARS={'تويوتا':['بوكس','كورولا','كامري','يارس','أفانزا','راش','هايلكس','لاندكروزر','برادو','فورتشنر','راف 4','إف جي كروزر','هايس','كوستر','دينا','ستارلت','كارينا','كورونا','فيتز'],'هيونداي':['أكسنت','إلنترا','سوناتا','أتوس','i10','i20','جيتز','كريتا','توسان','سانتافي','H1','H100','كاونتي','HD65','HD72'],'كيا':['بيكانتو','ريو','سيراتو','أوبتيما','سبورتاج','سورينتو','كارنفال','K2700','K3000'],'نيسان':['صني','تيدا','سنترا','ألتيما','ماكسيما','إكس تريل','باترول','باثفايندر','نافارا','بيك أب','أورفان','سيفيليان'],'ميتسوبيشي':['لانسر','أتراج','أوتلاندر','باجيرو','L200','كانتر','روزا','فوسو'],'سوزوكي':['ألتو','سويفت','ديزاير','سياز','إرتيجا','فيتارا','جيمني','كاري'],'هوندا':['سيتي','سيفيك','أكورد','CR-V','بايلوت'],'مازدا':['مازدا 2','مازدا 3','مازدا 6','CX-5','BT-50'],'إيسوزو':['ديماكس','MU-X','NPR','NQR','FVR'],'دايهاتسو':['تيريوس','شاريد','جران ماكس','دلتا'],'شيفروليه':['أفيو','كروز','كابتيفا','تاهو','سلفرادو'],'فورد':['فوكس','إكسبلورر','إكسبيديشن','رينجر','F-150'],'مرسيدس':['C-Class','E-Class','S-Class','G-Class','سبرنتر','أكتروس','أتيجو'],'بي إم دبليو':['الفئة 3','الفئة 5','الفئة 7','X3','X5'],'لكزس':['ES','LS','RX','GX','LX'],'بيجو':['301','405','406','504','بارتنر'],'رينو':['لوجان','سانديرو','داستر'],'فولكس فاجن':['جولف','باسات','تيجوان','أماروك'],'جيلي':['إمجراند','كولراي','أزكارا'],'شيري':['تيجو 2','تيجو 4','تيجو 7','تيجو 8','أريزو 5'],'شانجان':['إيدو','السفن','CS35','CS75'],'جريت وول وهافال':['وينجل','بوير','H6'],'جاك':['J3','S3','T6','T8'],'فوتون':['تونلاند','أومارك','أومان'],'سينوتراك':['هوو'],'مان':['TGA','TGS'],'فولفو':['FH','FM'],'ماسي فيرجسون':['MF 290','MF 375','MF 385','MF 399'],'جون دير':['5 Series','6 Series'],'باجاج':['RE (ركشة)','بوكسر','بلسر'],'تي في إس':['King (ركشة)','HLX','أباتشي'],'هاوجي':['HJ125','HJ150']};
+// صنف كل سيارة، والباقي في القائمة صالون
+const BODY={'دفع رباعي':'لاندكروزر,برادو,فورتشنر,راف 4,إف جي كروزر,راش,أفانزا,إرتيجا,كريتا,توسان,سانتافي,سبورتاج,سورينتو,إكس تريل,باترول,باثفايندر,أوتلاندر,باجيرو,فيتارا,جيمني,CR-V,بايلوت,CX-5,MU-X,تيريوس,كابتيفا,تاهو,إكسبلورر,إكسبيديشن,G-Class,X3,X5,RX,GX,LX,داستر,تيجوان,كولراي,أزكارا,تيجو 2,تيجو 4,تيجو 7,تيجو 8,CS35,CS75,H6,S3','بوكس (بيك أب)':'بوكس,هايلكس,نافارا,بيك أب,L200,BT-50,ديماكس,سلفرادو,رينجر,F-150,أماروك,وينجل,بوير,T6,T8,تونلاند','ميكروباص وأمجاد':'هايس,H1,أورفان,كارنفال,سبرنتر,جران ماكس,كاري,بارتنر','حافلة':'كوستر,كاونتي,سيفيليان,روزا','دفار':'دينا,H100,HD65,HD72,K2700,K3000,كانتر,NPR,NQR,دلتا,أومارك','شاحنة ولوري':'فوسو,FVR,أكتروس,أتيجو,أومان,هوو,TGA,TGS,FH,FM','ركشة':'RE (ركشة),King (ركشة)','دراجة نارية (موتر)':'بوكسر,بلسر,HLX,أباتشي,HJ125,HJ150','جرار وآليات':'MF 290,MF 375,MF 385,MF 399,5 Series,6 Series'};
+const bodyOf=m=>Object.keys(BODY).find(t=>BODY[t].split(',').includes(m))||'صالون';
+const carsOf=(brand,t)=>(CARS[brand]||[]).filter(m=>!t||t==='قطع غيار'||t==='أخرى'||bodyOf(m)===t);
+const brandsOf=t=>[...Object.keys(CARS).filter(b=>carsOf(b,t).length),'أخرى'];
 const CHOICES={
-  'الفئة':['ستاندرد','نص فل','فل','فل كامل (فل أوبشن)'],
+  'التجهيز':['ستاندرد','نص فل','فل','فل كامل (فل أوبشن)'],
   'الماركة':[...Object.keys(CARS),'أخرى'],
   'الموديل':[...Array.from({length:48},(_,i)=>String(2027-i)),'أقدم من 1980'],
   'الاستخدام':['سكنية','زراعية'],
@@ -73,7 +78,7 @@ const CHOICES={
 const SINCE=new Date('2026-12-30T00:00:00+03:00');
 const rate=a=>new Date(a.pledged_at)<SINCE?1:2.5;
 const fee=(price,pct)=>Math.round(price*pct/100);
-const OPTIONAL=['حجم الماكينة','الفئة','المقاس أو عدد القطع','اللون','الخامة','سنوات الخبرة','أوقات العمل'];
+const OPTIONAL=['حجم الماكينة','التجهيز','المقاس أو عدد القطع','اللون','الخامة','سنوات الخبرة','أوقات العمل'];
 const carLine=a=>a.type!=='سيارة'?'':[a.details?.['الممشى بالكيلومتر']&&'ماشة '+a.details['الممشى بالكيلومتر']+' كيلو',a.details?.['حجم الماكينة']&&'حجم الماكينة '+a.details['حجم الماكينة']].filter(Boolean).join('، ');
 const label=a=>a.type==='خدمة'?'خدمة: '+(a.details?.['نوع الخدمة']||''):a.type+' لل'+a.purpose;
 let user=null,ads=[],type='شقة';
@@ -109,9 +114,9 @@ async function home(){
   ${filters.cat==='العقارات'?`<div class="cats">${[['','كل العقارات'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع'],['محل','محلات']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>`:''}
   ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
   <div class="search">
-  ${SUB[CATS[filters.cat]?.[0]]?`<select aria-label="النوع" onchange="filters.sub=this.value;showList()"><option value="">كل الأنواع</option>${pick(CHOICES[SUB[CATS[filters.cat][0]]],filters.sub)}</select>`:''}
-  ${filters.cat==='السيارات'?`<select aria-label="الماركة" onchange="filters.brand=this.value;filters.car='';home()"><option value="">كل الماركات</option>${pick(CHOICES['الماركة'],filters.brand)}</select>`:''}
-  ${filters.cat==='السيارات'&&CARS[filters.brand]?`<select aria-label="اسم السيارة" onchange="filters.car=this.value;showList()"><option value="">كل سيارات ${esc(filters.brand)}</option>${pick(CARS[filters.brand],filters.car)}</select>`:''}
+  ${SUB[CATS[filters.cat]?.[0]]?`<select aria-label="النوع" onchange="filters.sub=this.value;filters.brand='';filters.car='';home()"><option value="">كل الأنواع</option>${pick(CHOICES[SUB[CATS[filters.cat][0]]],filters.sub)}</select>`:''}
+  ${filters.cat==='السيارات'?`<select aria-label="الماركة" onchange="filters.brand=this.value;filters.car='';home()"><option value="">كل الماركات</option>${pick(brandsOf(filters.sub),filters.brand)}</select>`:''}
+  ${filters.cat==='السيارات'&&CARS[filters.brand]?`<select aria-label="فئة السيارة" onchange="filters.car=this.value;showList()"><option value="">كل سيارات ${esc(filters.brand)}</option>${pick(carsOf(filters.brand,filters.sub),filters.car)}</select>`:''}
   <select aria-label="الغرض" onchange="filters.purpose=this.value;showList()"><option value="">بيع وإيجار</option>${pick(['بيع','إيجار'],filters.purpose)}</select>
   <select aria-label="الولاية" onchange="filters.state=this.value;showList()"><option value="">كل الولايات</option>${pick(STATES,filters.state)}</select>
   <input aria-label="المدينة أو الحي" placeholder="المدينة أو الحي" value="${esc(filters.city)}" oninput="filters.city=this.value.trim();showList()">
@@ -119,7 +124,7 @@ async function home(){
   </div><div id="list"></div><p style="text-align:center"><a href="privacy.html">الخصوصية والشروط</a></p>`;
   showList();
 }
-const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b>${esc(a.title)}</b><span class="price">${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','اسم السيارة','الموديل','الفئة'].map(k=>a.details?.[k]).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`;
+const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b>${esc(a.title)}</b><span class="price">${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','فئة السيارة','الموديل','التجهيز'].map(k=>a.details?.[k]).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`;
 let myTab='available';
 const soldOut=a=>a.status.startsWith('تم');
 const myTabs={
@@ -151,7 +156,7 @@ async function manage(listing,action){
 function showList(){
   const f=filters;
   // المباع والمؤجر ما يظهر في البحث، إلا لصاحبه
-  const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.type||a.type===f.type)&&(!f.cat||catOf(a.type)===f.cat)&&(!f.sub||a.details?.[SUB[a.type]]===f.sub)&&(!f.brand||a.details?.['الماركة']===f.brand)&&(!f.car||a.details?.['اسم السيارة']===f.car)&&(!f.purpose||a.purpose===f.purpose)&&(!f.state||a.city.startsWith(f.state+'، '))&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
+  const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.type||a.type===f.type)&&(!f.cat||catOf(a.type)===f.cat)&&(!f.sub||a.details?.[SUB[a.type]]===f.sub)&&(!f.brand||a.details?.['الماركة']===f.brand)&&(!f.car||a.details?.['فئة السيارة']===f.car)&&(!f.purpose||a.purpose===f.purpose)&&(!f.state||a.city.startsWith(f.state+'، '))&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
   document.getElementById('list').innerHTML=found.map(card).join('')||'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>';
 }
 
@@ -416,14 +421,20 @@ function setType(t){
     :'أقسم بالله العظيم أن أدفع 2.5% من قيمة البيع أو الإيجار عمولةً لتطبيق سودان دار، إذا تم البيع أو التأجير.';
   document.getElementById('extra').innerHTML=TYPES[t].map((k,i)=>{
     const need=OPTIONAL.includes(k)?'':'required';
-    if(k==='الماركة')return `<label>${k}<select name="x${i}" onchange="setBrand(this.value)" required><option value="">اختر</option>${options(CHOICES[k])}</select></label>`;
-    if(k==='اسم السيارة')return `<label>${k}<select id="carName" name="x${i}" onchange="setCar(this.value)" required><option value="">اختر الماركة أول</option></select></label><label id="otherBox" hidden>اكتب اسم السيارة<input name="other" maxlength="80"></label>`;
+    if(k==='نوع السيارة')return `<label>${k}<select id="body" name="x${i}" onchange="setBody(this.value)" required><option value="">اختر</option>${options(CHOICES[k])}</select></label>`;
+    if(k==='الماركة')return `<label>${k}<select id="brand" name="x${i}" onchange="setBrand(this.value)" required><option value="">اختر</option>${options(CHOICES[k])}</select></label>`;
+    if(k==='فئة السيارة')return `<label>${k}<select id="carName" name="x${i}" onchange="setCar(this.value)" required><option value="">اختر الماركة أول</option></select></label><label id="otherBox" hidden>اكتب فئة السيارة<input name="other" maxlength="80"></label>`;
     if(k==='حجم الماكينة')return `<label>${k} (اختياري)<input name="x${i}" maxlength="30" placeholder="مثلاً: 1600 سي سي"></label>`;
     return `<label>${k==='الموديل'?'الموديل (سنة الصنع)':k}${need?'':' (اختياري)'}${CHOICES[k]?`<select name="x${i}" ${need}><option value="">اختر</option>${options(CHOICES[k])}</select>`:`<input name="x${i}" maxlength="80" ${need}>`}</label>`;
   }).join('');
 }
+function setBody(t){
+  document.getElementById('brand').innerHTML='<option value="">اختر</option>'+options(brandsOf(t));
+  document.getElementById('carName').innerHTML='<option value="">اختر الماركة أول</option>';
+  setCar('');
+}
 function setBrand(b){
-  const list=[...(CARS[b]||[]),'أخرى'];
+  const list=[...carsOf(b,document.getElementById('body').value),'أخرى'];
   document.getElementById('carName').innerHTML=(b==='أخرى'?'':'<option value="">اختر</option>')+options(list);
   setCar(document.getElementById('carName').value);
 }
@@ -435,7 +446,7 @@ async function publish(e){
   e.preventDefault();
   const f=Object.fromEntries(new FormData(e.target));
   const details=Object.fromEntries(TYPES[type].map((k,i)=>[k,f['x'+i]]).filter(([,v])=>v));
-  if(details['اسم السيارة']==='أخرى')details['اسم السيارة']=f.other.trim();
+  if(details['فئة السيارة']==='أخرى')details['فئة السيارة']=f.other.trim();
   const {purpose,title,price,phone,description}=f;
   const t=type, area=isRealty(t)?f.area:null;
   const city=f.state+'، '+f.city.trim();
