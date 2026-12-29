@@ -64,6 +64,10 @@ const CHOICES={
   'الحالة':['جديد','مستعمل'],
   'صنف الأثاث':['غرف نوم','أطقم وكراسي جلوس','سراير وعناقريب','سفرة وطاولات','دواليب وخزن','مطابخ','أثاث مكتبي','أثاث أطفال','سجاد وستائر','أخرى'],
   'نوع الخدمة':['بناء ومقاولات','كهرباء','طاقة شمسية','سباكة','نجارة','حدادة وألمنيوم','دهان وديكور','تكييف وتبريد','صيانة أجهزة','ميكانيكا سيارات','نقل وترحيل','نظافة','دروس وتعليم','تمريض ورعاية منزلية','تصوير ومناسبات','طبخ وضيافة','خياطة','تصميم وبرمجة','أخرى']};
+// الإعلانات المنشورة قبل التاريخ دا حلف أصحابها على 1%، فتفضل على 1%
+const SINCE=new Date('2026-12-30T00:00:00+03:00');
+const rate=a=>new Date(a.pledged_at)<SINCE?1:2.5;
+const fee=(price,pct)=>Math.round(price*pct/100);
 const OPTIONAL=['رقم الموديل أو الفئة','المقاس أو عدد القطع','اللون','الخامة','سنوات الخبرة','أوقات العمل'];
 const label=a=>a.type==='خدمة'?'خدمة: '+(a.details?.['نوع الخدمة']||''):a.type+' لل'+a.purpose;
 let user=null,ads=[],type='شقة';
@@ -157,7 +161,7 @@ async function openAdmin(){
   app.innerHTML=`${back}<h2>حساب استلام العمولة</h2><form onsubmit="saveBank(event)"><label>اسم البنك ورقم الحساب واسم صاحبه<textarea name="bank" rows="3">${esc(bank)}</textarea></label><button class="main">حفظ</button></form><h2>منتظرة المراجعة</h2>`+
   (ads.filter(waiting).map(a=>`<p>${info(a)}<button onclick="show(${a.id})">التفاصيل</button> <button class="main" onclick="reviewAd(${a.id},true)">موافقة</button> <button onclick="reviewAd(${a.id},false)">رفض</button></p>`).join('')||'<p>ما في إعلانات منتظرة.</p>')+
   reports+banned+deeds+debts+'<h2>العمولة</h2>'+
-  (ads.filter(done).map(a=>`<p>${info(a)}${esc(a.status)}، العمولة: <span class="price">${money(Math.round(a.price/100))}</span> ${paid.has(a.id)?'تم التحصيل':`<button onclick="markPaid(${a.id})">تم التحصيل</button>`}</p>`).join('')||'<p>ما في إعلانات تم بيعها أو تأجيرها.</p>');
+  (ads.filter(done).map(a=>`<p>${info(a)}${esc(a.status)}، العمولة: <span class="price">${money(fee(a.price,rate(a)))}</span> (${rate(a)}%) ${paid.has(a.id)?'تم التحصيل':`<button onclick="markPaid(${a.id})">تم التحصيل</button>`}</p>`).join('')||'<p>ما في إعلانات تم بيعها أو تأجيرها.</p>');
 }
 async function reviewAd(listing,ok){
   const {error}=await sb.rpc('review_listing',{listing,ok});
@@ -167,22 +171,22 @@ async function reviewAd(listing,ok){
 async function markPaid(id){
   const a=ads.find(a=>a.id===id);
   if(!confirm('تأكيد استلام العمولة؟'))return;
-  const {error}=await sb.from('commissions').insert({listing_id:id,amount:Math.round(a.price/100)});
+  const {error}=await sb.from('commissions').insert({listing_id:id,amount:fee(a.price,rate(a))});
   if(error)return alert(error.message);
   openAdmin();
 }
 
 async function getBank(){const {data}=await sb.from('settings').select('bank').single();return data?.bank||''}
-async function payPage(value=''){
+async function payPage(value='',pct=2.5){
   const bank=await getBank();
-  app.innerHTML=`${back}<h2>دفع العمولة (1%)</h2><form onsubmit="return false">
-  <label>قيمة البيع أو الشراء بالجنيه<input type="number" min="0" inputmode="numeric" value="${esc(value)}" oninput="calc(this.value)"></label>
+  app.innerHTML=`${back}<h2>دفع العمولة (${pct}%)</h2><form onsubmit="return false">
+  <label>قيمة البيع أو الشراء بالجنيه<input type="number" min="0" inputmode="numeric" value="${esc(value)}" oninput="calc(this.value,${pct})"></label>
   <label>مبلغ العمولة<input id="fee" readonly></label></form>
   <h2>رقم الحساب البنكي</h2>`+
   (bank?`<p><b style="white-space:pre-line">${esc(bank)}</b></p><button id="copy" onclick="copyBank()">نسخ</button><p><small>اتأكد من اسم صاحب الحساب قبل التحويل، واحتفظ بإشعار التحويل.</small></p>`:'<p>لسه ما تمت إضافة رقم الحساب.</p>');
-  calc(value);
+  calc(value,pct);
 }
-function calc(v){document.getElementById('fee').value=v>0?money(Math.round(v/100)):''}
+function calc(v,pct){document.getElementById('fee').value=v>0?money(fee(v,pct)):''}
 async function copyBank(){
   try{await navigator.clipboard.writeText(await getBank());document.getElementById('copy').textContent='تم النسخ'}
   catch(e){alert('ما قدرت أنسخ، اكتب الرقم يدوي')}
@@ -257,7 +261,7 @@ async function closeReport(id,listing,hide){
 async function debtSection(){
   const {data}=await sb.from('closed_debts').select('*').order('id');
   if(!data?.length)return '';
-  return '<h2>عمولة على حسابات محذوفة</h2>'+data.map(d=>`<p><b>${esc(d.title)}</b>، ${esc(d.city)}<br>المعلن: <bdi dir="ltr">${esc(d.phone)}</bdi><br>العمولة: <span class="price">${money(Math.round(d.price/100))}</span></p>`).join('');
+  return '<h2>عمولة على حسابات محذوفة</h2>'+data.map(d=>`<p><b>${esc(d.title)}</b>، ${esc(d.city)}<br>المعلن: <bdi dir="ltr">${esc(d.phone)}</bdi><br>العمولة: <span class="price">${new Date(d.created_at)<SINCE?money(fee(d.price,1)):money(fee(d.price,1))+' (1%) أو '+money(fee(d.price,2.5))+' (2.5%) حسب تاريخ نشر الإعلان'}</span></p>`).join('');
 }
 async function deleteAccount(){
   if(prompt('حذف الحساب بيمسح إعلاناتك وصورك نهائياً. للتأكيد اكتب: حذف')?.trim()!=='حذف')return;
@@ -399,8 +403,8 @@ function setType(t){
   document.getElementById('priceText').textContent=service?'السعر يبدأ من (بالجنيه)':'السعر بالجنيه';
   document.getElementById('picsText').textContent=service?'صور من أعمالك (اختياري، حتى 6)':'الصور (من 1 إلى 6)';
   document.getElementById('oathText').textContent=service
-    ?'أقسم بالله العظيم أن أدفع 1% من قيمة كل خدمة أتفق عليها عن طريق تطبيق سودان دار عمولةً للتطبيق.'
-    :'أقسم بالله العظيم أن أدفع 1% من قيمة البيع أو الإيجار عمولةً لتطبيق سودان دار، إذا تم البيع أو التأجير.';
+    ?'نشر الخدمات مجاني. أقر بأن معلومات خدمتي صحيحة.'
+    :'أقسم بالله العظيم أن أدفع 2.5% من قيمة البيع أو الإيجار عمولةً لتطبيق سودان دار، إذا تم البيع أو التأجير.';
   document.getElementById('extra').innerHTML=TYPES[t].map((k,i)=>{
     const need=OPTIONAL.includes(k)?'':'required';
     return `<label>${k}${need?'':' (اختياري)'}${CHOICES[k]?`<select name="x${i}" ${need}><option value="">اختر</option>${options(CHOICES[k])}</select>`:`<input name="x${i}" maxlength="80" ${need}>`}</label>`;
@@ -450,7 +454,7 @@ async function setStatus(id,status){
   const {error}=await sb.from('listings').update({status}).eq('id',id);
   if(error)return alert(error.message);
   await home();
-  if(status.startsWith('تم'))return payPage(ads.find(a=>a.id===id)?.price);
+  if(status.startsWith('تم')){const a=ads.find(a=>a.id===id);return payPage(a?.price,a?rate(a):2.5)}
   show(id);
 }
 
