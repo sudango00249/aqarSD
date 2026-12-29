@@ -24,7 +24,7 @@ button,.btn{cursor:pointer}.main,[aria-pressed=true]{background:var(--g);border-
 .actions button:not(.main){background:transparent;color:#fff;border-color:#fff8}
 .search{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.search>*{min-width:0}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.ad{display:block;text-align:right;padding:0;overflow:hidden;border-radius:18px;box-shadow:0 2px 10px #0001}
+.ad{display:block;text-align:start;padding:0;overflow:hidden;border-radius:18px;box-shadow:0 2px 10px #0001}
 .ad img,.noimg{display:block;width:100%;height:170px;object-fit:cover;margin:0;border-radius:0;background:var(--line)}
 .noimg{display:grid;place-items:center;color:var(--mute)}
 .info{display:block;padding:12px}.info b,.info .price,.info small{display:block}
@@ -47,6 +47,94 @@ const URL_='https://cvtruiabfczaeuowwbkr.supabase.co';
 // المفتاح العام فقط. لا تضع هنا مفتاح secret أو service_role أبداً
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN2dHJ1aWFiZmN6YWV1b3d3YmtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODY2MzQsImV4cCI6MjExMzg2MjYzNH0.O1hnTvpXS-PiT3Hjtw_y2g0HcWSuYCfsjsz8oo0wdao';
 const app=document.getElementById('app');
+// اللغتين: البيانات تتحفظ بالعربي، والإنجليزي ترجمة للعرض فقط
+let lang='ar';
+try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch{}
+const EN={
+'المساحة':'Area','●':'●',
+'العقارات':'Real estate','السيارات':'Cars','الأثاث':'Furniture','الخدمات':'Services','الكل':'All',
+'شقة':'Apartment','بيت':'House','أرض':'Land','مزرعة':'Farm','محل':'Shop','سيارة':'Car','أثاث':'Furniture','خدمة':'Service',
+'كل العقارات':'All properties','شقق':'Apartments','بيوت':'Houses','أراضي':'Lands','مزارع':'Farms','محلات':'Shops','كل الأراضي':'All lands','سكنية':'Residential','زراعية':'Agricultural',
+'بيع':'Sale','إيجار':'Rent','بيع وإيجار':'Sale and rent','للبيع':'for Sale','للإيجار':'for Rent',
+'الخرطوم':'Khartoum','الجزيرة':'Al Jazirah','البحر الأحمر':'Red Sea','نهر النيل':'River Nile','الشمالية':'Northern','القضارف':'Gedaref','كسلا':'Kassala','سنار':'Sennar','النيل الأزرق':'Blue Nile','النيل الأبيض':'White Nile','شمال كردفان':'North Kordofan','جنوب كردفان':'South Kordofan','غرب كردفان':'West Kordofan','شمال دارفور':'North Darfur','جنوب دارفور':'South Darfur','شرق دارفور':'East Darfur','غرب دارفور':'West Darfur','وسط دارفور':'Central Darfur',
+'غرف النوم':'Bedrooms','الحمامات':'Bathrooms','الدور':'Floor','عدد الأدوار':'Number of floors','الأبعاد':'Dimensions','نوع الملكية':'Ownership type','الاستخدام':'Use','مصدر المياه':'Water source','الكهرباء':'Electricity','المحاصيل':'Crops','النشاط المناسب':'Suitable business','عدد الأبواب':'Number of doors',
+'نوع السيارة':'Vehicle type','الماركة':'Make','فئة السيارة':'Model','الموديل':'Year','الموديل (سنة الصنع)':'Year','التجهيز':'Trim','الممشى بالكيلومتر':'Mileage (km)','حجم الماكينة':'Engine size','ناقل الحركة':'Transmission','الوقود':'Fuel','الحالة':'Condition','اللون':'Color',
+'صنف الأثاث':'Furniture category','المقاس أو عدد القطع':'Size or number of pieces','الخامة':'Material','نوع الخدمة':'Service type','منطقة الخدمة':'Service area','سنوات الخبرة':'Years of experience','أوقات العمل':'Working hours',
+'صالون':'Sedan','دفع رباعي':'4x4 / SUV','بوكس (بيك أب)':'Pickup','ميكروباص وأمجاد':'Van / minibus','حافلة':'Bus','شاحنة ولوري':'Truck','دفار':'Light truck','ركشة':'Rickshaw','دراجة نارية (موتر)':'Motorcycle','جرار وآليات':'Tractor and machinery','قطع غيار':'Spare parts','أخرى':'Other',
+'ستاندرد':'Standard','نص فل':'Mid option','فل':'Full','فل كامل (فل أوبشن)':'Full option','أقدم من 1980':'Older than 1980','أوتوماتيك':'Automatic','عادي':'Manual','بنزين':'Petrol','جازولين':'Diesel','غاز':'Gas','هجين':'Hybrid','كهرباء':'Electric','بدون':'None','جديد':'New','مستعمل':'Used',
+'غرف نوم':'Bedroom sets','أطقم وكراسي جلوس':'Sofas and chairs','سراير وعناقريب':'Beds','سفرة وطاولات':'Dining and tables','دواليب وخزن':'Wardrobes and cabinets','مطابخ':'Kitchens','أثاث مكتبي':'Office furniture','أثاث أطفال':'Children furniture','سجاد وستائر':'Carpets and curtains',
+'بناء ومقاولات':'Construction','طاقة شمسية':'Solar power','سباكة':'Plumbing','نجارة':'Carpentry','حدادة وألمنيوم':'Metal and aluminium work','دهان وديكور':'Painting and decor','تكييف وتبريد':'AC and refrigeration','صيانة أجهزة':'Appliance repair','ميكانيكا سيارات':'Car mechanic','نقل وترحيل':'Transport and moving','نظافة':'Cleaning','دروس وتعليم':'Lessons and tutoring','تمريض ورعاية منزلية':'Home nursing and care','تصوير ومناسبات':'Photography and events','طبخ وضيافة':'Catering','خياطة':'Tailoring','تصميم وبرمجة':'Design and programming',
+'عقارات، سيارات، أثاث، وخدمات':'Real estate, cars, furniture and services','+ أضف إعلان':'+ Post ad','🔔 الإشعارات':'🔔 Notifications','لوحة الإدارة':'Admin panel','سجل المستخدمين':'Users log','إعلاناتي':'My ads','دفع العمولة':'Pay commission','خروج':'Log out','دخول':'Log in',
+'كلمة البحث':'Search words','اكتب الداير تبحث عنه':'What are you looking for?','بحث':'Search','النوع':'Type','كل الأنواع':'All types','كل الماركات':'All makes','كل الموديلات (السنة)':'All years','الغرض':'Purpose','الولاية':'State','كل الولايات':'All states','المدينة أو الحي':'City or neighborhood','أعلى سعر':'Maximum price','الخصوصية والشروط':'Privacy and terms',
+'بدون صورة':'No photo','✓ موثّق':'✓ Verified','متاح':'Available','محجوز':'Reserved','تم البيع':'Sold','تم التأجير':'Rented','مرفوض':'Rejected','قيد المراجعة':'Under review','صورة الإعلان':'Ad photo','رجوع':'Back',
+'المتاحة':'Available','الموافق عليها':'Approved','المباعة والمؤجرة':'Sold and rented','المؤرشفة':'Archived','ما في إعلانات في القسم ده.':'No ads in this section.','حذف حسابي نهائياً':'Delete my account permanently','إلغاء حظر كل المعلنين':'Unblock all advertisers',
+'ما في إعلانات بالمواصفات دي. غيّر البحث.':'No ads match. Try a different search.','متأكد من حذف الإعلان؟ ما بترجع تشوفه.':'Delete this ad? You will not see it again.',
+'إعلان جديد':'New ad','القسم':'Section','نوع العقار':'Property type','عنوان الإعلان':'Ad title','اختر الولاية':'Choose state','المدينة والحي':'City and neighborhood','المساحة بالمتر المربع':'Area in square meters','رقم التواصل':'Contact number','شهادة البحث (اختياري، تشوفها الإدارة فقط)':'Land search certificate (optional, admin only)','وصف ومواصفات':'Description','أوافق وأنشر':'Agree and publish',
+'السعر يبدأ من (بالجنيه)':'Price starts from (SDG)','السعر بالجنيه':'Price (SDG)','صور من أعمالك (اختياري، حتى 6)':'Photos of your work (optional, up to 6)','الصور (من 1 إلى 6)':'Photos (1 to 6)',
+'نشر الخدمات مجاني. أقر بأن معلومات خدمتي صحيحة.':'Posting services is free. I confirm my service details are correct.',
+'أقسم بالله العظيم أن أدفع 2.5% من قيمة البيع أو الإيجار عمولةً لتطبيق سودان دار، إذا تم البيع أو التأجير.':'I swear by Almighty God to pay Sudan Dar a commission of 2.5% of the sale or rent value if the sale or rental is completed.',
+'اختر':'Choose','اختر الماركة أول':'Choose the make first','اكتب فئة السيارة':'Type the model name','اختياري':'optional','مثلاً: 1600 سي سي':'e.g. 1600 cc','مثلاً: حالة الماكينة والبودي، الجمارك والترخيص، سبب البيع':'e.g. engine and body condition, customs and license, reason for selling',
+'أقصى عدد 6 صور':'6 photos maximum','جاري رفع الصور...':'Uploading photos...','وصل إعلانك، وبيظهر للناس بعد موافقة الإدارة':'Ad received. It will appear after admin approval.',
+'رد صاحب الإعلان:':'Owner reply:','اكتب ردك':'Write your reply','الرد':'Reply','رد':'Reply','حذف الرسالة':'Delete message','ما في رسائل لسه.':'No messages yet.','اكتب سؤالك (بيظهر لكل الناس)':'Write your question (visible to everyone)','إرسال':'Send','سجّل دخولك عشان ترسل سؤال':'Log in to ask a question','تحذف الرسالة؟':'Delete this message?','الأسئلة والرسائل':'Questions and messages','رسائل كثيرة، حاول بعد ساعة':'Too many messages, try again in an hour',
+'الإشعارات':'Notifications','سؤال جديد في إعلانك':'New question on your ad','صاحب الإعلان رد عليك':'The owner replied to you','مستخدم جديد سجّل':'A new user registered','فتح الإعلان':'Open ad','ما في إشعارات.':'No notifications.','الإعلان ما ظاهر حالياً':'This ad is not visible now',
+'للتواصل:':'Contact:','اتصال':'Call','واتساب':'WhatsApp','الإدارة راجعت مستند الإعلان. ده ما ضمان للملكية.':'Admin reviewed a document for this ad. This is not a guarantee of ownership.',
+'لا تدفع قبل التحقق من شهادة البحث في مكتب تسجيلات الأراضي.':'Do not pay before checking the search certificate at the land registry.','لا تدفع قبل معاينة السيارة والتحقق من أوراقها عند الجهة المختصة.':'Do not pay before inspecting the car and verifying its papers with the authority.','لا تدفع مقدماً قبل ما تعاين وتتأكد.':'Do not pay in advance before you inspect and verify.',
+'إبلاغ عن الإعلان':'Report ad','حظر المعلن':'Block advertiser','رفع شهادة البحث (تشوفها الإدارة فقط)':'Upload search certificate (admin only)','أرشفة':'Archive','إرجاع من الأرشيف':'Restore from archive','حذف':'Delete',
+'إبلاغ عن إعلان':'Report an ad','السبب':'Reason','إعلان مزور أو محتال':'Fake or fraudulent ad','أنا المالك الحقيقي':'I am the real owner','معلومات غير صحيحة':'Incorrect information','اتباع أو اتأجر':'Already sold or rented','محتوى مسيء':'Offensive content','تفاصيل (اختياري)':'Details (optional)','إرسال البلاغ':'Send report','سبق وبلّغت عن الإعلان ده':'You already reported this ad','وصل بلاغك للإدارة، شكراً':'Your report was received, thank you',
+'ما هتشوف إعلانات المعلن ده تاني. متأكد؟':'You will not see this advertiser again. Are you sure?','حذف الحساب بيمسح إعلاناتك وصورك نهائياً. للتأكيد اكتب: حذف':'Deleting your account permanently removes your ads and photos. To confirm type: delete','حساب المدير ما بيتحذف من التطبيق':'The admin account cannot be deleted from the app','تعذر مسح الملفات، جرّب تاني':'Could not delete files, try again','تم حذف حسابك':'Your account was deleted',
+'الدخول':'Log in','الإيميل':'Email','كلمة السر':'Password','إظهار كلمة السر':'Show password','حساب جديد':'Sign up','نسيت كلمة السر؟':'Forgot password?','بالتسجيل أنت توافق على':'By signing up you agree to the','الشروط وسياسة الخصوصية':'terms and privacy policy',
+'كلمة سر جديدة':'New password','تأكيد الإيميل':'Confirm email','لو الإيميل صحيح هيوصلك رمز على':'If the email is correct, a code will be sent to','. شوف Spam كمان.':'. Check Spam too.','الرمز':'Code','كلمة السر الجديدة':'New password','تأكيد':'Confirm','إرسال الرمز تاني':'Resend code','تم تغيير كلمة السر':'Password changed','تم الإرسال':'Sent','اكتب إيميلك في خانة الإيميل أولاً':'Type your email in the email field first',
+'الإيميل أو كلمة السر غير صحيحة':'Wrong email or password','الإيميل ده مسجل من قبل، اضغط دخول':'This email is already registered, press Log in','كلمة السر لازم تكون 6 خانات على الأقل':'Password must be at least 6 characters','اكتب إيميل صحيح':'Enter a valid email','الرمز غلط أو انتهت صلاحيته':'The code is wrong or expired','تعذر إرسال الرسالة، جرّب بعد شوية':'Could not send the message, try later','انتظر دقيقة قبل ما تطلب رمز تاني':'Wait a minute before asking for another code','اختار كلمة سر غير القديمة':'Choose a password different from the old one','محاولات كتيرة، انتظر شوية وجرّب تاني':'Too many attempts, wait and try again','تأكد من اتصال الإنترنت':'Check your internet connection',
+'قيمة البيع أو الشراء بالجنيه':'Sale or purchase value (SDG)','مبلغ العمولة':'Commission amount','رقم الحساب البنكي':'Bank account','نسخ':'Copy','تم النسخ':'Copied','اتأكد من اسم صاحب الحساب قبل التحويل، واحتفظ بإشعار التحويل.':'Check the account holder name before transferring, and keep the receipt.','لسه ما تمت إضافة رقم الحساب.':'No account number added yet.','ما قدرت أنسخ، اكتب الرقم يدوي':'Could not copy, type the number manually',
+'حجم الملف أكبر من 5 ميقا':'File is larger than 5 MB','ارفع صورة أو ملف PDF':'Upload an image or PDF','وصلت شهادة البحث للإدارة':'The certificate was sent to the admin',
+'حساب استلام العمولة':'Commission receiving account','اسم البنك ورقم الحساب واسم صاحبه':'Bank name, account number and holder name','حفظ':'Save','تم الحفظ':'Saved','منتظرة المراجعة':'Waiting for review','التفاصيل':'Details','موافقة':'Approve','رفض':'Reject','ما في إعلانات منتظرة.':'No ads waiting.','العمولة':'Commission','تم التحصيل':'Collected','تأكيد استلام العمولة؟':'Confirm you received the commission?','ما في إعلانات تم بيعها أو تأجيرها.':'No sold or rented ads.','(حذفه المعلن)':'(deleted by advertiser)','المعلن:':'Advertiser:','غير مسموح':'not allowed',
+'شهادات البحث':'Search certificates','فتح شهادة البحث':'Open certificate','الملف غير موجود':'File not found','توثيق':'Verify','إلغاء التوثيق':'Remove verification','ما في شهادات مرفوعة.':'No certificates uploaded.','البلاغات':'Reports','إخفاء الإعلان':'Hide ad','تجاهل':'Ignore','ما في بلاغات.':'No reports.','عمولة على حسابات محذوفة':'Commission owed by deleted accounts','المعلنين المحظورين':'Banned advertisers','إلغاء الحظر':'Unban','إلغاء الحظر؟':'Unban?','حظر المعلن وإخفاء كل إعلاناته؟':'Ban this advertiser and hide all their ads?',
+'تويوتا':'Toyota','هيونداي':'Hyundai','كيا':'Kia','نيسان':'Nissan','ميتسوبيشي':'Mitsubishi','سوزوكي':'Suzuki','هوندا':'Honda','مازدا':'Mazda','إيسوزو':'Isuzu','دايهاتسو':'Daihatsu','شيفروليه':'Chevrolet','فورد':'Ford','مرسيدس':'Mercedes','بي إم دبليو':'BMW','لكزس':'Lexus','بيجو':'Peugeot','رينو':'Renault','فولكس فاجن':'Volkswagen','جيلي':'Geely','شيري':'Chery','شانجان':'Changan','جريت وول وهافال':'Great Wall / Haval','جاك':'JAC','فوتون':'Foton','سينوتراك':'Sinotruk','مان':'MAN','فولفو':'Volvo','ماسي فيرجسون':'Massey Ferguson','جون دير':'John Deere','باجاج':'Bajaj','تي في إس':'TVS','هاوجي':'Haojue'};
+// أسماء السيارات
+('بوكس:Box pickup,كورولا:Corolla,كامري:Camry,يارس:Yaris,أفانزا:Avanza,راش:Rush,هايلكس:Hilux,لاندكروزر:Land Cruiser,برادو:Prado,فورتشنر:Fortuner,راف 4:RAV4,إف جي كروزر:FJ Cruiser,هايس:Hiace,كوستر:Coaster,دينا:Dyna,ستارلت:Starlet,كارينا:Carina,كورونا:Corona,فيتز:Vitz,أكسنت:Accent,إلنترا:Elantra,سوناتا:Sonata,أتوس:Atos,جيتز:Getz,كريتا:Creta,توسان:Tucson,سانتافي:Santa Fe,كاونتي:County,بيكانتو:Picanto,ريو:Rio,سيراتو:Cerato,أوبتيما:Optima,سبورتاج:Sportage,سورينتو:Sorento,كارنفال:Carnival,صني:Sunny,تيدا:Tiida,سنترا:Sentra,ألتيما:Altima,ماكسيما:Maxima,إكس تريل:X-Trail,باترول:Patrol,باثفايندر:Pathfinder,نافارا:Navara,بيك أب:Pickup,أورفان:Urvan,سيفيليان:Civilian,لانسر:Lancer,أتراج:Attrage,أوتلاندر:Outlander,باجيرو:Pajero,كانتر:Canter,روزا:Rosa,فوسو:Fuso,ألتو:Alto,سويفت:Swift,ديزاير:Dzire,سياز:Ciaz,إرتيجا:Ertiga,فيتارا:Vitara,جيمني:Jimny,كاري:Carry,سيتي:City,سيفيك:Civic,أكورد:Accord,بايلوت:Pilot,مازدا 2:Mazda 2,مازدا 3:Mazda 3,مازدا 6:Mazda 6,ديماكس:D-Max,تيريوس:Terios,شاريد:Charade,جران ماكس:Gran Max,دلتا:Delta,أفيو:Aveo,كروز:Cruze,كابتيفا:Captiva,تاهو:Tahoe,سلفرادو:Silverado,فوكس:Focus,إكسبلورر:Explorer,إكسبيديشن:Expedition,رينجر:Ranger,سبرنتر:Sprinter,أكتروس:Actros,أتيجو:Atego,الفئة 3:3 Series,الفئة 5:5 Series,الفئة 7:7 Series,بارتنر:Partner,لوجان:Logan,سانديرو:Sandero,داستر:Duster,جولف:Golf,باسات:Passat,تيجوان:Tiguan,أماروك:Amarok,إمجراند:Emgrand,كولراي:Coolray,أزكارا:Azkarra,تيجو 2:Tiggo 2,تيجو 4:Tiggo 4,تيجو 7:Tiggo 7,تيجو 8:Tiggo 8,أريزو 5:Arrizo 5,إيدو:Eado,السفن:Alsvin,وينجل:Wingle,بوير:Poer,تونلاند:Tunland,أومارك:Aumark,أومان:Auman,هوو:Howo,بوكسر:Boxer,بلسر:Pulsar,أباتشي:Apache,RE (ركشة):RE (rickshaw),King (ركشة):King (rickshaw)').split(',').forEach(p=>{const [a,e]=p.split(':');EN[a]=e});
+function tr(s){
+  if(lang!=='en'||!/[\u0600-\u06FF]/.test(s))return s;
+  const t=s.trim(); return t?s.replace(t,()=>trText(t)):s;
+}
+function trText(t){
+  if(Object.hasOwn(EN,t))return EN[t];
+  let m;
+  if(t.startsWith('● '))return '● '+trText(t.slice(2));
+  if(m=t.match(/^(.*) \((مرفوض|قيد المراجعة)\)$/))return trText(m[1])+' ('+EN[m[2]]+')';
+  if(m=t.match(/^دفع العمولة \((.*)\)$/))return 'Pay commission ('+m[1]+')';
+  if(m=t.match(/^(.*) \(اختياري\)$/))return trText(m[1])+' (optional)';
+  if(m=t.match(/^(.*) \((\d+)\)$/))return trText(m[1])+' ('+m[2]+')';
+  if(m=t.match(/^كل سيارات (.*)$/))return 'All '+trText(m[1])+' models';
+  if(m=t.match(/^(شقة|بيت|أرض|مزرعة|محل|سيارة|أثاث) لل(بيع|إيجار)(?: في (.*?))?(،.*)?$/))return EN[m[1]]+' '+EN['لل'+m[2]]+(m[3]?' in '+trText(m[3]):'')+(m[4]?', '+trText(m[4].slice(1).trim()):'');
+  if(m=t.match(/^خدمة: (.*?) في (.*)$/))return 'Service: '+trText(m[1])+' in '+trText(m[2]);
+  if(t.includes('، ')||t.startsWith('،'))return t.split('،').map(x=>x.trim()?trText(x.trim()):'').join(', ').trim();
+  if(m=t.match(/^ماشة (.*) كيلو$/))return 'Mileage '+m[1]+' km';
+  if(m=t.match(/^حجم الماكينة (.*)$/))return 'Engine '+trText(m[1]);
+  if(m=t.match(/^([^:]+):\s*(.+)$/)){const k=EN[m[1]]||EN[m[1]+':'];if(k)return k.replace(/:$/,'')+': '+trText(m[2])}
+  if(m=t.match(/^(خطأ|ما اترفعت|تعذر رفع الصورة|ما اتحفظ|الإعلان اتحفظ، لكن شهادة البحث ما اترفعت): (.*)$/s))return {'خطأ':'Error','ما اترفعت':'Upload failed','تعذر رفع الصورة':'Photo upload failed','ما اتحفظ':'Not saved','الإعلان اتحفظ، لكن شهادة البحث ما اترفعت':'Ad saved, but the certificate upload failed'}[m[1]]+': '+trText(m[2]);
+  if(m=t.match(/^حصل خطأ، جرّب تاني \((.*)\)$/s))return 'Something went wrong, try again ('+m[1]+')';
+  return t.replace(/ج\.س/g,'SDG').replace(/م²/g,'m²').replace(/سجّل:/,'Registered:').replace(/آخر دخول:/,'Last login:').replace(/ما أكد الإيميل/,'email not confirmed');
+}
+if(lang==='en'){
+  document.documentElement.lang='en';document.documentElement.dir='ltr';
+  const skip=n=>(n.nodeType===1?n:n.parentElement)?.closest('[translate=no],script,style,textarea');
+  const walk=n=>{
+    if(n.nodeType===3){if(!skip(n)){const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}return}
+    if(n.nodeType!==1)return;
+    // القيمة المحفوظة تفضل بالعربي
+    if(n.tagName==='OPTION'&&!n.hasAttribute('value'))n.setAttribute('value',n.textContent);
+    for(const a of ['placeholder','aria-label','alt']){const v=n.getAttribute(a);if(v&&tr(v)!==v)n.setAttribute(a,tr(v))}
+    n.childNodes.forEach(walk);
+  };
+  new MutationObserver(list=>list.forEach(m=>m.type==='characterData'?walk(m.target):m.addedNodes.forEach(walk)))
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+  walk(document.body);
+  for(const f of ['alert','confirm','prompt']){const old=window[f].bind(window);window[f]=(m,...r)=>old(tr(String(m)),...r)}
+}
+function toggleLang(){
+  try{localStorage.setItem('lang',lang==='en'?'ar':'en')}catch{return alert('المتصفح ما بيسمح بحفظ اللغة')}
+  location.reload();
+}
 const TYPES={'شقة':['غرف النوم','الحمامات','الدور'],'بيت':['غرف النوم','الحمامات','عدد الأدوار'],'أرض':['الأبعاد','نوع الملكية','الاستخدام'],'مزرعة':['مصدر المياه','الكهرباء','المحاصيل'],'محل':['النشاط المناسب','عدد الأبواب','الدور'],
 'سيارة':['نوع السيارة','الماركة','فئة السيارة','الموديل','التجهيز','الممشى بالكيلومتر','حجم الماكينة','ناقل الحركة','الوقود','الحالة','اللون'],
 'أثاث':['صنف الأثاث','الحالة','المقاس أو عدد القطع','الخامة','اللون'],
@@ -87,7 +175,7 @@ const STATES=['الخرطوم','الجزيرة','البحر الأحمر','نه�
 const filters={q:'',cat:'',sub:'',brand:'',car:'',year:'',state:'',use:'',archive:false,type:'',purpose:'',city:'',max:''};
 const pick=(a,v)=>a.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const money=n=>Number(n).toLocaleString('en')+' ج.س';
+const money=n=>Number(n).toLocaleString('en')+(lang==='en'?' SDG':' ج.س');
 const options=a=>a.map(o=>`<option>${o}</option>`).join('');
 const img=p=>`<img src="${esc(sb.storage.from('photos').getPublicUrl(p).data.publicUrl)}" alt="صورة الإعلان" loading="lazy">`;
 // تصغير الصورة قبل الرفع عشان الإنترنت الضعيف
@@ -105,12 +193,13 @@ async function home(){
   ads=res.data;
   if(user){const {data}=await sb.from('blocks').select('blocked');const no=new Set((data||[]).map(x=>x.blocked));ads=ads.filter(a=>!no.has(a.owner))}
   const isAdmin=user?(await sb.rpc('is_admin')).data===true:false;
-  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1>سودان دار<br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>عقارات، سيارات، أثاث، وخدمات</small></div></div>
+  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1><span translate="no">سودان دار</span><br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>عقارات، سيارات، أثاث، وخدمات</small></div></div>
   <div class="actions"><button class="main" onclick="${user?'newAd()':'login()'}">+ أضف إعلان</button>
   ${user?'<button id="bell" onclick="notifications()">🔔 الإشعارات</button>':''}
   ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button><button onclick="usersLog()">سجل المستخدمين</button>':''}
   ${user?'<button onclick="myAds()">إعلاناتي</button>':''}
   ${user?'<button onclick="payPage()">دفع العمولة</button>':''}
+  <button translate="no" onclick="toggleLang()">${lang==='en'?'عربي':'English'}</button>
   <button onclick="${user?'logout()':'login()'}">${user?'خروج':'دخول'}</button></div></header>`+
   `<div class="cats">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${filters.cat===v}" onclick="setMain('${v}')">${v||'الكل'}</button>`).join('')}</div>
   ${filters.cat==='العقارات'?`<div class="cats">${[['','كل العقارات'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع'],['محل','محلات']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>`:''}
@@ -131,7 +220,7 @@ async function home(){
   showList();
   countNotes();
 }
-const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b>${esc(a.title)}</b><span class="price">${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','فئة السيارة','الموديل','التجهيز'].map(k=>a.details?.[k]).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`;
+const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b translate="no">${esc(a.title)}</b><span class="price">${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','فئة السيارة','الموديل','التجهيز'].map(k=>tr(a.details?.[k]||'')).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`;
 let myTab='available';
 const soldOut=a=>a.status.startsWith('تم');
 const myTabs={
@@ -152,7 +241,7 @@ async function myAds(tab=myTab){
 }
 // توحيد الحروف عشان "اكسنت" تلقى "أكسنت"
 const norm=t=>String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u065F]/g,'');
-const matches=(a,q)=>{const text=norm([a.title,a.description,a.city,a.type,a.purpose,...Object.values(a.details||{})].join(' '));return norm(q).split(/\s+/).every(w=>text.includes(w))};
+const matches=(a,q)=>{const text=norm([a.title,a.description,a.city,a.type,a.purpose,...Object.values(a.details||{})].flatMap(v=>[v,EN[v]||'',...String(v||'').split('، ').map(p=>EN[p]||'')]).join(' '));return norm(q).split(/\s+/).every(w=>text.includes(w))};
 function doSearch(e){e.preventDefault();filters.q=e.target.q.value.trim();e.target.q.blur();showList();document.getElementById('list').scrollIntoView({behavior:'smooth'})}
 function setMain(v){filters.cat=v;filters.type='';filters.sub='';filters.brand='';filters.car='';filters.year='';filters.use='';home()}
 function setCat(v){filters.type=v;filters.use='';home()}
@@ -288,7 +377,7 @@ async function debtSection(){
   return '<h2>عمولة على حسابات محذوفة</h2>'+data.map(d=>`<p><b>${esc(d.title)}</b>، ${esc(d.city)}<br>المعلن: <bdi dir="ltr">${esc(d.phone)}</bdi><br>العمولة: <span class="price">${new Date(d.created_at)<SINCE?money(fee(d.price,1)):money(fee(d.price,1))+' (1%) أو '+money(fee(d.price,2.5))+' (2.5%) حسب تاريخ نشر الإعلان'}</span></p>`).join('');
 }
 async function deleteAccount(){
-  if(prompt('حذف الحساب بيمسح إعلاناتك وصورك نهائياً. للتأكيد اكتب: حذف')?.trim()!=='حذف')return;
+  if(prompt('حذف الحساب بيمسح إعلاناتك وصورك نهائياً. للتأكيد اكتب: حذف')?.trim().toLowerCase()!==(lang==='en'?'delete':'حذف'))return;
   if((await sb.rpc('is_admin')).data===true)return alert('حساب المدير ما بيتحذف من التطبيق');
   for(const bucket of ['photos','deeds']){
     for(;;){
@@ -416,7 +505,7 @@ function setSection(cat){
   document.querySelector('[name=type]').innerHTML=options(list);
   document.getElementById('typeBox').hidden=list.length<2;
   setType(list[0]);
-  document.querySelector('[name=description]').placeholder=cat==='السيارات'?'مثلاً: حالة الماكينة والبودي، الجمارك والترخيص، سبب البيع':'';
+  document.querySelector('[name=description]').placeholder=cat==='السيارات'?tr('مثلاً: حالة الماكينة والبودي، الجمارك والترخيص، سبب البيع'):'';
 }
 function setType(t){
   type=t;
@@ -492,15 +581,15 @@ async function loadComments(id){
   const list=data.filter(c=>!hidden.includes(c.user_id));
   box.innerHTML=`<h3>الأسئلة والرسائل (${list.length})</h3>`+
   (list.map(c=>`<div style="border:1px solid #dde5e0;border-radius:12px;padding:10px;margin:8px 0">
-    <p style="margin:0;white-space:pre-wrap">${esc(c.body)}</p><small>${day(c.created_at)}</small>
-    ${c.reply?`<p style="margin:8px 0 0;white-space:pre-wrap"><b>رد صاحب الإعلان:</b> ${esc(c.reply)}</p>`:''}
+    <p translate="no" style="margin:0;white-space:pre-wrap">${esc(c.body)}</p><small>${day(c.created_at)}</small>
+    ${c.reply?`<p style="margin:8px 0 0;white-space:pre-wrap"><b>رد صاحب الإعلان:</b> <span translate="no">${esc(c.reply)}</span></p>`:''}
     ${mine&&!c.reply?`<form onsubmit="sendReply(event,${id},${c.id})"><input name="t" maxlength="500" placeholder="اكتب ردك" aria-label="الرد" required><button class="main">رد</button></form>`:''}
     ${user&&(mine||admin||user.id===c.user_id)?`<button class="danger" onclick="removeComment(${id},${c.id})">حذف الرسالة</button>`:''}
   </div>`).join('')||'<p>ما في رسائل لسه.</p>')+
   (mine?'':user?`<form onsubmit="ask(event,${id})"><label>اكتب سؤالك (بيظهر لكل الناس)<textarea name="t" maxlength="500" required></textarea></label><button class="main">إرسال</button></form>`
     :'<p><button onclick="login()">سجّل دخولك عشان ترسل سؤال</button></p>');
 }
-const day=t=>new Date(t).toLocaleDateString('ar-EG-u-nu-latn');
+const day=t=>new Date(t).toLocaleDateString(lang==='en'?'en-GB':'ar-EG-u-nu-latn');
 async function ask(e,id){
   e.preventDefault();const btn=e.submitter,body=e.target.t.value.trim();if(!body)return;btn.disabled=true;
   const {error}=await sb.from('comments').insert({listing_id:id,body});
@@ -531,7 +620,7 @@ async function notifications(){
   app.innerHTML=`${back}<h2>الإشعارات</h2>`+((data||[]).map(x=>{
     const fresh=!seen||new Date(x.at)>new Date(seen);
     return `<div style="border:1px solid #dde5e0;border-radius:12px;padding:10px;margin:8px 0">
-    <b>${fresh?'● ':''}${text[x.kind]}</b>${x.title?`<br><small>${esc(x.title)}</small>`:''}<p style="margin:6px 0"><bdi>${esc(x.body)}</bdi></p><small>${day(x.at)}</small>
+    <b>${fresh?'● ':''}${text[x.kind]}</b>${x.title?`<br><small translate="no">${esc(x.title)}</small>`:''}<p style="margin:6px 0"><bdi translate="no">${esc(x.body)}</bdi></p><small>${day(x.at)}</small>
     ${x.listing_id?`<br><button onclick="openAd(${x.listing_id})">فتح الإعلان</button>`:''}</div>`}).join('')||'<p>ما في إشعارات.</p>');
   if(data?.length)try{localStorage.setItem('seen_'+user.id,data[0].at)}catch{}
 }
@@ -544,10 +633,10 @@ async function usersLog(){
 function show(id){
   const a=ads.find(a=>a.id===id);
   const done=a.purpose==='بيع'?'تم البيع':'تم التأجير';
-  app.innerHTML=`${back}<h2>${esc(a.title)}</h2>${(a.photos||[]).map(img).join('')}<p class="price">${money(a.price)}</p>
+  app.innerHTML=`${back}<h2 translate="no">${esc(a.title)}</h2>${(a.photos||[]).map(img).join('')}<p class="price">${money(a.price)}</p>
   <p>${esc(label(a))} في ${esc(a.city)}<br>${a.area?'المساحة: '+esc(a.area)+' م²<br>':''}
   ${Object.entries(a.details).map(([k,v])=>esc(k)+': '+esc(v)).join('<br>')}</p>
-  ${carLine(a)?`<p><b>${esc(carLine(a))}</b></p>`:''}<p>${esc(a.description)}</p><p>للتواصل: <bdi dir="ltr">${esc(a.phone)}</bdi></p>
+  ${carLine(a)?`<p><b>${esc(carLine(a))}</b></p>`:''}<p translate="no">${esc(a.description)}</p><p>للتواصل: <bdi dir="ltr">${esc(a.phone)}</bdi></p>
   <div class="contact"><a class="btn main" href="tel:${esc(a.phone)}">اتصال</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${String(a.phone).replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'249')}">واتساب</a></div>
   <p>الحالة: ${esc(a.status)}</p>
   ${a.verified?'<p><span class="tag">✓ موثّق</span> <small>الإدارة راجعت مستند الإعلان. ده ما ضمان للملكية.</small></p>':''}
