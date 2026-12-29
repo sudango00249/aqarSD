@@ -47,7 +47,7 @@ const URL_='https://cvtruiabfczaeuowwbkr.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN2dHJ1aWFiZmN6YWV1b3d3YmtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODY2MzQsImV4cCI6MjExMzg2MjYzNH0.O1hnTvpXS-PiT3Hjtw_y2g0HcWSuYCfsjsz8oo0wdao';
 const app=document.getElementById('app');
 const TYPES={'شقة':['غرف النوم','الحمامات','الدور'],'بيت':['غرف النوم','الحمامات','عدد الأدوار'],'أرض':['الأبعاد','نوع الملكية','الاستخدام'],'مزرعة':['مصدر المياه','الكهرباء','المحاصيل'],'محل':['النشاط المناسب','عدد الأبواب','الدور'],
-'سيارة':['نوع السيارة','الماركة','الموديل','الفئة','سنة الصنع','الممشى بالكيلومتر','ناقل الحركة','الوقود','الحالة','اللون'],
+'سيارة':['نوع السيارة','الماركة','الموديل','الفئة','سنة الصنع','الممشى بالكيلومتر','حجم الماكينة','ناقل الحركة','الوقود','الحالة','اللون'],
 'أثاث':['صنف الأثاث','الحالة','المقاس أو عدد القطع','الخامة','اللون'],
 'خدمة':['نوع الخدمة','منطقة الخدمة','سنوات الخبرة','أوقات العمل']};
 const sb=supabase.createClient(URL_,KEY);
@@ -73,7 +73,8 @@ const CHOICES={
 const SINCE=new Date('2026-12-30T00:00:00+03:00');
 const rate=a=>new Date(a.pledged_at)<SINCE?1:2.5;
 const fee=(price,pct)=>Math.round(price*pct/100);
-const OPTIONAL=['الفئة','المقاس أو عدد القطع','اللون','الخامة','سنوات الخبرة','أوقات العمل'];
+const OPTIONAL=['حجم الماكينة','الفئة','المقاس أو عدد القطع','اللون','الخامة','سنوات الخبرة','أوقات العمل'];
+const carLine=a=>a.type!=='سيارة'?'':[a.details?.['الممشى بالكيلومتر']&&'ماشة '+a.details['الممشى بالكيلومتر']+' كيلو',a.details?.['حجم الماكينة']&&'حجم الماكينة '+a.details['حجم الماكينة']].filter(Boolean).join('، ');
 const label=a=>a.type==='خدمة'?'خدمة: '+(a.details?.['نوع الخدمة']||''):a.type+' لل'+a.purpose;
 let user=null,ads=[],type='شقة';
 const STATES=['الخرطوم','الجزيرة','البحر الأحمر','نهر النيل','الشمالية','القضارف','كسلا','سنار','النيل الأزرق','النيل الأبيض','شمال كردفان','جنوب كردفان','غرب كردفان','شمال دارفور','جنوب دارفور','شرق دارفور','غرب دارفور','وسط دارفور'];
@@ -117,7 +118,7 @@ async function home(){
   </div><div id="list"></div><p style="text-align:center"><a href="privacy.html">الخصوصية والشروط</a></p>`;
   showList();
 }
-const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b>${esc(a.title)}</b><span class="price">${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','الموديل','الفئة','سنة الصنع'].map(k=>a.details?.[k]).filter(Boolean).join(' '))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`;
+const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b>${esc(a.title)}</b><span class="price">${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','الموديل','الفئة','سنة الصنع'].map(k=>a.details?.[k]).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`;
 let myTab='available';
 const soldOut=a=>a.status.startsWith('تم');
 const myTabs={
@@ -398,6 +399,7 @@ function setSection(cat){
   document.querySelector('[name=type]').innerHTML=options(list);
   document.getElementById('typeBox').hidden=list.length<2;
   setType(list[0]);
+  document.querySelector('[name=description]').placeholder=cat==='السيارات'?'مثلاً: حالة الماكينة والبودي، الجمارك والترخيص، سبب البيع':'';
 }
 function setType(t){
   type=t;
@@ -415,6 +417,7 @@ function setType(t){
     const need=OPTIONAL.includes(k)?'':'required';
     if(k==='الماركة')return `<label>${k}<select name="x${i}" onchange="setBrand(this.value)" required><option value="">اختر</option>${options(CHOICES[k])}</select></label>`;
     if(k==='الموديل')return `<label>${k}<input name="x${i}" list="models" maxlength="80" placeholder="اختر أو اكتب الموديل" autocomplete="off" required><datalist id="models"></datalist></label>`;
+    if(k==='حجم الماكينة')return `<label>${k} (اختياري)<input name="x${i}" maxlength="30" placeholder="مثلاً: 1600 سي سي"></label>`;
     return `<label>${k}${need?'':' (اختياري)'}${CHOICES[k]?`<select name="x${i}" ${need}><option value="">اختر</option>${options(CHOICES[k])}</select>`:`<input name="x${i}" maxlength="80" ${need}>`}</label>`;
   }).join('');
 }
@@ -454,7 +457,7 @@ function show(id){
   app.innerHTML=`${back}<h2>${esc(a.title)}</h2>${(a.photos||[]).map(img).join('')}<p class="price">${money(a.price)}</p>
   <p>${esc(label(a))} في ${esc(a.city)}<br>${a.area?'المساحة: '+esc(a.area)+' م²<br>':''}
   ${Object.entries(a.details).map(([k,v])=>esc(k)+': '+esc(v)).join('<br>')}</p>
-  <p>${esc(a.description)}</p><p>للتواصل: <bdi dir="ltr">${esc(a.phone)}</bdi></p>
+  ${carLine(a)?`<p><b>${esc(carLine(a))}</b></p>`:''}<p>${esc(a.description)}</p><p>للتواصل: <bdi dir="ltr">${esc(a.phone)}</bdi></p>
   <div class="contact"><a class="btn main" href="tel:${esc(a.phone)}">اتصال</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${String(a.phone).replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'249')}">واتساب</a></div>
   <p>الحالة: ${esc(a.status)}</p>
   ${a.verified?'<p><span class="tag">✓ موثّق</span> <small>الإدارة راجعت مستند الإعلان. ده ما ضمان للملكية.</small></p>':''}
