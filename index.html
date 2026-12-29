@@ -46,16 +46,34 @@ const URL_='https://cvtruiabfczaeuowwbkr.supabase.co';
 // المفتاح العام فقط. لا تضع هنا مفتاح secret أو service_role أبداً
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN2dHJ1aWFiZmN6YWV1b3d3YmtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyODY2MzQsImV4cCI6MjExMzg2MjYzNH0.O1hnTvpXS-PiT3Hjtw_y2g0HcWSuYCfsjsz8oo0wdao';
 const app=document.getElementById('app');
-const TYPES={'شقة':['غرف النوم','الحمامات','الدور'],'بيت':['غرف النوم','الحمامات','عدد الأدوار'],'أرض':['الأبعاد','نوع الملكية','الاستخدام'],'مزرعة':['مصدر المياه','الكهرباء','المحاصيل'],'محل':['النشاط المناسب','عدد الأبواب','الدور']};
+const TYPES={'شقة':['غرف النوم','الحمامات','الدور'],'بيت':['غرف النوم','الحمامات','عدد الأدوار'],'أرض':['الأبعاد','نوع الملكية','الاستخدام'],'مزرعة':['مصدر المياه','الكهرباء','المحاصيل'],'محل':['النشاط المناسب','عدد الأبواب','الدور'],
+'سيارة':['نوع السيارة','الماركة','رقم الموديل أو الفئة','سنة الصنع','الممشى بالكيلومتر','ناقل الحركة','الوقود','الحالة','اللون'],
+'أثاث':['صنف الأثاث','الحالة','المقاس أو عدد القطع','الخامة','اللون'],
+'خدمة':['نوع الخدمة','منطقة الخدمة','سنوات الخبرة','أوقات العمل']};
 const sb=supabase.createClient(URL_,KEY);
+const CATS={'العقارات':['شقة','بيت','أرض','مزرعة','محل'],'السيارات':['سيارة'],'الأثاث':['أثاث'],'الخدمات':['خدمة']};
+const catOf=t=>Object.keys(CATS).find(c=>CATS[c].includes(t));
+const isRealty=t=>catOf(t)==='العقارات';
+// الحقل الأول في كل قسم هو نوعه، ونفلتر بيه
+const SUB={'سيارة':'نوع السيارة','أثاث':'صنف الأثاث','خدمة':'نوع الخدمة'};
+const CHOICES={
+  'الاستخدام':['سكنية','زراعية'],
+  'نوع السيارة':['صالون','دفع رباعي','بوكس (بيك أب)','ميكروباص وأمجاد','حافلة','شاحنة ولوري','دفار','ركشة','دراجة نارية (موتر)','جرار وآليات','قطع غيار','أخرى'],
+  'ناقل الحركة':['أوتوماتيك','عادي'],
+  'الوقود':['بنزين','جازولين','غاز','هجين','كهرباء','بدون'],
+  'الحالة':['جديد','مستعمل'],
+  'صنف الأثاث':['غرف نوم','أطقم وكراسي جلوس','سراير وعناقريب','سفرة وطاولات','دواليب وخزن','مطابخ','أثاث مكتبي','أثاث أطفال','سجاد وستائر','أخرى'],
+  'نوع الخدمة':['بناء ومقاولات','كهرباء','طاقة شمسية','سباكة','نجارة','حدادة وألمنيوم','دهان وديكور','تكييف وتبريد','صيانة أجهزة','ميكانيكا سيارات','نقل وترحيل','نظافة','دروس وتعليم','تمريض ورعاية منزلية','تصوير ومناسبات','طبخ وضيافة','خياطة','تصميم وبرمجة','أخرى']};
+const OPTIONAL=['رقم الموديل أو الفئة','المقاس أو عدد القطع','اللون','الخامة','سنوات الخبرة','أوقات العمل'];
+const label=a=>a.type==='خدمة'?'خدمة: '+(a.details?.['نوع الخدمة']||''):a.type+' لل'+a.purpose;
 let user=null,ads=[],type='شقة';
 const STATES=['الخرطوم','الجزيرة','البحر الأحمر','نهر النيل','الشمالية','القضارف','كسلا','سنار','النيل الأزرق','النيل الأبيض','شمال كردفان','جنوب كردفان','غرب كردفان','شمال دارفور','جنوب دارفور','شرق دارفور','غرب دارفور','وسط دارفور'];
-const filters={state:'',use:'',archive:false,type:'',purpose:'',city:'',max:''};
+const filters={cat:'',sub:'',state:'',use:'',archive:false,type:'',purpose:'',city:'',max:''};
 const pick=(a,v)=>a.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const money=n=>Number(n).toLocaleString('en')+' ج.س';
 const options=a=>a.map(o=>`<option>${o}</option>`).join('');
-const img=p=>`<img src="${esc(sb.storage.from('photos').getPublicUrl(p).data.publicUrl)}" alt="صورة العقار" loading="lazy">`;
+const img=p=>`<img src="${esc(sb.storage.from('photos').getPublicUrl(p).data.publicUrl)}" alt="صورة الإعلان" loading="lazy">`;
 // تصغير الصورة قبل الرفع عشان الإنترنت الضعيف
 async function shrink(file){
   const b=await createImageBitmap(file),k=Math.min(1,1280/Math.max(b.width,b.height));
@@ -71,15 +89,17 @@ async function home(){
   ads=res.data;
   if(user){const {data}=await sb.from('blocks').select('blocked');const no=new Set((data||[]).map(x=>x.blocked));ads=ads.filter(a=>!no.has(a.owner))}
   const isAdmin=user?(await sb.rpc('is_admin')).data===true:false;
-  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1>سودان دار<br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>بيع وإيجار الشقق والبيوت والأراضي والمزارع والمحلات</small></div></div>
+  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1>سودان دار<br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>عقارات، سيارات، أثاث، وخدمات</small></div></div>
   <div class="actions"><button class="main" onclick="${user?'newAd()':'login()'}">+ أضف إعلان</button>
   ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button>':''}
   ${user?'<button onclick="myAds()">إعلاناتي</button>':''}
   ${user?'<button onclick="payPage()">دفع العمولة</button>':''}
   <button onclick="${user?'logout()':'login()'}">${user?'خروج':'دخول'}</button></div></header>`+
-  `<div class="cats">${[['','الكل'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع'],['محل','محلات']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>
+  `<div class="cats">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${filters.cat===v}" onclick="setMain('${v}')">${v||'الكل'}</button>`).join('')}</div>
+  ${filters.cat==='العقارات'?`<div class="cats">${[['','كل العقارات'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع'],['محل','محلات']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>`:''}
   ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
   <div class="search">
+  ${SUB[CATS[filters.cat]?.[0]]?`<select aria-label="النوع" onchange="filters.sub=this.value;showList()"><option value="">كل الأنواع</option>${pick(CHOICES[SUB[CATS[filters.cat][0]]],filters.sub)}</select>`:''}
   <select aria-label="الغرض" onchange="filters.purpose=this.value;showList()"><option value="">بيع وإيجار</option>${pick(['بيع','إيجار'],filters.purpose)}</select>
   <select aria-label="الولاية" onchange="filters.state=this.value;showList()"><option value="">كل الولايات</option>${pick(STATES,filters.state)}</select>
   <input aria-label="المدينة أو الحي" placeholder="المدينة أو الحي" value="${esc(filters.city)}" oninput="filters.city=this.value.trim();showList()">
@@ -87,7 +107,7 @@ async function home(){
   </div><div id="list"></div><p style="text-align:center"><a href="privacy.html">الخصوصية والشروط</a></p>`;
   showList();
 }
-const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(a.type)} لل${esc(a.purpose)}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b>${esc(a.title)}</b><span class="price">${money(a.price)}</span><small>${esc(a.city)}، ${esc(a.area)} م²، ${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`;
+const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b>${esc(a.title)}</b><span class="price">${money(a.price)}</span><small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`;
 let myTab='available';
 const soldOut=a=>a.status.startsWith('تم');
 const myTabs={
@@ -106,6 +126,7 @@ async function myAds(tab=myTab){
   <div id="list" style="margin-top:14px">${rows.map(card).join('')||'<p>ما في إعلانات في القسم ده.</p>'}</div>
   <p style="margin-top:32px"><button class="danger" onclick="deleteAccount()">حذف حسابي نهائياً</button> <button onclick="unblockAll()">إلغاء حظر كل المعلنين</button></p>`;
 }
+function setMain(v){filters.cat=v;filters.type='';filters.sub='';filters.use='';home()}
 function setCat(v){filters.type=v;filters.use='';home()}
 function setUse(v){filters.use=v;home()}
 function toggleArchive(){filters.archive=!filters.archive;home()}
@@ -118,7 +139,7 @@ async function manage(listing,action){
 function showList(){
   const f=filters;
   // المباع والمؤجر ما يظهر في البحث، إلا لصاحبه
-  const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.type||a.type===f.type)&&(!f.purpose||a.purpose===f.purpose)&&(!f.state||a.city.startsWith(f.state+'، '))&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
+  const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.type||a.type===f.type)&&(!f.cat||catOf(a.type)===f.cat)&&(!f.sub||a.details?.[SUB[a.type]]===f.sub)&&(!f.purpose||a.purpose===f.purpose)&&(!f.state||a.city.startsWith(f.state+'، '))&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
   document.getElementById('list').innerHTML=found.map(card).join('')||'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>';
 }
 
@@ -127,7 +148,7 @@ async function openAdmin(){
   if(l.error||c.error)return alert((l.error||c.error).message);
   ads=l.data;
   const paid=new Set(c.data.map(x=>x.listing_id));
-  const info=a=>`<b>${esc(a.title)}</b>${a.deleted?' (حذفه المعلن)':''}<br>${esc(a.type)} لل${esc(a.purpose)}، ${esc(a.city)}، ${money(a.price)}<br>المعلن: <bdi dir="ltr">${esc(a.phone)}</bdi><br>`;
+  const info=a=>`<b>${esc(a.title)}</b>${a.deleted?' (حذفه المعلن)':''}<br>${esc(label(a))}، ${esc(a.city)}، ${money(a.price)}<br>المعلن: <bdi dir="ltr">${esc(a.phone)}</bdi><br>`;
   const waiting=a=>!a.approved&&!a.rejected&&!a.deleted;
   const done=a=>a.status==='تم البيع'||a.status==='تم التأجير';
   const bank=await getBank();
@@ -136,7 +157,7 @@ async function openAdmin(){
   app.innerHTML=`${back}<h2>حساب استلام العمولة</h2><form onsubmit="saveBank(event)"><label>اسم البنك ورقم الحساب واسم صاحبه<textarea name="bank" rows="3">${esc(bank)}</textarea></label><button class="main">حفظ</button></form><h2>منتظرة المراجعة</h2>`+
   (ads.filter(waiting).map(a=>`<p>${info(a)}<button onclick="show(${a.id})">التفاصيل</button> <button class="main" onclick="reviewAd(${a.id},true)">موافقة</button> <button onclick="reviewAd(${a.id},false)">رفض</button></p>`).join('')||'<p>ما في إعلانات منتظرة.</p>')+
   reports+banned+deeds+debts+'<h2>العمولة</h2>'+
-  (ads.filter(done).map(a=>`<p>${info(a)}${esc(a.status)}، العمولة: <span class="price">${money(Math.round(a.price/100))}</span> ${paid.has(a.id)?'تم التحصيل':`<button onclick="markPaid(${a.id})">تم التحصيل</button>`}</p>`).join('')||'<p>ما في عقارات تم بيعها أو تأجيرها.</p>');
+  (ads.filter(done).map(a=>`<p>${info(a)}${esc(a.status)}، العمولة: <span class="price">${money(Math.round(a.price/100))}</span> ${paid.has(a.id)?'تم التحصيل':`<button onclick="markPaid(${a.id})">تم التحصيل</button>`}</p>`).join('')||'<p>ما في إعلانات تم بيعها أو تأجيرها.</p>');
 }
 async function reviewAd(listing,ok){
   const {error}=await sb.rpc('review_listing',{listing,ok});
@@ -209,7 +230,7 @@ async function deedSection(){
 function reportForm(id){
   if(!user)return login();
   app.innerHTML=`${back}<h2>إبلاغ عن إعلان</h2><form onsubmit="sendReport(event,${id})">
-  <label>السبب<select name="reason" required><option value="">اختر</option><option>إعلان مزور أو محتال</option><option>أنا المالك الحقيقي للعقار</option><option>معلومات غير صحيحة</option><option>العقار اتباع أو اتأجر</option><option>محتوى مسيء</option></select></label>
+  <label>السبب<select name="reason" required><option value="">اختر</option><option>إعلان مزور أو محتال</option><option>أنا المالك الحقيقي</option><option>معلومات غير صحيحة</option><option>اتباع أو اتأجر</option><option>محتوى مسيء</option></select></label>
   <label>تفاصيل (اختياري)<textarea name="note" maxlength="400"></textarea></label><button class="main">إرسال البلاغ</button></form>`;
 }
 async function sendReport(e,id){
@@ -343,29 +364,54 @@ async function auth(e){
 async function logout(){await sb.auth.signOut();user=null;home()}
 
 function newAd(){
+  const cat=filters.cat||'العقارات';
   app.innerHTML=`${back}<h2>إعلان جديد</h2><form onsubmit="publish(event)">
-  <label>نوع العقار<select name="type" onchange="setType(this.value)">${options(Object.keys(TYPES))}</select></label>
-  <label>الغرض<select name="purpose">${options(['بيع','إيجار'])}</select></label>
-  <label>عنوان الإعلان<input name="title" required></label>
+  <label>القسم<select onchange="setSection(this.value)">${pick(Object.keys(CATS),cat)}</select></label>
+  <label id="typeBox">نوع العقار<select name="type" onchange="setType(this.value)"></select></label>
+  <label id="purposeBox">الغرض<select name="purpose"></select></label>
+  <label>عنوان الإعلان<input name="title" maxlength="120" required></label>
   <label>الولاية<select name="state" required><option value="">اختر الولاية</option>${options(STATES)}</select></label>
   <label>المدينة والحي<input name="city" maxlength="90" required></label>
-  <label>المساحة بالمتر المربع<input name="area" type="number" min="1" required></label>
-  <label>السعر بالجنيه<input name="price" type="number" min="1" required></label>
-  <label>رقم التواصل<input name="phone" type="tel" required></label>
+  <label id="areaBox">المساحة بالمتر المربع<input name="area" type="number" min="1"></label>
+  <label><span id="priceText"></span><input name="price" type="number" min="1" required></label>
+  <label>رقم التواصل<input name="phone" type="tel" maxlength="20" required></label>
   <div id="extra"></div>
-  <label>شهادة البحث (اختياري، تشوفها الإدارة فقط)<input name="deed" type="file" accept="image/jpeg,image/png,application/pdf"></label>
-  <label>صور العقار (من 1 إلى 6)<input name="pics" type="file" accept="image/*" multiple required></label>
-  <label>وصف ومواصفات<textarea name="description"></textarea></label>
-  <label><input name="oath" type="checkbox" required style="display:inline;width:auto"> أقسم بالله العظيم أن أدفع 1% من قيمة البيع أو الإيجار عمولةً لتطبيق سودان دار، إذا تم البيع أو التأجير.</label>
+  <label id="deedBox">شهادة البحث (اختياري، تشوفها الإدارة فقط)<input name="deed" type="file" accept="image/jpeg,image/png,application/pdf"></label>
+  <label><span id="picsText"></span><input name="pics" type="file" accept="image/*" multiple></label>
+  <label>وصف ومواصفات<textarea name="description" maxlength="2000"></textarea></label>
+  <label><input name="oath" type="checkbox" required style="display:inline;width:auto"> <span id="oathText"></span></label>
   <button class="main">أوافق وأنشر</button></form>`;
-  setType('شقة');
+  setSection(cat);
 }
-function setType(t){type=t;document.getElementById('extra').innerHTML=TYPES[t].map((k,i)=>`<label>${k}${k==='الاستخدام'?`<select name="x${i}" required><option value="">اختر</option><option>سكنية</option><option>زراعية</option></select>`:`<input name="x${i}" required>`}</label>`).join('')}
+function setSection(cat){
+  const list=CATS[cat];
+  document.querySelector('[name=type]').innerHTML=options(list);
+  document.getElementById('typeBox').hidden=list.length<2;
+  setType(list[0]);
+}
+function setType(t){
+  type=t;
+  const service=t==='خدمة', realty=isRealty(t), show=(id,on)=>document.getElementById(id).hidden=!on;
+  show('areaBox',realty);show('deedBox',realty);show('purposeBox',!service);
+  document.querySelector('[name=area]').required=realty;
+  document.querySelector('[name=pics]').required=!service;
+  document.querySelector('[name=purpose]').innerHTML=options(service?['خدمة']:['بيع','إيجار']);
+  document.getElementById('priceText').textContent=service?'السعر يبدأ من (بالجنيه)':'السعر بالجنيه';
+  document.getElementById('picsText').textContent=service?'صور من أعمالك (اختياري، حتى 6)':'الصور (من 1 إلى 6)';
+  document.getElementById('oathText').textContent=service
+    ?'أقسم بالله العظيم أن أدفع 1% من قيمة كل خدمة أتفق عليها عن طريق تطبيق سودان دار عمولةً للتطبيق.'
+    :'أقسم بالله العظيم أن أدفع 1% من قيمة البيع أو الإيجار عمولةً لتطبيق سودان دار، إذا تم البيع أو التأجير.';
+  document.getElementById('extra').innerHTML=TYPES[t].map((k,i)=>{
+    const need=OPTIONAL.includes(k)?'':'required';
+    return `<label>${k}${need?'':' (اختياري)'}${CHOICES[k]?`<select name="x${i}" ${need}><option value="">اختر</option>${options(CHOICES[k])}</select>`:`<input name="x${i}" maxlength="80" ${need}>`}</label>`;
+  }).join('');
+}
 async function publish(e){
   e.preventDefault();
   const f=Object.fromEntries(new FormData(e.target));
-  const details=Object.fromEntries(TYPES[type].map((k,i)=>[k,f['x'+i]]));
-  const {type:t,purpose,title,area,price,phone,description}=f;
+  const details=Object.fromEntries(TYPES[type].map((k,i)=>[k,f['x'+i]]).filter(([,v])=>v));
+  const {purpose,title,price,phone,description}=f;
+  const t=type, area=isRealty(t)?f.area:null;
   const city=f.state+'، '+f.city.trim();
   const files=[...e.target.pics.files];
   if(files.length>6)return alert('أقصى عدد 6 صور');
@@ -380,7 +426,7 @@ async function publish(e){
   }}catch(err){return fail('تعذر رفع الصورة: '+err.message)}
   const {data:row,error}=await sb.from('listings').insert({photos,type:t,purpose,title,city,area,price,phone,description,details,oath_accepted:true}).select('id').single();
   if(error)return fail(error.message);
-  const deed=e.target.deed.files[0];
+  const deed=isRealty(t)?e.target.deed.files[0]:null;
   const deedError=deed?await uploadDeed(row.id,deed):'';
   if(deedError)alert('الإعلان اتحفظ، لكن شهادة البحث ما اترفعت: '+deedError);
   alert('وصل إعلانك، وبيظهر للناس بعد موافقة الإدارة');home();
@@ -390,15 +436,15 @@ function show(id){
   const a=ads.find(a=>a.id===id);
   const done=a.purpose==='بيع'?'تم البيع':'تم التأجير';
   app.innerHTML=`${back}<h2>${esc(a.title)}</h2>${(a.photos||[]).map(img).join('')}<p class="price">${money(a.price)}</p>
-  <p>${esc(a.type)} لل${esc(a.purpose)} في ${esc(a.city)}<br>المساحة: ${esc(a.area)} م²<br>
+  <p>${esc(label(a))} في ${esc(a.city)}<br>${a.area?'المساحة: '+esc(a.area)+' م²<br>':''}
   ${Object.entries(a.details).map(([k,v])=>esc(k)+': '+esc(v)).join('<br>')}</p>
   <p>${esc(a.description)}</p><p>للتواصل: <bdi dir="ltr">${esc(a.phone)}</bdi></p>
   <div class="contact"><a class="btn main" href="tel:${esc(a.phone)}">اتصال</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${String(a.phone).replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'249')}">واتساب</a></div>
   <p>الحالة: ${esc(a.status)}</p>
   ${a.verified?'<p><span class="tag">✓ موثّق</span> <small>الإدارة راجعت مستند الإعلان. ده ما ضمان للملكية.</small></p>':''}
-  <p><small>لا تدفع قبل التحقق من شهادة البحث في مكتب تسجيلات الأراضي.</small></p>`+
+  <p><small>${isRealty(a.type)?'لا تدفع قبل التحقق من شهادة البحث في مكتب تسجيلات الأراضي.':a.type==='سيارة'?'لا تدفع قبل معاينة السيارة والتحقق من أوراقها عند الجهة المختصة.':'لا تدفع مقدماً قبل ما تعاين وتتأكد.'}</small></p>`+
   (user?.id===a.owner?'':`<button class="danger" onclick="reportForm(${id})">إبلاغ عن الإعلان</button> <button onclick="blockUser('${esc(a.owner)}')">حظر المعلن</button>`)+
-  (user&&user.id===a.owner?['متاح','محجوز',done].map(s=>`<button aria-pressed="${a.status===s}" onclick="setStatus(${id},'${s}')">${s}</button> `).join('')+`<label>رفع شهادة البحث (تشوفها الإدارة فقط)<input type="file" accept="image/jpeg,image/png,application/pdf" onchange="sendDeed(${id},this)"></label><div class="contact"><button onclick="manage(${id},'${a.archived?'restore':'archive'}')">${a.archived?'إرجاع من الأرشيف':'أرشفة'}</button><button class="danger" onclick="manage(${id},'delete')">حذف</button></div>`:'');
+  (user&&user.id===a.owner?(a.type==='خدمة'?['متاح','محجوز']:['متاح','محجوز',done]).map(s=>`<button aria-pressed="${a.status===s}" onclick="setStatus(${id},'${s}')">${s}</button> `).join('')+(isRealty(a.type)?`<label>رفع شهادة البحث (تشوفها الإدارة فقط)<input type="file" accept="image/jpeg,image/png,application/pdf" onchange="sendDeed(${id},this)"></label>`:'')+`<div class="contact"><button onclick="manage(${id},'${a.archived?'restore':'archive'}')">${a.archived?'إرجاع من الأرشيف':'أرشفة'}</button><button class="danger" onclick="manage(${id},'delete')">حذف</button></div>`:'');
 }
 async function setStatus(id,status){
   const {error}=await sb.from('listings').update({status}).eq('id',id);
