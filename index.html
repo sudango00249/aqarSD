@@ -52,6 +52,7 @@ const app=document.getElementById('app');
 let lang='ar';
 try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch{}
 const EN={
+'الإيميل أو رقم الجوال':'Email or mobile number','الحساب ده مسجل من قبل، اضغط دخول':'This account is already registered, press Log in','الإيميل أو الرقم أو كلمة السر غير صحيحة':'Wrong email, number or password','التسجيل برقم الجوال ما مفعّل لسه':'Mobile sign up is not enabled yet','الدخول برقم الجوال ما مفعّل لسه':'Mobile login is not enabled yet','حساب رقم الجوال ما فيه استرجاع تلقائي. تواصل معانا: sudango00249@gmail.com':'Mobile accounts have no automatic recovery. Contact us: sudango00249@gmail.com','اكتب إيميلك في الخانة أولاً':'Type your email in the field first','اكتب رقم صحيح، مثلاً 09xxxxxxxx أو بمفتاح الدولة +':'Enter a valid number, e.g. 09xxxxxxxx or with country code +','التسجيل برقم الجوال ما اكتمل، تواصل مع الإدارة':'Mobile sign up did not complete, contact the admin',
 'الإعلانات التجارية':'Commercial ads','اسم المعلن أو المحل':'Advertiser or shop name','رقم واتساب (مع مفتاح الدولة) أو رابط يبدأ بـ https':'WhatsApp number (with country code) or a link starting with https','المدة بالأيام':'Duration in days','صورة الإعلان (بالعرض)':'Banner image (landscape)','أضف البانر':'Add banner','منتهي':'Expired','شغال':'Running','موقوف':'Paused','تشغيل':'Start','تحذف البانر؟':'Delete the banner?','اكتب رقم واتساب صحيح أو رابط يبدأ بـ https':'Enter a valid WhatsApp number or an https link','إعلان':'Ad',
 'أوقف الطلبات':'Pause requests','بتستقبل طلبات':'Receiving requests','تعديل بيانات عربيتي':'Edit my vehicle','✓ عربيتك مقبولة':'✓ Your vehicle is approved','نوع العربية':'Vehicle type',
 'ترحيل':'Transport','🚚 ترحيل':'🚚 Transport','طلب ترحيل جديد قريب منك':'New transport request near you','سواق قبل طلبك، رقمه':'A driver accepted your request, number','عربية ترحيل منتظرة موافقتك':'A transport vehicle is waiting for approval','فتح الترحيل':'Open transport','لوري':'Lorry','قلاب':'Tipper truck','تريلا':'Trailer truck','شاحنة مبردة':'Refrigerated truck','صهريج موية':'Water tanker','أمجاد / ميكروباص':'Van / minibus','ركشة وترحيل خفيف':'Rickshaw / light transport','أي عربية':'Any vehicle','اطلب عربية لترحيل عفشك أو بضاعتك، أو سجّل عربيتك واستقبل طلبات.':'Request a vehicle to move your furniture or goods, or register your vehicle and receive requests.','منتظر':'Waiting','مقبول':'Accepted','تم':'Done','ملغي':'Cancelled','الحالة:':'Status:','أرسل لسواقين تانيين':'Send to more drivers','رقم السواق:':'Driver number:','رقم العميل:':'Customer number:','إلغاء الطلب':'Cancel request','أقبل الطلب':'Accept request','قيمة المشوار بالجنيه (بعد ما تخلص)':'Trip price in SDG (after you finish)','تم المشوار':'Trip done','ما قدرت أرحل':'I cannot do it','العمولة:':'Commission:','اطلب ترحيل':'Request transport','سجّل عربيتك':'Register your vehicle','طلباتي':'My requests','طلبات وصلتني':'Requests sent to me','منتظرة موافقة الإدارة':'Waiting for admin approval','موقّف استقبال الطلبات':'Requests are paused','موقعك ما محدد':'Your location is not set','استقبل الطلبات':'Receive requests','حدّث موقعي':'Update my location','ما في طلبات حالياً.':'No requests right now.','تحديث الصفحة':'Refresh','ولاية التحميل':'Pickup state','مكان التحميل (المدينة والحي)':'Pickup city and neighborhood','أنا هسي في مكان التحميل، استخدم موقعي':'I am at the pickup place now, use my location','ولاية التوصيل':'Delivery state','مكان التوصيل (المدينة والحي)':'Delivery city and neighborhood','الداير ترحله':'What are you moving?','رقم تلفونك':'Your phone number','رقمك بيظهر للسواق البيقبل الطلب بس.':'Your number is shown only to the driver who accepts.','أرسل الطلب':'Send request','طلبك اتحفظ، لكن ما لقينا عربية مناسبة في المنطقة حالياً':'Request saved, but no suitable vehicle was found in the area right now','مكانك (المدينة والحي)':'Your city and neighborhood','رقم التلفون':'Phone number','برحّل بين الولايات':'I travel between states','أقسم بالله العظيم أن أدفع 2.5% من قيمة كل مشوار عمولةً لتطبيق سودان دار.':'I swear by Almighty God to pay Sudan Dar a commission of 2.5% of the value of every trip.','لما يطلب منك المتصفح إذن الموقع، وافق عشان تصلك الطلبات القريبة منك.':'When the browser asks for your location, allow it so nearby requests reach you.','ما قدرنا نحدد موقعك، اسمح للمتصفح باستخدام الموقع':'Could not get your location, allow location access','تم تحديث موقعك':'Location updated','تلغي الطلب؟':'Cancel the request?','ترجّع الطلب لسواق تاني؟':'Return the request to another driver?','تقبل الطلب؟ عليك عمولة 2.5% من قيمة المشوار.':'Accept the request? You owe a 2.5% commission on the trip price.','ما في سواقين تانيين حالياً':'No more drivers right now','عربيات منتظرة الموافقة':'Vehicles waiting for approval','ما في عربيات منتظرة.':'No vehicles waiting.','العربيات المقبولة':'Approved vehicles','إيقاف':'Suspend','عمولة الترحيل':'Transport commission','ما في مشاوير مكتملة.':'No completed trips.','الطلب ما متاح، ممكن سبقك سواق تاني':'Not available, another driver may have taken it','اكتب قيمة المشوار':'Enter the trip price','اكتب رقم صحيح':'Enter a valid number','عندك 3 طلبات منتظرة، ألغي واحد أول':'You have 3 waiting requests, cancel one first','طلبات كثيرة، حاول بكرة':'Too many requests, try tomorrow',
@@ -432,13 +433,13 @@ async function bannedSection(){
 
 function login(){
   app.innerHTML=`${back}<h2>الدخول</h2><form onsubmit="auth(event)">
-  <label>الإيميل<input name="email" type="email" required></label>
+  <label>الإيميل أو رقم الجوال<input name="id" dir="ltr" autocapitalize="none" autocomplete="username" placeholder="09xxxxxxxx" required></label>
   <label>كلمة السر<input name="password" type="password" minlength="6" dir="ltr" autocapitalize="none" required></label>
   <label><input type="checkbox" style="display:inline;width:auto" onchange="this.form.password.type=this.checked?'text':'password'"> إظهار كلمة السر</label>
-  <button class="main" value="in">دخول</button> <button value="up">حساب جديد</button> <button type="button" onclick="forgot(this.form.email.value)">نسيت كلمة السر؟</button><p><small>بالتسجيل أنت توافق على <a href="privacy.html">الشروط وسياسة الخصوصية</a></small></p></form>`;
+  <button class="main" value="in">دخول</button> <button value="up">حساب جديد</button> <button type="button" onclick="forgot(this.form.id.value)">نسيت كلمة السر؟</button><p><small>بالتسجيل أنت توافق على <a href="privacy.html">الشروط وسياسة الخصوصية</a></small></p></form>`;
 }
 function arabic(m){
-  const known=[['Invalid login','الإيميل أو كلمة السر غير صحيحة'],['already registered','الإيميل ده مسجل من قبل، اضغط دخول'],['at least 6','كلمة السر لازم تكون 6 خانات على الأقل'],['valid email','اكتب إيميل صحيح'],['invalid format','اكتب إيميل صحيح'],['expired','الرمز غلط أو انتهت صلاحيته'],['sending','تعذر إرسال الرسالة، جرّب بعد شوية'],['security purposes','انتظر دقيقة قبل ما تطلب رمز تاني'],['different from the old','اختار كلمة سر غير القديمة'],['rate limit','محاولات كتيرة، انتظر شوية وجرّب تاني'],['fetch','تأكد من اتصال الإنترنت']];
+  const known=[['Invalid login','الإيميل أو الرقم أو كلمة السر غير صحيحة'],['phone signups are disabled','التسجيل برقم الجوال ما مفعّل لسه'],['phone logins are disabled','الدخول برقم الجوال ما مفعّل لسه'],['already registered','الحساب ده مسجل من قبل، اضغط دخول'],['at least 6','كلمة السر لازم تكون 6 خانات على الأقل'],['valid email','اكتب إيميل صحيح'],['invalid format','اكتب إيميل صحيح'],['expired','الرمز غلط أو انتهت صلاحيته'],['sending','تعذر إرسال الرسالة، جرّب بعد شوية'],['security purposes','انتظر دقيقة قبل ما تطلب رمز تاني'],['different from the old','اختار كلمة سر غير القديمة'],['rate limit','محاولات كتيرة، انتظر شوية وجرّب تاني'],['fetch','تأكد من اتصال الإنترنت']];
   const hit=known.find(([k])=>m.toLowerCase().includes(k.toLowerCase()));
   return hit?hit[1]:'حصل خطأ، جرّب تاني ('+m+')';
 }
@@ -469,15 +470,27 @@ async function resendCode(email,kind){
   const {error}=kind==='recovery'?await sb.auth.resetPasswordForEmail(email):await sb.auth.resend({type:'signup',email});
   alert(error?arabic(error.message):'تم الإرسال');
 }
+// 09 و 01 سوداني، 05 سعودي، وغيرها لازم بمفتاح الدولة
+function toPhone(v){
+  let p=v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s()-]/g,'').replace(/^00/,'+');
+  if(/^0[19]\d{8}$/.test(p))p='+249'+p.slice(1);
+  else if(/^05\d{8}$/.test(p))p='+966'+p.slice(1);
+  else if(/^(249|966)\d{9}$/.test(p))p='+'+p;
+  return /^\+[1-9]\d{7,14}$/.test(p)?p:'';
+}
 async function forgot(email){
-  if(!email.includes('@'))return alert('اكتب إيميلك في خانة الإيميل أولاً');
+  email=email.trim();
+  if(!email.includes('@'))return alert(toPhone(email)?'حساب رقم الجوال ما فيه استرجاع تلقائي. تواصل معانا: sudango00249@gmail.com':'اكتب إيميلك في الخانة أولاً');
   const {error}=await sb.auth.resetPasswordForEmail(email);
   if(error)return alert(arabic(error.message));
   verified=false;codeForm(email,'recovery');
 }
 async function auth(e){
   e.preventDefault();
-  const c=Object.fromEntries(new FormData(e.target));
+  const f=Object.fromEntries(new FormData(e.target)), id=f.id.trim();
+  const c={password:f.password};
+  if(id.includes('@'))c.email=id;
+  else{c.phone=toPhone(id);if(!c.phone)return alert('اكتب رقم صحيح، مثلاً 09xxxxxxxx أو بمفتاح الدولة +')}
   const {data,error}=e.submitter.value==='up'?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);
   if(error){
     if(error.message.toLowerCase().includes('not confirmed')){
@@ -487,7 +500,7 @@ async function auth(e){
     }
     return alert(arabic(error.message));
   }
-  if(!data.session)return codeForm(c.email,'signup');
+  if(!data.session)return c.email?codeForm(c.email,'signup'):alert('التسجيل برقم الجوال ما اكتمل، تواصل مع الإدارة');
   user=data.session.user;home();
 }
 async function logout(){await sb.auth.signOut();user=null;home()}
