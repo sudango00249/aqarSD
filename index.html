@@ -49,7 +49,8 @@ const app=document.getElementById('app');
 const TYPES={'شقة':['غرف النوم','الحمامات','الدور'],'بيت':['غرف النوم','الحمامات','عدد الأدوار'],'أرض':['الأبعاد','نوع الملكية','الاستخدام'],'مزرعة':['مصدر المياه','الكهرباء','المحاصيل'],'محل':['النشاط المناسب','عدد الأبواب','الدور']};
 const sb=supabase.createClient(URL_,KEY);
 let user=null,ads=[],type='شقة';
-const filters={use:'',archive:false,type:'',purpose:'',city:'',max:''};
+const STATES=['الخرطوم','الجزيرة','البحر الأحمر','نهر النيل','الشمالية','القضارف','كسلا','سنار','النيل الأزرق','النيل الأبيض','شمال كردفان','جنوب كردفان','غرب كردفان','شمال دارفور','جنوب دارفور','شرق دارفور','غرب دارفور','وسط دارفور'];
+const filters={state:'',use:'',archive:false,type:'',purpose:'',city:'',max:''};
 const pick=(a,v)=>a.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const money=n=>Number(n).toLocaleString('en')+' ج.س';
@@ -80,6 +81,7 @@ async function home(){
   ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
   <div class="search">
   <select aria-label="الغرض" onchange="filters.purpose=this.value;showList()"><option value="">بيع وإيجار</option>${pick(['بيع','إيجار'],filters.purpose)}</select>
+  <select aria-label="الولاية" onchange="filters.state=this.value;showList()"><option value="">كل الولايات</option>${pick(STATES,filters.state)}</select>
   <input aria-label="المدينة أو الحي" placeholder="المدينة أو الحي" value="${esc(filters.city)}" oninput="filters.city=this.value.trim();showList()">
   <input aria-label="أعلى سعر" type="number" placeholder="أعلى سعر" value="${esc(filters.max)}" oninput="filters.max=this.value;showList()">
   </div><div id="list"></div><p style="text-align:center"><a href="privacy.html">الخصوصية والشروط</a></p>`;
@@ -116,7 +118,7 @@ async function manage(listing,action){
 function showList(){
   const f=filters;
   // المباع والمؤجر ما يظهر في البحث، إلا لصاحبه
-  const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.type||a.type===f.type)&&(!f.purpose||a.purpose===f.purpose)&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
+  const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.type||a.type===f.type)&&(!f.purpose||a.purpose===f.purpose)&&(!f.state||a.city.startsWith(f.state+'، '))&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
   document.getElementById('list').innerHTML=found.map(card).join('')||'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>';
 }
 
@@ -345,7 +347,8 @@ function newAd(){
   <label>نوع العقار<select name="type" onchange="setType(this.value)">${options(Object.keys(TYPES))}</select></label>
   <label>الغرض<select name="purpose">${options(['بيع','إيجار'])}</select></label>
   <label>عنوان الإعلان<input name="title" required></label>
-  <label>المدينة والحي<input name="city" required></label>
+  <label>الولاية<select name="state" required><option value="">اختر الولاية</option>${options(STATES)}</select></label>
+  <label>المدينة والحي<input name="city" maxlength="90" required></label>
   <label>المساحة بالمتر المربع<input name="area" type="number" min="1" required></label>
   <label>السعر بالجنيه<input name="price" type="number" min="1" required></label>
   <label>رقم التواصل<input name="phone" type="tel" required></label>
@@ -362,7 +365,8 @@ async function publish(e){
   e.preventDefault();
   const f=Object.fromEntries(new FormData(e.target));
   const details=Object.fromEntries(TYPES[type].map((k,i)=>[k,f['x'+i]]));
-  const {type:t,purpose,title,city,area,price,phone,description}=f;
+  const {type:t,purpose,title,area,price,phone,description}=f;
+  const city=f.state+'، '+f.city.trim();
   const files=[...e.target.pics.files];
   if(files.length>6)return alert('أقصى عدد 6 صور');
   const btn=e.target.querySelector('.main');btn.disabled=true;btn.textContent='جاري رفع الصور...';
