@@ -107,7 +107,8 @@ async function home(){
   const isAdmin=user?(await sb.rpc('is_admin')).data===true:false;
   app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1>سودان دار<br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>عقارات، سيارات، أثاث، وخدمات</small></div></div>
   <div class="actions"><button class="main" onclick="${user?'newAd()':'login()'}">+ أضف إعلان</button>
-  ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button>':''}
+  ${user?'<button id="bell" onclick="notifications()">🔔 الإشعارات</button>':''}
+  ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button><button onclick="usersLog()">سجل المستخدمين</button>':''}
   ${user?'<button onclick="myAds()">إعلاناتي</button>':''}
   ${user?'<button onclick="payPage()">دفع العمولة</button>':''}
   <button onclick="${user?'logout()':'login()'}">${user?'خروج':'دخول'}</button></div></header>`+
@@ -128,6 +129,7 @@ async function home(){
   <input aria-label="أعلى سعر" type="number" placeholder="أعلى سعر" value="${esc(filters.max)}" oninput="filters.max=this.value;showList()">
   </div><div id="list"></div><p style="text-align:center"><a href="privacy.html">الخصوصية والشروط</a></p>`;
   showList();
+  countNotes();
 }
 const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info"><span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b>${esc(a.title)}</b><span class="price">${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','فئة السيارة','الموديل','التجهيز'].map(k=>a.details?.[k]).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`;
 let myTab='available';
@@ -478,6 +480,67 @@ async function publish(e){
   alert('وصل إعلانك، وبيظهر للناس بعد موافقة الإدارة');home();
 }
 
+// أسئلة الإعلان: يشوفها الجميع ويرد صاحب الإعلان
+async function loadComments(id){
+  const a=ads.find(a=>a.id===id), mine=user?.id===a.owner;
+  const {data,error}=await sb.from('comments').select('id,user_id,body,reply,created_at').eq('listing_id',id).order('created_at');
+  const hidden=user?((await sb.from('blocks').select('blocked')).data||[]).map(b=>b.blocked):[];
+  const admin=user?(await sb.rpc('is_admin')).data:false;
+  const box=document.getElementById('comments');
+  if(!box||box.dataset.id!==String(id))return;
+  if(error){box.innerHTML='';return}
+  const list=data.filter(c=>!hidden.includes(c.user_id));
+  box.innerHTML=`<h3>الأسئلة والرسائل (${list.length})</h3>`+
+  (list.map(c=>`<div style="border:1px solid #dde5e0;border-radius:12px;padding:10px;margin:8px 0">
+    <p style="margin:0;white-space:pre-wrap">${esc(c.body)}</p><small>${day(c.created_at)}</small>
+    ${c.reply?`<p style="margin:8px 0 0;white-space:pre-wrap"><b>رد صاحب الإعلان:</b> ${esc(c.reply)}</p>`:''}
+    ${mine&&!c.reply?`<form onsubmit="sendReply(event,${id},${c.id})"><input name="t" maxlength="500" placeholder="اكتب ردك" aria-label="الرد" required><button class="main">رد</button></form>`:''}
+    ${user&&(mine||admin||user.id===c.user_id)?`<button class="danger" onclick="removeComment(${id},${c.id})">حذف الرسالة</button>`:''}
+  </div>`).join('')||'<p>ما في رسائل لسه.</p>')+
+  (mine?'':user?`<form onsubmit="ask(event,${id})"><label>اكتب سؤالك (بيظهر لكل الناس)<textarea name="t" maxlength="500" required></textarea></label><button class="main">إرسال</button></form>`
+    :'<p><button onclick="login()">سجّل دخولك عشان ترسل سؤال</button></p>');
+}
+const day=t=>new Date(t).toLocaleDateString('ar-EG-u-nu-latn');
+async function ask(e,id){
+  e.preventDefault();const btn=e.submitter,body=e.target.t.value.trim();if(!body)return;btn.disabled=true;
+  const {error}=await sb.from('comments').insert({listing_id:id,body});
+  if(error){btn.disabled=false;return alert(error.message)}
+  loadComments(id);
+}
+async function sendReply(e,id,c){
+  e.preventDefault();const reply=e.target.t.value.trim();if(!reply)return;
+  const {error}=await sb.from('comments').update({reply}).eq('id',c);
+  if(error)return alert(error.message);loadComments(id);
+}
+async function removeComment(id,c){
+  if(!confirm('تحذف الرسالة؟'))return;
+  const {error}=await sb.from('comments').delete().eq('id',c);
+  if(error)return alert(error.message);loadComments(id);
+}
+// الإشعارات
+const seenAt=()=>{try{return localStorage.getItem('seen_'+user.id)||''}catch{return ''}};
+async function countNotes(){
+  if(!user)return;
+  const {data}=await sb.rpc('my_notifications'); const seen=seenAt();
+  const n=(data||[]).filter(x=>!seen||new Date(x.at)>new Date(seen)).length;
+  const b=document.getElementById('bell'); if(b&&n)b.textContent='🔔 الإشعارات ('+n+')';
+}
+async function notifications(){
+  const {data,error}=await sb.rpc('my_notifications'); if(error)return alert(error.message);
+  const seen=seenAt(), text={'سؤال':'سؤال جديد في إعلانك','رد':'صاحب الإعلان رد عليك','مستخدم':'مستخدم جديد سجّل'};
+  app.innerHTML=`${back}<h2>الإشعارات</h2>`+((data||[]).map(x=>{
+    const fresh=!seen||new Date(x.at)>new Date(seen);
+    return `<div style="border:1px solid #dde5e0;border-radius:12px;padding:10px;margin:8px 0">
+    <b>${fresh?'● ':''}${text[x.kind]}</b>${x.title?`<br><small>${esc(x.title)}</small>`:''}<p style="margin:6px 0"><bdi>${esc(x.body)}</bdi></p><small>${day(x.at)}</small>
+    ${x.listing_id?`<br><button onclick="openAd(${x.listing_id})">فتح الإعلان</button>`:''}</div>`}).join('')||'<p>ما في إشعارات.</p>');
+  if(data?.length)try{localStorage.setItem('seen_'+user.id,data[0].at)}catch{}
+}
+function openAd(id){ads.some(a=>a.id===id)?show(id):alert('الإعلان ما ظاهر حالياً')}
+async function usersLog(){
+  const {data,error}=await sb.rpc('admin_users'); if(error)return alert(error.message);
+  app.innerHTML=`${back}<h2>سجل المستخدمين (${data.length})</h2>`+data.map(u=>`<div style="border-bottom:1px solid #dde5e0;padding:8px 0">
+    <bdi dir="ltr">${esc(u.email)}</bdi><br><small>سجّل: ${day(u.created_at)}${u.last_sign_in_at?'، آخر دخول: '+day(u.last_sign_in_at):''}${u.confirmed?'':'، ما أكد الإيميل'}</small></div>`).join('');
+}
 function show(id){
   const a=ads.find(a=>a.id===id);
   const done=a.purpose==='بيع'?'تم البيع':'تم التأجير';
@@ -491,6 +554,8 @@ function show(id){
   <p><small>${isRealty(a.type)?'لا تدفع قبل التحقق من شهادة البحث في مكتب تسجيلات الأراضي.':a.type==='سيارة'?'لا تدفع قبل معاينة السيارة والتحقق من أوراقها عند الجهة المختصة.':'لا تدفع مقدماً قبل ما تعاين وتتأكد.'}</small></p>`+
   (user?.id===a.owner?'':`<button class="danger" onclick="reportForm(${id})">إبلاغ عن الإعلان</button> <button onclick="blockUser('${esc(a.owner)}')">حظر المعلن</button>`)+
   (user&&user.id===a.owner?(a.type==='خدمة'?['متاح','محجوز']:['متاح','محجوز',done]).map(s=>`<button aria-pressed="${a.status===s}" onclick="setStatus(${id},'${s}')">${s}</button> `).join('')+(isRealty(a.type)?`<label>رفع شهادة البحث (تشوفها الإدارة فقط)<input type="file" accept="image/jpeg,image/png,application/pdf" onchange="sendDeed(${id},this)"></label>`:'')+`<div class="contact"><button onclick="manage(${id},'${a.archived?'restore':'archive'}')">${a.archived?'إرجاع من الأرشيف':'أرشفة'}</button><button class="danger" onclick="manage(${id},'delete')">حذف</button></div>`:'');
+  app.insertAdjacentHTML('beforeend',`<section id="comments" data-id="${id}"></section>`);
+  loadComments(id);
 }
 async function setStatus(id,status){
   const {error}=await sb.from('listings').update({status}).eq('id',id);
