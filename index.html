@@ -52,6 +52,8 @@ const app=document.getElementById('app');
 let lang='ar';
 try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch{}
 const EN={
+'أوقف الطلبات':'Pause requests','بتستقبل طلبات':'Receiving requests','تعديل بيانات عربيتي':'Edit my vehicle','✓ عربيتك مقبولة':'✓ Your vehicle is approved','نوع العربية':'Vehicle type',
+'ترحيل':'Transport','🚚 ترحيل':'🚚 Transport','طلب ترحيل جديد قريب منك':'New transport request near you','سواق قبل طلبك، رقمه':'A driver accepted your request, number','عربية ترحيل منتظرة موافقتك':'A transport vehicle is waiting for approval','فتح الترحيل':'Open transport','لوري':'Lorry','قلاب':'Tipper truck','تريلا':'Trailer truck','شاحنة مبردة':'Refrigerated truck','صهريج موية':'Water tanker','أمجاد / ميكروباص':'Van / minibus','ركشة وترحيل خفيف':'Rickshaw / light transport','أي عربية':'Any vehicle','اطلب عربية لترحيل عفشك أو بضاعتك، أو سجّل عربيتك واستقبل طلبات.':'Request a vehicle to move your furniture or goods, or register your vehicle and receive requests.','منتظر':'Waiting','مقبول':'Accepted','تم':'Done','ملغي':'Cancelled','الحالة:':'Status:','أرسل لسواقين تانيين':'Send to more drivers','رقم السواق:':'Driver number:','رقم العميل:':'Customer number:','إلغاء الطلب':'Cancel request','أقبل الطلب':'Accept request','قيمة المشوار بالجنيه (بعد ما تخلص)':'Trip price in SDG (after you finish)','تم المشوار':'Trip done','ما قدرت أرحل':'I cannot do it','العمولة:':'Commission:','اطلب ترحيل':'Request transport','سجّل عربيتك':'Register your vehicle','طلباتي':'My requests','طلبات وصلتني':'Requests sent to me','منتظرة موافقة الإدارة':'Waiting for admin approval','موقّف استقبال الطلبات':'Requests are paused','موقعك ما محدد':'Your location is not set','استقبل الطلبات':'Receive requests','حدّث موقعي':'Update my location','ما في طلبات حالياً.':'No requests right now.','تحديث الصفحة':'Refresh','ولاية التحميل':'Pickup state','مكان التحميل (المدينة والحي)':'Pickup city and neighborhood','أنا هسي في مكان التحميل، استخدم موقعي':'I am at the pickup place now, use my location','ولاية التوصيل':'Delivery state','مكان التوصيل (المدينة والحي)':'Delivery city and neighborhood','الداير ترحله':'What are you moving?','رقم تلفونك':'Your phone number','رقمك بيظهر للسواق البيقبل الطلب بس.':'Your number is shown only to the driver who accepts.','أرسل الطلب':'Send request','طلبك اتحفظ، لكن ما لقينا عربية مناسبة في المنطقة حالياً':'Request saved, but no suitable vehicle was found in the area right now','مكانك (المدينة والحي)':'Your city and neighborhood','رقم التلفون':'Phone number','برحّل بين الولايات':'I travel between states','أقسم بالله العظيم أن أدفع 2.5% من قيمة كل مشوار عمولةً لتطبيق سودان دار.':'I swear by Almighty God to pay Sudan Dar a commission of 2.5% of the value of every trip.','لما يطلب منك المتصفح إذن الموقع، وافق عشان تصلك الطلبات القريبة منك.':'When the browser asks for your location, allow it so nearby requests reach you.','ما قدرنا نحدد موقعك، اسمح للمتصفح باستخدام الموقع':'Could not get your location, allow location access','تم تحديث موقعك':'Location updated','تلغي الطلب؟':'Cancel the request?','ترجّع الطلب لسواق تاني؟':'Return the request to another driver?','تقبل الطلب؟ عليك عمولة 2.5% من قيمة المشوار.':'Accept the request? You owe a 2.5% commission on the trip price.','ما في سواقين تانيين حالياً':'No more drivers right now','عربيات منتظرة الموافقة':'Vehicles waiting for approval','ما في عربيات منتظرة.':'No vehicles waiting.','العربيات المقبولة':'Approved vehicles','إيقاف':'Suspend','عمولة الترحيل':'Transport commission','ما في مشاوير مكتملة.':'No completed trips.','الطلب ما متاح، ممكن سبقك سواق تاني':'Not available, another driver may have taken it','اكتب قيمة المشوار':'Enter the trip price','اكتب رقم صحيح':'Enter a valid number','عندك 3 طلبات منتظرة، ألغي واحد أول':'You have 3 waiting requests, cancel one first','طلبات كثيرة، حاول بكرة':'Too many requests, try tomorrow',
 'المساحة':'Area','●':'●',
 'العقارات':'Real estate','السيارات':'Cars','الأثاث':'Furniture','الخدمات':'Services','الكل':'All',
 'شقة':'Apartment','بيت':'House','أرض':'Land','مزرعة':'Farm','محل':'Shop','سيارة':'Car','أثاث':'Furniture','خدمة':'Service',
@@ -100,11 +102,14 @@ function tr(s){
 function trText(t){
   if(Object.hasOwn(EN,t))return EN[t];
   let m;
+  if(t.endsWith('،'))return trText(t.slice(0,-1).trim())+',';
+  if(t.includes(' ← '))return t.split(' ← ').map(trText).join(' → ');
   if(t.startsWith('● '))return '● '+trText(t.slice(2));
   if(m=t.match(/^(.*) \((مرفوض|قيد المراجعة)\)$/))return trText(m[1])+' ('+EN[m[2]]+')';
   if(m=t.match(/^دفع العمولة \((.*)\)$/))return 'Pay commission ('+m[1]+')';
   if(m=t.match(/^(.*) \(اختياري\)$/))return trText(m[1])+' (optional)';
   if(m=t.match(/^(.*) \((\d+)\)$/))return trText(m[1])+' ('+m[2]+')';
+  if(m=t.match(/^(من|إلى|العربية المطلوبة|السواق|العميل|قيمة المشوار|المسافة منك|وصل لعدد سواقين):\s*(.*)$/))return {'من':'From','إلى':'To','العربية المطلوبة':'Vehicle needed','السواق':'Driver','العميل':'Customer','قيمة المشوار':'Trip price','المسافة منك':'Distance from you','وصل لعدد سواقين':'Drivers notified'}[m[1]]+': '+trText(m[2]).replace(/ كيلو$/,' km');
   if(m=t.match(/^كل سيارات (.*)$/))return 'All '+trText(m[1])+' models';
   if(m=t.match(/^(شقة|بيت|أرض|مزرعة|محل|سيارة|أثاث) لل(بيع|إيجار)(?: في (.*?))?(،.*)?$/))return EN[m[1]]+' '+EN['لل'+m[2]]+(m[3]?' in '+trText(m[3]):'')+(m[4]?', '+trText(m[4].slice(1).trim()):'');
   if(m=t.match(/^خدمة: (.*?) في (.*)$/))return 'Service: '+trText(m[1])+' in '+trText(m[2]);
@@ -202,7 +207,7 @@ async function home(){
   ${user?'<button onclick="payPage()">دفع العمولة</button>':''}
   <button translate="no" onclick="toggleLang()">${lang==='en'?'عربي':'English'}</button>
   <button onclick="${user?'logout()':'login()'}">${user?'خروج':'دخول'}</button></div></header>`+
-  `<div class="cats">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${filters.cat===v}" onclick="setMain('${v}')">${v||'الكل'}</button>`).join('')}</div>
+  `<div class="cats">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${filters.cat===v}" onclick="setMain('${v}')">${v||'الكل'}</button>`).join('')}<button onclick="transport()">🚚 ترحيل</button></div>
   ${filters.cat==='العقارات'?`<div class="cats">${[['','كل العقارات'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع'],['محل','محلات']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>`:''}
   ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
   <form role="search" onsubmit="doSearch(event)" style="display:flex;gap:8px;margin:10px 0">
@@ -271,10 +276,11 @@ async function openAdmin(){
   const done=a=>a.status==='تم البيع'||a.status==='تم التأجير';
   const bank=await getBank();
   const deeds=await deedSection();
+  const moving=await transportAdmin();
   const reports=await reportSection(), debts=await debtSection(), banned=await bannedSection();
   app.innerHTML=`${back}<h2>حساب استلام العمولة</h2><form onsubmit="saveBank(event)"><label>اسم البنك ورقم الحساب واسم صاحبه<textarea name="bank" rows="3">${esc(bank)}</textarea></label><button class="main">حفظ</button></form><h2>منتظرة المراجعة</h2>`+
   (ads.filter(waiting).map(a=>`<p>${info(a)}<button onclick="show(${a.id})">التفاصيل</button> <button class="main" onclick="reviewAd(${a.id},true)">موافقة</button> <button onclick="reviewAd(${a.id},false)">رفض</button></p>`).join('')||'<p>ما في إعلانات منتظرة.</p>')+
-  reports+banned+deeds+debts+'<h2>العمولة</h2>'+
+  moving+reports+banned+deeds+debts+'<h2>العمولة</h2>'+
   (ads.filter(done).map(a=>`<p>${info(a)}${esc(a.status)}، العمولة: <span class="price">${money(fee(a.price,rate(a)))}</span> (${rate(a)}%) ${paid.has(a.id)?'تم التحصيل':`<button onclick="markPaid(${a.id})">تم التحصيل</button>`}</p>`).join('')||'<p>ما في إعلانات تم بيعها أو تأجيرها.</p>');
 }
 async function reviewAd(listing,ok){
@@ -617,12 +623,12 @@ async function countNotes(){
 }
 async function notifications(){
   const {data,error}=await sb.rpc('my_notifications'); if(error)return alert(error.message);
-  const seen=seenAt(), text={'سؤال':'سؤال جديد في إعلانك','رد':'صاحب الإعلان رد عليك','مستخدم':'مستخدم جديد سجّل'};
+  const seen=seenAt(), text={'طلب ترحيل':'طلب ترحيل جديد قريب منك','قبول ترحيل':'سواق قبل طلبك، رقمه','سواق':'عربية ترحيل منتظرة موافقتك','رد':'صاحب الإعلان رد عليك','مستخدم':'مستخدم جديد سجّل'};
   app.innerHTML=`${back}<h2>الإشعارات</h2>`+((data||[]).map(x=>{
     const fresh=!seen||new Date(x.at)>new Date(seen);
     return `<div style="border:1px solid #dde5e0;border-radius:12px;padding:10px;margin:8px 0">
     <b>${fresh?'● ':''}${text[x.kind]}</b>${x.title?`<br><small translate="no">${esc(x.title)}</small>`:''}<p style="margin:6px 0"><bdi translate="no">${esc(x.body)}</bdi></p><small>${day(x.at)}</small>
-    ${x.listing_id?`<br><button onclick="openAd(${x.listing_id})">فتح الإعلان</button>`:''}</div>`}).join('')||'<p>ما في إشعارات.</p>');
+    ${x.listing_id?`<br><button onclick="openAd(${x.listing_id})">فتح الإعلان</button>`:''}${x.kind.includes('ترحيل')?'<br><button onclick="transport()">فتح الترحيل</button>':''}${x.kind==='سواق'?'<br><button onclick="openAdmin()">لوحة الإدارة</button>':''}</div>`}).join('')||'<p>ما في إشعارات.</p>');
   if(data?.length)try{localStorage.setItem('seen_'+user.id,data[0].at)}catch{}
 }
 function openAd(id){ads.some(a=>a.id===id)?show(id):alert('الإعلان ما ظاهر حالياً')}
@@ -653,6 +659,122 @@ async function setStatus(id,status){
   await home();
   if(status.startsWith('تم')){const a=ads.find(a=>a.id===id);return payPage(a?.price,a?rate(a):2.5)}
   show(id);
+}
+
+// الترحيل: العميل يطلب، وأقرب 5 عربيات يجيها إشعار
+const VEHICLES=['بوكس (بيك أب)','دفار','لوري','قلاب','تريلا','شاحنة مبردة','صهريج موية','أمجاد / ميكروباص','ركشة وترحيل خفيف','أخرى'];
+const TPCT=2.5;
+const wa=p=>'https://wa.me/'+String(p).replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'249');
+const call=p=>`<p><bdi dir="ltr">${esc(p)}</bdi></p><div class="contact"><a class="btn main" href="tel:${esc(p)}">اتصال</a><a class="btn" target="_blank" rel="noopener" href="${wa(p)}">واتساب</a></div>`;
+const box=h=>`<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0">${h}</div>`;
+const getPos=()=>new Promise(ok=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude]),()=>ok([null,null]),{timeout:8000}):ok([null,null]));
+const route=j=>`<b>من: ${esc(j.from_state)}، <span translate="no">${esc(j.from_city)}</span></b><br><b>إلى: ${esc(j.to_state)}، <span translate="no">${esc(j.to_city)}</span></b><br>العربية المطلوبة: ${esc(j.vehicle)}<br><span translate="no">${esc(j.cargo)}</span><br><small>${day(j.created_at)}</small>`;
+let feed={driver:null,requests:[],offers:[]};
+async function transport(){
+  const head=`${back}<h2>🚚 ترحيل</h2>`;
+  if(!user){app.innerHTML=head+'<p>اطلب عربية لترحيل عفشك أو بضاعتك، أو سجّل عربيتك واستقبل طلبات.</p><p><button class="main" onclick="login()">دخول</button></p>';return}
+  const {data,error}=await sb.rpc('transport_feed'); if(error)return alert(error.message);
+  feed=data;
+  const d=data.driver;
+  const mine=data.requests.map(j=>box(`${route(j)}<br>الحالة: <b>${esc(j.status)}</b>`+
+    (j.status==='منتظر'?`<br><small>وصل لعدد سواقين: ${j.offered}</small><br><button onclick="resendJob(${j.id})">أرسل لسواقين تانيين</button> `:'')+
+    (j.driver_phone?'<br>رقم السواق:'+call(j.driver_phone):'')+
+    (j.price?`<br>قيمة المشوار: ${money(j.price)}`:'')+
+    (['منتظر','مقبول'].includes(j.status)?`<button class="danger" onclick="jobAction(${j.id},'cancel')">إلغاء الطلب</button>`:''))).join('');
+  const offers=data.offers.map(j=>box(route(j)+(j.km!=null?`<br>المسافة منك: ${j.km} كيلو`:'')+`<br>الحالة: <b>${esc(j.status)}</b>`+
+    (j.status==='منتظر'?`<br><button class="main" onclick="jobAction(${j.id},'accept')">أقبل الطلب</button>`:'')+
+    (j.phone?'<br>رقم العميل:'+call(j.phone):'')+
+    (j.status==='مقبول'?`<form onsubmit="finishJob(event,${j.id})"><label>قيمة المشوار بالجنيه (بعد ما تخلص)<input name="price" type="number" min="1" inputmode="numeric" required></label><button class="main">تم المشوار</button> <button type="button" onclick="jobAction(${j.id},'release')">ما قدرت أرحل</button></form>`:'')+
+    (j.status==='تم'?`<br>قيمة المشوار: ${money(j.price)}<br>العمولة: <span class="price">${money(fee(j.price,TPCT))}</span> ${j.paid?'تم التحصيل':`<button onclick="payPage(${Number(j.price)},TPCT)">دفع العمولة</button>`}`:''))).join('');
+  app.innerHTML=head+`<div class="contact"><button class="main" onclick="jobForm()">اطلب ترحيل</button><button onclick="driverForm()">${d?'تعديل بيانات عربيتي':'سجّل عربيتك'}</button></div>`+
+  (mine?'<h2>طلباتي</h2>'+mine:'')+
+  (d?'<h2>طلبات وصلتني</h2>'+
+    `<p>${esc(d.vehicle)}، ${esc(d.state)}<br>${d.approved?'✓ عربيتك مقبولة':d.rejected?'الإدارة رفضت التسجيل':'منتظرة موافقة الإدارة'}<br>${d.active?'بتستقبل طلبات':'موقّف استقبال الطلبات'}${d.lat==null?'<br>موقعك ما محدد':''}</p>
+    <div class="contact"><button onclick="driverSet(${!d.active})">${d.active?'أوقف الطلبات':'استقبل الطلبات'}</button><button onclick="updatePos()">حدّث موقعي</button></div>`+
+    (offers||'<p>ما في طلبات حالياً.</p>'):'')+
+  '<p><button onclick="transport()">تحديث الصفحة</button></p>';
+}
+const stateSelect=(name,v)=>`<select name="${name}" required><option value="">اختر الولاية</option>${pick(STATES,v)}</select>`;
+function jobForm(){
+  app.innerHTML=`<button onclick="transport()">رجوع</button><h2>اطلب ترحيل</h2><form onsubmit="sendJob(event)">
+  <label>نوع العربية<select name="vehicle">${options(['أي عربية',...VEHICLES])}</select></label>
+  <label>ولاية التحميل${stateSelect('from_state','')}</label>
+  <label>مكان التحميل (المدينة والحي)<input name="from_city" maxlength="90" required></label>
+  <label><input name="here" type="checkbox" style="display:inline;width:auto"> أنا هسي في مكان التحميل، استخدم موقعي</label>
+  <label>ولاية التوصيل${stateSelect('to_state','')}</label>
+  <label>مكان التوصيل (المدينة والحي)<input name="to_city" maxlength="90" required></label>
+  <label>الداير ترحله<textarea name="cargo" maxlength="500" required></textarea></label>
+  <label>رقم تلفونك<input name="phone" type="tel" maxlength="20" required></label>
+  <p><small>رقمك بيظهر للسواق البيقبل الطلب بس.</small></p>
+  <button class="main">أرسل الطلب</button></form>`;
+}
+async function sendJob(e){
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),btn=e.submitter;btn.disabled=true;
+  const [lat,lng]=f.here?await getPos():[null,null];
+  const {data,error}=await sb.rpc('request_job',{p_vehicle:f.vehicle,p_from_state:f.from_state,p_from_city:f.from_city,p_to_state:f.to_state,p_to_city:f.to_city,p_cargo:f.cargo,p_phone:f.phone,p_lat:lat,p_lng:lng});
+  if(error){btn.disabled=false;return alert(error.message)}
+  alert(data?'وصل طلبك لأقرب السواقين':'طلبك اتحفظ، لكن ما لقينا عربية مناسبة في المنطقة حالياً');
+  transport();
+}
+function driverForm(){
+  const d=feed.driver||{};
+  app.innerHTML=`<button onclick="transport()">رجوع</button><h2>سجّل عربيتك</h2><form onsubmit="saveDriver(event)">
+  <label>نوع العربية<select name="vehicle" required><option value="">اختر</option>${pick(VEHICLES,d.vehicle)}</select></label>
+  <label>الولاية${stateSelect('state',d.state)}</label>
+  <label>مكانك (المدينة والحي)<input name="city" maxlength="90" value="${esc(d.city)}" required></label>
+  <label>رقم التلفون<input name="phone" type="tel" minlength="6" maxlength="20" value="${esc(d.phone)}" required></label>
+  <label><input name="interstate" type="checkbox" style="display:inline;width:auto" ${d.interstate?'checked':''}> برحّل بين الولايات</label>
+  <label><input name="oath" type="checkbox" required style="display:inline;width:auto"> أقسم بالله العظيم أن أدفع 2.5% من قيمة كل مشوار عمولةً لتطبيق سودان دار.</label>
+  <p><small>لما يطلب منك المتصفح إذن الموقع، وافق عشان تصلك الطلبات القريبة منك.</small></p>
+  <button class="main">حفظ</button></form>`;
+}
+async function saveDriver(e){
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),btn=e.submitter;btn.disabled=true;
+  const [lat,lng]=await getPos();
+  const {error}=await sb.rpc('register_driver',{p_vehicle:f.vehicle,p_state:f.state,p_city:f.city,p_phone:f.phone,p_interstate:!!f.interstate,p_oath:!!f.oath,p_lat:lat,p_lng:lng});
+  if(error){btn.disabled=false;return alert(error.message)}
+  alert('تم الحفظ');transport();
+}
+async function driverSet(active){
+  const {error}=await sb.rpc('set_driver',{p_active:active});
+  if(error)return alert(error.message);transport();
+}
+async function updatePos(){
+  const [lat,lng]=await getPos();
+  if(lat==null)return alert('ما قدرنا نحدد موقعك، اسمح للمتصفح باستخدام الموقع');
+  const {error}=await sb.rpc('set_driver',{p_lat:lat,p_lng:lng});
+  if(error)return alert(error.message);alert('تم تحديث موقعك');transport();
+}
+async function jobAction(id,action,price){
+  const ask={cancel:'تلغي الطلب؟',release:'ترجّع الطلب لسواق تاني؟',accept:'تقبل الطلب؟ عليك عمولة 2.5% من قيمة المشوار.'}[action];
+  if(ask&&!confirm(ask))return;
+  const {error}=await sb.rpc('job_action',{p_job:id,p_action:action,p_price:price??null});
+  if(error)alert(error.message);
+  transport();
+}
+function finishJob(e,id){e.preventDefault();jobAction(id,'finish',Number(e.target.price.value))}
+async function resendJob(id){
+  const {data,error}=await sb.rpc('resend_job',{p_job:id});
+  if(error)return alert(error.message);
+  alert(data?'وصل طلبك لسواقين تانيين':'ما في سواقين تانيين حالياً');transport();
+}
+async function transportAdmin(){
+  const {data,error}=await sb.rpc('admin_transport');
+  if(error||!data?.drivers)return '';
+  const waiting=data.drivers.filter(d=>!d.approved&&!d.rejected), ok=data.drivers.filter(d=>d.approved);
+  const who=d=>`${esc(d.vehicle)}، ${esc(d.state)}، <span translate="no">${esc(d.city)}</span><br><bdi dir="ltr">${esc(d.phone)}</bdi> <bdi dir="ltr" translate="no">${esc(d.email)}</bdi><br>`;
+  return '<h2>عربيات منتظرة الموافقة</h2>'+(waiting.map(d=>box(who(d)+`<button class="main" onclick="reviewDriver('${esc(d.user_id)}',true)">موافقة</button> <button onclick="reviewDriver('${esc(d.user_id)}',false)">رفض</button>`)).join('')||'<p>ما في عربيات منتظرة.</p>')+
+  (ok.length?'<h2>العربيات المقبولة</h2>'+ok.map(d=>box(who(d)+`<button class="danger" onclick="reviewDriver('${esc(d.user_id)}',false)">إيقاف</button>`)).join(''):'')+
+  '<h2>عمولة الترحيل</h2>'+(data.jobs.map(j=>box(`${esc(j.from_state)} ← ${esc(j.to_state)}<br>السواق: <bdi dir="ltr">${esc(j.driver_phone)}</bdi><br>العميل: <bdi dir="ltr">${esc(j.phone)}</bdi><br>قيمة المشوار: ${money(j.price)}<br>العمولة: <span class="price">${money(fee(j.price,TPCT))}</span> ${j.paid?'تم التحصيل':`<button onclick="jobPaid(${j.id})">تم التحصيل</button>`}`)).join('')||'<p>ما في مشاوير مكتملة.</p>');
+}
+async function reviewDriver(id,ok){
+  const {error}=await sb.rpc('admin_driver',{p_user:id,p_ok:ok});
+  if(error)return alert(error.message);openAdmin();
+}
+async function jobPaid(id){
+  if(!confirm('تأكيد استلام العمولة؟'))return;
+  const {error}=await sb.rpc('admin_job_paid',{p_job:id});
+  if(error)return alert(error.message);openAdmin();
 }
 
 sb.auth.getSession().then(({data})=>{user=data.session?.user??null;home()});
