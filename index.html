@@ -87,6 +87,7 @@ const app=document.getElementById('app');
 let lang='ar';
 try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch{}
 const EN={
+'⚠️':'⚠️','ننصحك تسجّل بالإيميل':'We advise you to sign up with email','حساب رقم الجوال ما بنقدر نرجّع ليهو كلمة السر لو نسيتها. بالإيميل بترجّعها بنفسك في أي وقت.':'We cannot recover a forgotten password for mobile number accounts. With email you can reset it yourself any time.','⚠️ لو نسيت كلمة السر، ما هنقدر نرجّعها ليك لأنك مسجل برقم الجوال. ننصحك تسجّل بالإيميل. داير تكمل برقم الجوال؟':'⚠️ If you forget your password we cannot recover it, because you are signing up with a mobile number. We advise you to use email. Continue with the mobile number?',
 '🏷️ معروض':'🏷️ Offered','🙋 مطلوب':'🙋 Wanted','تجارية':'Commercial','للشراء':'to buy','شراء':'Buy','مقفول':'Closed','الميزانية':'Budget','🏷️ عندي حاجة أعرضها':'🏷️ I have something to offer','🙋 طالب حاجة':'🙋 I need something','🙋 طلباتي (مطلوب)':'🙋 My wanted requests','طلباتي (مطلوب)':'My wanted requests','🙋 اكتب طلبك':'🙋 Post a request','اكتب الدايرو، وينبهك التطبيق لما ينزل إعلان مناسب. مجاني.':'Say what you need and the app alerts you when a matching ad is posted. Free.','لسه ما في طلبات هنا.':'No requests here yet.','الطلب ما ظاهر حالياً':'This request is not available right now','المكان':'Place','✓ لقيت الدايرو':'✓ I found it','حذف الطلب':'Delete request','سجّل دخول عشان تتواصل':'Log in to contact','عندك الدايرو؟':'Do you have it?','نزّل إعلانك':'Post your ad','لو تم البيع أو الإيجار عن طريق التطبيق، على صاحب الحاجة عمولة 2.5%.':'If the sale or rental happens through the app, the owner pays a 2.5% commission.','إخفاء الطلب (الإدارة)':'Hide request (admin)','إعلانات تناسب الطلب':'Matching ads','ما في إعلان مناسب هسي.':'No matching ad right now.','طلب جديد':'New request','داير شنو؟':'What do you need?','المدينة والحي (اختياري)':'City and neighborhood (optional)','أعلى مبلغ تدفعه بالجنيه (اختياري)':'Highest amount you will pay in SDG (optional)','المواصفات الدايرها':'What exactly do you want?','الطلب مجاني، وبيظهر بعد موافقة الإدارة لمدة 60 يوم. رقمك بيظهر للمسجلين في التطبيق بس.':'Requests are free and shown for 60 days after admin approval. Your number is visible only to registered users.','أي نوع':'Any type','مثال: غرفتين وصالة، دور أرضي، قريبة من المواصلات':'Example: two bedrooms and a hall, ground floor, near transport','مثال: داير سباك يصلح لي الحمام، الأسبوع دا':'Example: I need a plumber to fix my bathroom this week','مثال: أكسنت أو إلنترا، موديل 2012 أو أحدث، أوتوماتيك':'Example: Accent or Elantra, 2012 or newer, automatic','مثال: عشرة فدان على النيل، فيها موية':'Example: ten feddans on the Nile with water','مثال: مزرعة فيها بير وكهرباء':'Example: a farm with a well and electricity','مثال: محل في شارع رئيسي، ينفع صيدلية':'Example: a shop on a main street, suitable for a pharmacy','مثال: غرفة نوم كاملة، مستعملة نظيفة':'Example: a full bedroom set, used and clean','وصل طلبك، وبيظهر للناس بعد موافقة الإدارة':'Request received. It appears after admin approval.','تقفل الطلب؟ ما هيظهر للناس تاني.':'Close the request? People will no longer see it.','متأكد من حذف الطلب؟':'Delete this request?','🙋 طلبات منتظرة المراجعة':'🙋 Requests waiting for review','فتح الطلب':'Open request','🎯 إعلان يناسب طلبك':'🎯 An ad matches your request','🙋 زول طالب حاجة زي إعلانك':'🙋 Someone wants what you offer','طلب "مطلوب" منتظر موافقتك':'A wanted request is waiting for approval','طلبات كثيرة اليوم، حاول بكرة':'Too many requests today, try tomorrow',
 'عرض المزيد':'Show more','لسه ما في إعلانات هنا. كن أول واحد!':'No ads here yet. Be the first!','➕ أضف إعلان':'➕ Post ad','القائمة':'Menu','الرئيسية':'Home','حسابي':'Account','أضف إعلان':'Post ad','تصفية':'Filter','مسح التصفية':'Clear filters','السابق':'Previous','التالي':'Next','📞 اتصال':'📞 Call','📋 إعلاناتي':'📋 My ads','💰 دفع العمولة':'💰 Pay commission','🛠️ لوحة الإدارة':'🛠️ Admin panel','👥 سجل المستخدمين':'👥 Users log',
 'مجاني':'Free','أسبوع':'Week','شهر':'Month','المدة':'Duration','المبلغ':'Amount','لغاية':'Until','⭐ إعلان مميز':'⭐ Featured','إعلانك مميز':'Your ad is featured','زيادة المدة':'Extend','⭐ ميّز إعلانك':'⭐ Feature your ad','يظهر فوق كل الإعلانات بعلامة مميزة.':'Shown above all other ads with a special badge.','حوّل المبلغ على الحساب ده، وبعدها أرسل الطلب:':'Transfer the amount to this account, then send the request:','الإعلان بيتميّز بعد ما الإدارة توافق.':'Your ad is featured after admin approval.','وصل طلبك، وهيتميّز إعلانك بعد موافقة الإدارة':'Request received. Your ad will be featured after admin approval.','⭐ الإعلانات المميزة':'⭐ Featured ads','اتأكد إن المبلغ وصل حسابك قبل الموافقة.':'Check that the amount reached your account before approving.','ما في طلبات منتظرة.':'No requests waiting.','سعر الأسبوع بالجنيه (0 يعني مجاني)':'Week price in SDG (0 means free)','سعر الشهر بالجنيه (0 يعني مجاني)':'Month price in SDG (0 means free)','حفظ الأسعار':'Save prices','الإعلان لازم يكون موافق عليه ومتاح':'The ad must be approved and available','طلبك وصل قبل كده، منتظر الإدارة':'You already sent a request, waiting for the admin','المبلغ:':'Amount:',
@@ -250,7 +251,7 @@ async function upPhoto(file){
 const back='<button onclick="home()">رجوع</button>';
 
 // مكان الساعة والبطارية: لو الآيفون ما أدانا حجمه والصفحة مالية الشاشة كلها، بنستخدم حجم تقريبي
-const VERSION=48;
+const VERSION=49;
 let barInfo='';
 function fitBar(){
   const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)';
@@ -691,7 +692,8 @@ async function bannedSection(){
 
 function login(){
   app.innerHTML=`${back}<h2>الدخول</h2><form onsubmit="auth(event)">
-  <label>الإيميل أو رقم الجوال<input name="id" dir="ltr" autocapitalize="none" autocomplete="username" placeholder="09xxxxxxxx" required></label>
+  <label>الإيميل أو رقم الجوال<input name="id" dir="ltr" autocapitalize="none" autocomplete="username" placeholder="09xxxxxxxx" oninput="phoneNote(this.value)" required></label>
+  <p id="phoneNote" hidden style="border:1px solid #efbd55;background:#efbd5522;border-radius:12px;padding:10px">⚠️ <b>ننصحك تسجّل بالإيميل</b><br><small>حساب رقم الجوال ما بنقدر نرجّع ليهو كلمة السر لو نسيتها. بالإيميل بترجّعها بنفسك في أي وقت.</small></p>
   <label>كلمة السر<input name="password" type="password" minlength="6" dir="ltr" autocapitalize="none" required></label>
   <label><input type="checkbox" style="display:inline;width:auto" onchange="this.form.password.type=this.checked?'text':'password'"> إظهار كلمة السر</label>
   <button class="main" value="in">دخول</button> <button value="up">حساب جديد</button> <button type="button" onclick="forgot(this.form.id.value)">نسيت كلمة السر؟</button><p><small>بالتسجيل أنت توافق على <a href="privacy.html">الشروط وسياسة الخصوصية</a></small></p></form>`;
@@ -743,12 +745,15 @@ async function forgot(email){
   if(error)return alert(arabic(error.message));
   verified=false;codeForm(email,'recovery');
 }
+// تنبيه المسجل برقم الجوال: ما في استرجاع لكلمة السر
+function phoneNote(v){document.getElementById('phoneNote').hidden=!/^\s*[+\d٠-٩]{2}/.test(v)||v.includes('@')}
 async function auth(e){
   e.preventDefault();
   const f=Object.fromEntries(new FormData(e.target)), id=f.id.trim();
   const c={password:f.password};
   if(id.includes('@'))c.email=id;
   else{c.phone=toPhone(id);if(!c.phone)return alert('اكتب رقم صحيح، مثلاً 09xxxxxxxx أو بمفتاح الدولة +')}
+  if(c.phone&&e.submitter.value==='up'&&!confirm('⚠️ لو نسيت كلمة السر، ما هنقدر نرجّعها ليك لأنك مسجل برقم الجوال. ننصحك تسجّل بالإيميل. داير تكمل برقم الجوال؟'))return;
   const {data,error}=e.submitter.value==='up'?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);
   if(error){
     if(error.message.toLowerCase().includes('not confirmed')){
