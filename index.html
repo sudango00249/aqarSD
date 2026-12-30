@@ -51,10 +51,10 @@ form{background:var(--card);border:1px solid var(--line);border-radius:18px;padd
 .brand .me{width:44px;height:44px}.brand .lang{width:40px;height:40px;font-size:.9rem}
 .me.big{width:120px;height:120px;margin:0 auto 10px;border-color:var(--g)}.me.big span{font-size:3rem}
 /* --st: مساحة الساعة والبطارية فوق في التلفون */
-:root{--st:env(safe-area-inset-top,0px)}
-@media(display-mode:standalone){:root{--st:calc(env(safe-area-inset-top,0px) + 8px)}}
+:root{--bar:env(safe-area-inset-top,0px);--st:var(--bar)}
+@media(display-mode:standalone){:root{--st:calc(var(--bar) + 14px)}}
 body{padding-top:calc(14px + var(--st));padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--g);z-index:30}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--bar);background:var(--g);z-index:30}
 #nav{position:fixed;inset:auto 0 0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 #nav>div{display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:auto}
 #nav button{position:relative;background:none;border:0;border-radius:0;padding:8px 2px;font-size:.75rem;line-height:1.35;color:var(--mute)}
@@ -246,6 +246,18 @@ async function upPhoto(file){
 }
 const back='<button onclick="home()">رجوع</button>';
 
+// مكان الساعة والبطارية: لو الآيفون ما أدانا حجمه والصفحة مالية الشاشة كلها، بنستخدم حجم تقريبي
+const VERSION=46;
+let barInfo='';
+function fitBar(){
+  const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)';
+  document.body.append(d);const real=d.offsetHeight;d.remove();
+  const full=isIOS&&installed()&&innerHeight>innerWidth&&innerHeight>=screen.height-5;
+  const top=real||(full?(screen.height>=800?54:22):0),root=document.documentElement.style;
+  top!==real?root.setProperty('--bar',top+'px'):root.removeProperty('--bar');
+  barInfo=[VERSION,real,top,innerHeight,screen.height,installed()?1:0].join('-');
+}
+addEventListener('resize',fitBar);
 // الشريط التحت
 const TABS=[['home','🏠','الرئيسية'],['transport','🚚','ترحيل'],['add','➕','أضف إعلان'],['notes','🔔','الإشعارات'],['me','👤','حسابي']];
 let tab='home',unread=0,admin=false,filterOpen=false,listY=0;
@@ -682,7 +694,7 @@ function profile(){
   <label>كرر كلمة السر الجديدة<input name="again" type="password" minlength="6" dir="ltr" autocapitalize="none" autocomplete="new-password" required></label>
   <label><input type="checkbox" style="display:inline;width:auto" onchange="for(const n of ['old','password','again'])this.form[n].type=this.checked?'text':'password'"> إظهار كلمة السر</label>
   <button class="main">تغيير كلمة السر</button></form>
-  <div class="contact"><button class="danger" onclick="logout()">خروج</button></div>`;
+  <div class="contact"><button class="danger" onclick="logout()">خروج</button></div><small translate="no" dir="ltr" style="display:block;text-align:center">v ${barInfo}</small>`;
   pushBox();
 }
 async function saveMe(data){
@@ -1160,6 +1172,7 @@ async function removeBanner(id,path){
   await sb.storage.from('photos').remove([path]);openAdmin();
 }
 
+fitBar();
 sb.auth.getSession().then(({data})=>{user=data.session?.user??null;return home()}).then(openShared);
 </script>
 </body>
