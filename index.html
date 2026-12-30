@@ -739,9 +739,9 @@ async function usersLog(){
   app.innerHTML=`${back}<h2>سجل المستخدمين (${data.length})</h2>`+data.map(u=>`<div style="border-bottom:1px solid #dde5e0;padding:8px 0">
     <bdi dir="ltr">${esc(u.email)}</bdi><br><small>سجّل: ${day(u.created_at)}${u.last_sign_in_at?'، آخر دخول: '+day(u.last_sign_in_at):''}${u.confirmed?'':'، ما أكد الإيميل'}</small></div>`).join('');
 }
-// لكل إعلان معتمد رابط خاص: ?ad=رقم الإعلان
+// لكل إعلان معتمد رابط خاص: /ad?id=رقم الإعلان، والملف functions/ad.js بيعرض صورته في واتساب
 const shareable=a=>a.approved&&!a.archived&&!a.deleted;
-const adUrl=id=>'https://sudandar.pages.dev/?ad='+id;
+const adUrl=id=>'https://sudandar.pages.dev/ad?id='+id;
 const shareText=a=>`${a.title}\n${tr(label(a))}، ${a.city}\n${money(a.price)}\n${tr('شوف الصور والتفاصيل في سودان دار:')}`;
 async function shareAd(id){
   const url=adUrl(id);
@@ -749,9 +749,9 @@ async function shareAd(id){
   catch{prompt('انسخ الرابط:',url)}
 }
 function openShared(){
-  const id=Number(new URLSearchParams(location.search).get('ad'));
+  const q=new URLSearchParams(location.search),id=Number(q.get('ad')||q.get('id'));
   if(!id)return;
-  history.replaceState(null,'',location.pathname);
+  history.replaceState(null,'',location.pathname.replace(/\/ad$/,'/'));
   openAd(id);
 }
 function show(id){
