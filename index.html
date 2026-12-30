@@ -87,6 +87,7 @@ const app=document.getElementById('app');
 let lang='ar';
 try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch{}
 const EN={
+'أضف إيميلك':'Add your email','⚠️ حسابك برقم الجوال، ولو نسيت كلمة السر ما بنقدر نرجّعها ليك. أضف إيميلك وتقدر ترجّعها بنفسك.':'⚠️ Your account uses a mobile number, so we cannot recover a forgotten password. Add your email and you can reset it yourself.','أرسل رمز التأكيد':'Send confirmation code','أرسلنا رمز على':'We sent a code to','شوف Spam كمان.':'Check Spam too.','تم إضافة الإيميل. تقدر تدخل بيه أو برقم الجوال، بنفس كلمة السر.':'Email added. You can log in with it or your mobile number, using the same password.','الإيميل ده مسجل في حساب تاني':'This email belongs to another account',
 '⚠️':'⚠️','ننصحك تسجّل بالإيميل':'We advise you to sign up with email','حساب رقم الجوال ما بنقدر نرجّع ليهو كلمة السر لو نسيتها. بالإيميل بترجّعها بنفسك في أي وقت.':'We cannot recover a forgotten password for mobile number accounts. With email you can reset it yourself any time.','⚠️ لو نسيت كلمة السر، ما هنقدر نرجّعها ليك لأنك مسجل برقم الجوال. ننصحك تسجّل بالإيميل. داير تكمل برقم الجوال؟':'⚠️ If you forget your password we cannot recover it, because you are signing up with a mobile number. We advise you to use email. Continue with the mobile number?',
 '🏷️ معروض':'🏷️ Offered','🙋 مطلوب':'🙋 Wanted','تجارية':'Commercial','للشراء':'to buy','شراء':'Buy','مقفول':'Closed','الميزانية':'Budget','🏷️ عندي حاجة أعرضها':'🏷️ I have something to offer','🙋 طالب حاجة':'🙋 I need something','🙋 طلباتي (مطلوب)':'🙋 My wanted requests','طلباتي (مطلوب)':'My wanted requests','🙋 اكتب طلبك':'🙋 Post a request','اكتب الدايرو، وينبهك التطبيق لما ينزل إعلان مناسب. مجاني.':'Say what you need and the app alerts you when a matching ad is posted. Free.','لسه ما في طلبات هنا.':'No requests here yet.','الطلب ما ظاهر حالياً':'This request is not available right now','المكان':'Place','✓ لقيت الدايرو':'✓ I found it','حذف الطلب':'Delete request','سجّل دخول عشان تتواصل':'Log in to contact','عندك الدايرو؟':'Do you have it?','نزّل إعلانك':'Post your ad','لو تم البيع أو الإيجار عن طريق التطبيق، على صاحب الحاجة عمولة 2.5%.':'If the sale or rental happens through the app, the owner pays a 2.5% commission.','إخفاء الطلب (الإدارة)':'Hide request (admin)','إعلانات تناسب الطلب':'Matching ads','ما في إعلان مناسب هسي.':'No matching ad right now.','طلب جديد':'New request','داير شنو؟':'What do you need?','المدينة والحي (اختياري)':'City and neighborhood (optional)','أعلى مبلغ تدفعه بالجنيه (اختياري)':'Highest amount you will pay in SDG (optional)','المواصفات الدايرها':'What exactly do you want?','الطلب مجاني، وبيظهر بعد موافقة الإدارة لمدة 60 يوم. رقمك بيظهر للمسجلين في التطبيق بس.':'Requests are free and shown for 60 days after admin approval. Your number is visible only to registered users.','أي نوع':'Any type','مثال: غرفتين وصالة، دور أرضي، قريبة من المواصلات':'Example: two bedrooms and a hall, ground floor, near transport','مثال: داير سباك يصلح لي الحمام، الأسبوع دا':'Example: I need a plumber to fix my bathroom this week','مثال: أكسنت أو إلنترا، موديل 2012 أو أحدث، أوتوماتيك':'Example: Accent or Elantra, 2012 or newer, automatic','مثال: عشرة فدان على النيل، فيها موية':'Example: ten feddans on the Nile with water','مثال: مزرعة فيها بير وكهرباء':'Example: a farm with a well and electricity','مثال: محل في شارع رئيسي، ينفع صيدلية':'Example: a shop on a main street, suitable for a pharmacy','مثال: غرفة نوم كاملة، مستعملة نظيفة':'Example: a full bedroom set, used and clean','وصل طلبك، وبيظهر للناس بعد موافقة الإدارة':'Request received. It appears after admin approval.','تقفل الطلب؟ ما هيظهر للناس تاني.':'Close the request? People will no longer see it.','متأكد من حذف الطلب؟':'Delete this request?','🙋 طلبات منتظرة المراجعة':'🙋 Requests waiting for review','فتح الطلب':'Open request','🎯 إعلان يناسب طلبك':'🎯 An ad matches your request','🙋 زول طالب حاجة زي إعلانك':'🙋 Someone wants what you offer','طلب "مطلوب" منتظر موافقتك':'A wanted request is waiting for approval','طلبات كثيرة اليوم، حاول بكرة':'Too many requests today, try tomorrow',
 'عرض المزيد':'Show more','لسه ما في إعلانات هنا. كن أول واحد!':'No ads here yet. Be the first!','➕ أضف إعلان':'➕ Post ad','القائمة':'Menu','الرئيسية':'Home','حسابي':'Account','أضف إعلان':'Post ad','تصفية':'Filter','مسح التصفية':'Clear filters','السابق':'Previous','التالي':'Next','📞 اتصال':'📞 Call','📋 إعلاناتي':'📋 My ads','💰 دفع العمولة':'💰 Pay commission','🛠️ لوحة الإدارة':'🛠️ Admin panel','👥 سجل المستخدمين':'👥 Users log',
@@ -251,7 +252,7 @@ async function upPhoto(file){
 const back='<button onclick="home()">رجوع</button>';
 
 // مكان الساعة والبطارية: لو الآيفون ما أدانا حجمه والصفحة مالية الشاشة كلها، بنستخدم حجم تقريبي
-const VERSION=49;
+const VERSION=50;
 let barInfo='';
 function fitBar(){
   const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)';
@@ -699,7 +700,7 @@ function login(){
   <button class="main" value="in">دخول</button> <button value="up">حساب جديد</button> <button type="button" onclick="forgot(this.form.id.value)">نسيت كلمة السر؟</button><p><small>بالتسجيل أنت توافق على <a href="privacy.html">الشروط وسياسة الخصوصية</a></small></p></form>`;
 }
 function arabic(m){
-  const known=[['Invalid login','الإيميل أو الرقم أو كلمة السر غير صحيحة'],['phone signups are disabled','التسجيل برقم الجوال ما مفعّل لسه'],['phone logins are disabled','الدخول برقم الجوال ما مفعّل لسه'],['already registered','الحساب ده مسجل من قبل، اضغط دخول'],['different from the old','كلمة السر الجديدة لازم تختلف عن القديمة'],['at least 6','كلمة السر لازم تكون 6 خانات على الأقل'],['valid email','اكتب إيميل صحيح'],['invalid format','اكتب إيميل صحيح'],['expired','الرمز غلط أو انتهت صلاحيته'],['sending','تعذر إرسال الرسالة، جرّب بعد شوية'],['security purposes','انتظر دقيقة قبل ما تطلب رمز تاني'],['different from the old','اختار كلمة سر غير القديمة'],['rate limit','محاولات كتيرة، انتظر شوية وجرّب تاني'],['fetch','تأكد من اتصال الإنترنت']];
+  const known=[['been registered','الإيميل ده مسجل في حساب تاني'],['Invalid login','الإيميل أو الرقم أو كلمة السر غير صحيحة'],['phone signups are disabled','التسجيل برقم الجوال ما مفعّل لسه'],['phone logins are disabled','الدخول برقم الجوال ما مفعّل لسه'],['already registered','الحساب ده مسجل من قبل، اضغط دخول'],['different from the old','كلمة السر الجديدة لازم تختلف عن القديمة'],['at least 6','كلمة السر لازم تكون 6 خانات على الأقل'],['valid email','اكتب إيميل صحيح'],['invalid format','اكتب إيميل صحيح'],['expired','الرمز غلط أو انتهت صلاحيته'],['sending','تعذر إرسال الرسالة، جرّب بعد شوية'],['security purposes','انتظر دقيقة قبل ما تطلب رمز تاني'],['different from the old','اختار كلمة سر غير القديمة'],['rate limit','محاولات كتيرة، انتظر شوية وجرّب تاني'],['fetch','تأكد من اتصال الإنترنت']];
   const hit=known.find(([k])=>m.toLowerCase().includes(k.toLowerCase()));
   return hit?hit[1]:'حصل خطأ، جرّب تاني ('+m+')';
 }
@@ -786,6 +787,8 @@ function profile(){
   <input id="pic" type="file" accept="image/*" hidden onchange="savePic(this)">
   <label style="text-align:start">الاسم<input name="name" maxlength="40" autocomplete="name" value="${esc(name)}" required></label>
   <button class="main">حفظ الاسم</button></form>
+  ${user.email?'':`<h2>أضف إيميلك</h2><form onsubmit="addEmail(event)"><p style="margin-top:0"><small>⚠️ حسابك برقم الجوال، ولو نسيت كلمة السر ما بنقدر نرجّعها ليك. أضف إيميلك وتقدر ترجّعها بنفسك.</small></p>
+  <label>الإيميل<input name="email" type="email" dir="ltr" autocapitalize="none" autocomplete="email" required></label><button class="main">أرسل رمز التأكيد</button></form>`}
   <h2>إشعارات التلفون</h2><div id="pushBox"></div>
   <h2>تغيير كلمة السر</h2><form onsubmit="savePass(event)">
   <label>كلمة السر الحالية<input name="old" type="password" dir="ltr" autocapitalize="none" autocomplete="current-password" required></label>
@@ -795,6 +798,25 @@ function profile(){
   <button class="main">تغيير كلمة السر</button></form>
   <div class="contact"><button class="danger" onclick="logout()">خروج</button></div><small translate="no" dir="ltr" style="display:block;text-align:center">v ${barInfo}</small>`;
   pushBox();
+}
+// المسجل برقم الجوال يضيف إيميل، عشان يقدر يسترجع كلمة السر
+async function addEmail(e){
+  e.preventDefault();const btn=e.submitter,email=e.target.elements.email.value.trim();btn.disabled=true;
+  const {error}=await sb.auth.updateUser({email});
+  btn.disabled=false;
+  if(error)return alert(arabic(error.message));
+  app.innerHTML=`<button onclick="profile()">رجوع</button><h2>تأكيد الإيميل</h2><p>أرسلنا رمز على <bdi dir="ltr" translate="no">${esc(email)}</bdi> <small>شوف Spam كمان.</small></p>
+  <form onsubmit="confirmEmail(event)"><input name="email" type="hidden" value="${esc(email)}">
+  <label>الرمز<input name="token" dir="ltr" inputmode="numeric" autocomplete="one-time-code" required></label>
+  <button class="main">تأكيد</button></form>`;
+}
+async function confirmEmail(e){
+  e.preventDefault();const f=e.target.elements,btn=e.submitter;btn.disabled=true;
+  const {data,error}=await sb.auth.verifyOtp({email:f.email.value,token:f.token.value.trim(),type:'email_change'});
+  btn.disabled=false;
+  if(error)return alert(arabic(error.message));
+  user=data.user||data.session?.user||user;
+  alert('تم إضافة الإيميل. تقدر تدخل بيه أو برقم الجوال، بنفس كلمة السر.');profile();
 }
 async function saveMe(data){
   const res=await sb.auth.updateUser({data});
