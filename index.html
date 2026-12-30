@@ -37,6 +37,9 @@ form{background:var(--card);border:1px solid var(--line);border-radius:18px;padd
 #app>p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .contact{display:flex;gap:8px;margin:10px 0}.contact a{flex:1;text-align:center;text-decoration:none}
 .cats{display:flex;gap:8px;overflow-x:auto;margin:12px 0 0}.cats button{flex:1 0 auto;white-space:nowrap;border-radius:99px}
+.me{margin-inline-start:auto;flex:none;width:56px;height:56px;padding:0;border:2px solid #fff;border-radius:50%;overflow:hidden;background:#fff;color:#0a5a2a}
+.me img,.brand .me img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}.me span{display:grid;place-items:center;height:100%;font-size:1.5rem;font-weight:800}
+.me.big{width:120px;height:120px;margin:0 auto 10px;border-color:var(--g)}.me.big span{font-size:3rem}
 .search>select{grid-column:1/-1}.danger{color:#c62828;border-color:#c62828}.contact button{flex:1}
 </style>
 </head>
@@ -52,6 +55,7 @@ const app=document.getElementById('app');
 let lang='ar';
 try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch{}
 const EN={
+'تغيير الصورة':'Change photo','جاري رفع الصورة...':'Uploading photo...','ملفي الشخصي':'My profile','صورتي':'My photo','إضافة صورة':'Add photo','حذف الصورة':'Remove photo','الاسم':'Name','حفظ الاسم':'Save name','تغيير كلمة السر':'Change password','كلمة السر الحالية':'Current password','كرر كلمة السر الجديدة':'Repeat new password','تحذف صورتك؟':'Remove your photo?','كلمتا السر الجديدتين ما متطابقتين':'The new passwords do not match','كلمة السر الحالية غير صحيحة':'Current password is wrong','كلمة السر الجديدة لازم تختلف عن القديمة':'The new password must be different from the old one',
 'الإيميل أو رقم الجوال':'Email or mobile number','الحساب ده مسجل من قبل، اضغط دخول':'This account is already registered, press Log in','الإيميل أو الرقم أو كلمة السر غير صحيحة':'Wrong email, number or password','التسجيل برقم الجوال ما مفعّل لسه':'Mobile sign up is not enabled yet','الدخول برقم الجوال ما مفعّل لسه':'Mobile login is not enabled yet','حساب رقم الجوال ما فيه استرجاع تلقائي. تواصل معانا: sudango00249@gmail.com':'Mobile accounts have no automatic recovery. Contact us: sudango00249@gmail.com','اكتب إيميلك في الخانة أولاً':'Type your email in the field first','اكتب رقم صحيح، مثلاً 09xxxxxxxx أو بمفتاح الدولة +':'Enter a valid number, e.g. 09xxxxxxxx or with country code +','التسجيل برقم الجوال ما اكتمل، تواصل مع الإدارة':'Mobile sign up did not complete, contact the admin',
 'الإعلانات التجارية':'Commercial ads','اسم المعلن أو المحل':'Advertiser or shop name','رقم واتساب (مع مفتاح الدولة) أو رابط يبدأ بـ https':'WhatsApp number (with country code) or a link starting with https','المدة بالأيام':'Duration in days','صورة الإعلان (بالعرض)':'Banner image (landscape)','أضف البانر':'Add banner','منتهي':'Expired','شغال':'Running','موقوف':'Paused','تشغيل':'Start','تحذف البانر؟':'Delete the banner?','اكتب رقم واتساب صحيح أو رابط يبدأ بـ https':'Enter a valid WhatsApp number or an https link','إعلان':'Ad',
 'أوقف الطلبات':'Pause requests','بتستقبل طلبات':'Receiving requests','تعديل بيانات عربيتي':'Edit my vehicle','✓ عربيتك مقبولة':'✓ Your vehicle is approved','نوع العربية':'Vehicle type',
@@ -203,7 +207,7 @@ async function home(){
   ads=res.data;
   if(user){const {data}=await sb.from('blocks').select('blocked');const no=new Set((data||[]).map(x=>x.blocked));ads=ads.filter(a=>!no.has(a.owner))}
   const isAdmin=user?(await sb.rpc('is_admin')).data===true:false;
-  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1><span translate="no">سودان دار</span><br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>عقارات، سيارات، أثاث، وخدمات</small></div></div>
+  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1><span translate="no">سودان دار</span><br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>عقارات، سيارات، أثاث، وخدمات</small></div>${user?`<button class="me" aria-label="ملفي الشخصي" onclick="profile()">${face()}</button>`:''}</div>
   <div class="actions"><button class="main" onclick="${user?'newAd()':'login()'}">+ أضف إعلان</button>
   ${user?'<button id="bell" onclick="notifications()">🔔 الإشعارات</button>':''}
   ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button><button onclick="usersLog()">سجل المستخدمين</button>':''}
@@ -439,7 +443,7 @@ function login(){
   <button class="main" value="in">دخول</button> <button value="up">حساب جديد</button> <button type="button" onclick="forgot(this.form.id.value)">نسيت كلمة السر؟</button><p><small>بالتسجيل أنت توافق على <a href="privacy.html">الشروط وسياسة الخصوصية</a></small></p></form>`;
 }
 function arabic(m){
-  const known=[['Invalid login','الإيميل أو الرقم أو كلمة السر غير صحيحة'],['phone signups are disabled','التسجيل برقم الجوال ما مفعّل لسه'],['phone logins are disabled','الدخول برقم الجوال ما مفعّل لسه'],['already registered','الحساب ده مسجل من قبل، اضغط دخول'],['at least 6','كلمة السر لازم تكون 6 خانات على الأقل'],['valid email','اكتب إيميل صحيح'],['invalid format','اكتب إيميل صحيح'],['expired','الرمز غلط أو انتهت صلاحيته'],['sending','تعذر إرسال الرسالة، جرّب بعد شوية'],['security purposes','انتظر دقيقة قبل ما تطلب رمز تاني'],['different from the old','اختار كلمة سر غير القديمة'],['rate limit','محاولات كتيرة، انتظر شوية وجرّب تاني'],['fetch','تأكد من اتصال الإنترنت']];
+  const known=[['Invalid login','الإيميل أو الرقم أو كلمة السر غير صحيحة'],['phone signups are disabled','التسجيل برقم الجوال ما مفعّل لسه'],['phone logins are disabled','الدخول برقم الجوال ما مفعّل لسه'],['already registered','الحساب ده مسجل من قبل، اضغط دخول'],['different from the old','كلمة السر الجديدة لازم تختلف عن القديمة'],['at least 6','كلمة السر لازم تكون 6 خانات على الأقل'],['valid email','اكتب إيميل صحيح'],['invalid format','اكتب إيميل صحيح'],['expired','الرمز غلط أو انتهت صلاحيته'],['sending','تعذر إرسال الرسالة، جرّب بعد شوية'],['security purposes','انتظر دقيقة قبل ما تطلب رمز تاني'],['different from the old','اختار كلمة سر غير القديمة'],['rate limit','محاولات كتيرة، انتظر شوية وجرّب تاني'],['fetch','تأكد من اتصال الإنترنت']];
   const hit=known.find(([k])=>m.toLowerCase().includes(k.toLowerCase()));
   return hit?hit[1]:'حصل خطأ، جرّب تاني ('+m+')';
 }
@@ -502,6 +506,80 @@ async function auth(e){
   }
   if(!data.session)return c.email?codeForm(c.email,'signup'):alert('التسجيل برقم الجوال ما اكتمل، تواصل مع الإدارة');
   user=data.session.user;home();
+}
+// الملف الشخصي: الاسم والصورة محفوظين مع حساب المستخدم
+const myId=()=>user.email||(user.phone?'+'+user.phone.replace(/^\+/,''):'');
+const myPic=()=>{const a=user.user_metadata?.avatar;return typeof a==='string'&&a.startsWith(user.id+'/')?a:''};
+function face(){
+  if(myPic())return `<img src="${esc(sb.storage.from('photos').getPublicUrl(myPic()).data.publicUrl)}" alt="صورتي" onerror="this.outerHTML='<span>👤</span>'">`;
+  const name=String(user.user_metadata?.name||'').trim();
+  return `<span translate="no">${name?esc([...name][0]):'👤'}</span>`;
+}
+const facePart=()=>`<div class="me big">${face()}</div><bdi dir="ltr" translate="no">${esc(myId())}</bdi>
+  <div class="contact"><button type="button" onclick="document.getElementById('pic').click()">${myPic()?'تغيير الصورة':'إضافة صورة'}</button>${myPic()?'<button type="button" class="danger" onclick="removePic()">حذف الصورة</button>':''}</div>`;
+// نحدّث الصورة بس، عشان ما يتمسح أي كلام مكتوب في الصفحة
+function redrawFace(){const el=document.getElementById('myFace');if(el)el.innerHTML=facePart()}
+function profile(){
+  const name=user.user_metadata?.name||'';
+  app.innerHTML=`${back}<h2>ملفي الشخصي</h2>
+  <form onsubmit="saveName(event)" style="text-align:center"><div id="myFace">${facePart()}</div>
+  <input id="pic" type="file" accept="image/*" hidden onchange="savePic(this)">
+  <label style="text-align:start">الاسم<input name="name" maxlength="40" autocomplete="name" value="${esc(name)}" required></label>
+  <button class="main">حفظ الاسم</button></form>
+  <h2>تغيير كلمة السر</h2><form onsubmit="savePass(event)">
+  <label>كلمة السر الحالية<input name="old" type="password" dir="ltr" autocapitalize="none" autocomplete="current-password" required></label>
+  <label>كلمة السر الجديدة<input name="password" type="password" minlength="6" dir="ltr" autocapitalize="none" autocomplete="new-password" required></label>
+  <label>كرر كلمة السر الجديدة<input name="again" type="password" minlength="6" dir="ltr" autocapitalize="none" autocomplete="new-password" required></label>
+  <label><input type="checkbox" style="display:inline;width:auto" onchange="for(const n of ['old','password','again'])this.form[n].type=this.checked?'text':'password'"> إظهار كلمة السر</label>
+  <button class="main">تغيير كلمة السر</button></form>
+  <div class="contact"><button onclick="myAds()">إعلاناتي</button><button onclick="logout()">خروج</button></div>`;
+}
+async function saveMe(data){
+  const res=await sb.auth.updateUser({data});
+  if(res.error){alert(arabic(res.error.message));return false}
+  user=res.data.user;return true;
+}
+async function saveName(e){
+  e.preventDefault();
+  const name=e.target.elements.name.value.trim();if(!name)return;
+  if(await saveMe({name})){alert('تم الحفظ');profile()}
+}
+async function square(file){
+  const b=await createImageBitmap(file),n=Math.min(b.width,b.height),c=document.createElement('canvas');
+  c.width=c.height=400;c.getContext('2d').drawImage(b,(b.width-n)/2,(b.height-n)/2,n,n,0,0,400,400);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.85));
+}
+async function savePic(input){
+  const file=input.files[0];if(!file)return;
+  const old=myPic(),path=`${user.id}/${crypto.randomUUID()}.jpg`,store=sb.storage.from('photos');
+  document.querySelector('#myFace .contact').innerHTML='<span>جاري رفع الصورة...</span>';
+  try{
+    const up=await store.upload(path,await square(file),{contentType:'image/jpeg'});
+    if(up.error)throw up.error;
+  }catch(err){input.value='';redrawFace();return alert('تعذر رفع الصورة: '+err.message)}
+  input.value='';
+  const ok=await saveMe({avatar:path});
+  redrawFace();
+  const extra=ok?old:path;if(extra)await store.remove([extra]);
+}
+async function removePic(){
+  if(!confirm('تحذف صورتك؟'))return;
+  const old=myPic();
+  if(await saveMe({avatar:null})){redrawFace();await sb.storage.from('photos').remove([old])}
+}
+async function savePass(e){
+  e.preventDefault();
+  const f=e.target.elements,btn=e.submitter,password=f.password.value;
+  if(password!==f.again.value)return alert('كلمتا السر الجديدتين ما متطابقتين');
+  btn.disabled=true;
+  // نتأكد من كلمة السر الحالية أول، عشان ما يغيّرها زول ماسك التلفون
+  const check=await sb.auth.signInWithPassword(user.email?{email:user.email,password:f.old.value}:{phone:myId(),password:f.old.value});
+  if(check.error){btn.disabled=false;return alert(check.error.message.includes('Invalid login')?'كلمة السر الحالية غير صحيحة':arabic(check.error.message))}
+  const {error}=await sb.auth.updateUser({password});
+  btn.disabled=false;
+  if(error)return alert(arabic(error.message));
+  await sb.auth.signOut({scope:'others'});
+  alert('تم تغيير كلمة السر');profile();
 }
 async function logout(){await sb.auth.signOut();user=null;home()}
 
