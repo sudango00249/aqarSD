@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.hostname==='sudango00249.github.io')location.replace('https://sudandar.pages.dev/'+location.search+location.hash)</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <title>سودان دار | Sudan Dar</title>
 <meta name="description" content="بيع وإيجار العقارات والسيارات والأثاث، وخدمات وترحيل في السودان">
@@ -46,11 +46,27 @@ form{background:var(--card);border:1px solid var(--line);border-radius:18px;padd
 .me{flex:none;width:56px;height:56px;padding:0;border:2px solid #fff;border-radius:50%;overflow:hidden;background:#fff;color:#0a5a2a}
 .me img,.brand .me img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}.me span{display:grid;place-items:center;height:100%;font-size:1.5rem;font-weight:800}
 .me.big{width:120px;height:120px;margin:0 auto 10px;border-color:var(--g)}.me.big span{font-size:3rem}
-.search>select{grid-column:1/-1}.danger{color:#c62828;border-color:#c62828}.contact button{flex:1}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+#nav{position:fixed;inset:auto 0 0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#nav>div{display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:auto}
+#nav button{position:relative;background:none;border:0;border-radius:0;padding:8px 2px;font-size:.75rem;line-height:1.35;color:var(--mute)}
+#nav span{display:block;font-size:1.35rem}#nav [aria-current]{color:var(--g);font-weight:800}
+#nav i{position:absolute;top:4px;inset-inline-start:52%;min-width:18px;padding:0 5px;border-radius:99px;background:#c62828;color:#fff;font:700 .7rem/18px sans-serif}
+@media(prefers-color-scheme:dark){#nav [aria-current]{color:#5fd08d}}
+.sect{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 0}.sect button{padding:8px 0;font-size:.75rem;line-height:1.3;min-width:0;overflow-wrap:anywhere}.sect span{display:block;font-size:1.4rem}
+.gal{position:relative;margin:10px 0}.gal>div{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;background:#101612;scrollbar-width:none}.gal>div::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;height:min(75vw,440px);object-fit:contain;scroll-snap-align:center;margin:0;border-radius:0}
+.gal b{position:absolute;bottom:10px;inset-inline-start:10px;background:#000a;color:#fff;border-radius:99px;padding:0 12px;font-size:.85rem}
+.gal button{position:absolute;top:calc(50% - 21px);width:42px;height:42px;padding:0;border-radius:50%;background:#000a;color:#fff;border:0;font-size:1.3rem}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.spec dt{color:var(--mute)}.spec dd{margin:0;font-weight:700}
+.cta{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:10;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 4px 16px #0003}
+.menu{display:grid;gap:8px;margin:12px 0}.menu button{text-align:start;padding:14px}
+.search>select,.search>button{grid-column:1/-1}.danger{color:#c62828;border-color:#c62828}.contact button{flex:1}
 </style>
 </head>
 <body>
 <div id="app">جاري التحميل...</div>
+<nav id="nav" aria-label="القائمة"></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const URL_='https://cvtruiabfczaeuowwbkr.supabase.co';
@@ -61,6 +77,7 @@ const app=document.getElementById('app');
 let lang='ar';
 try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch{}
 const EN={
+'القائمة':'Menu','الرئيسية':'Home','حسابي':'Account','أضف إعلان':'Post ad','تصفية':'Filter','مسح التصفية':'Clear filters','السابق':'Previous','التالي':'Next','📞 اتصال':'📞 Call','📋 إعلاناتي':'📋 My ads','💰 دفع العمولة':'💰 Pay commission','🛠️ لوحة الإدارة':'🛠️ Admin panel','👥 سجل المستخدمين':'👥 Users log',
 'مجاني':'Free','أسبوع':'Week','شهر':'Month','المدة':'Duration','المبلغ':'Amount','لغاية':'Until','⭐ إعلان مميز':'⭐ Featured','إعلانك مميز':'Your ad is featured','زيادة المدة':'Extend','⭐ ميّز إعلانك':'⭐ Feature your ad','يظهر فوق كل الإعلانات بعلامة مميزة.':'Shown above all other ads with a special badge.','حوّل المبلغ على الحساب ده، وبعدها أرسل الطلب:':'Transfer the amount to this account, then send the request:','الإعلان بيتميّز بعد ما الإدارة توافق.':'Your ad is featured after admin approval.','وصل طلبك، وهيتميّز إعلانك بعد موافقة الإدارة':'Request received. Your ad will be featured after admin approval.','⭐ الإعلانات المميزة':'⭐ Featured ads','اتأكد إن المبلغ وصل حسابك قبل الموافقة.':'Check that the amount reached your account before approving.','ما في طلبات منتظرة.':'No requests waiting.','سعر الأسبوع بالجنيه (0 يعني مجاني)':'Week price in SDG (0 means free)','سعر الشهر بالجنيه (0 يعني مجاني)':'Month price in SDG (0 means free)','حفظ الأسعار':'Save prices','الإعلان لازم يكون موافق عليه ومتاح':'The ad must be approved and available','طلبك وصل قبل كده، منتظر الإدارة':'You already sent a request, waiting for the admin','المبلغ:':'Amount:',
 'النسخة الاحتياطية':'Backup','آخر نسخة':'Last backup','ما عملت أي نسخة لسه':'No backup yet','⚠️ نزّل نسخة جديدة هسي':'⚠️ Download a new backup now','تنزيل نسخة احتياطية':'Download backup','الملف فيه أرقام وإيميلات الناس. احفظه عندك وما ترسله لأي زول.':'This file holds private numbers and emails. Keep it safe and do not send it to anyone.','تم تنزيل النسخة':'Backup downloaded',
 'إشعارات التلفون':'Phone notifications','عشان تصلك الإشعارات في الآيفون: افتح الموقع في Safari، واضغط مشاركة، ثم "إضافة إلى الشاشة الرئيسية". بعدها افتح التطبيق من الأيقونة وارجع للصفحة دي.':'To get notifications on iPhone: open the site in Safari, tap Share, then "Add to Home Screen". Then open the app from its icon and come back to this page.','المتصفح ده ما بيدعم إشعارات التلفون. جرّب Chrome.':'This browser does not support phone notifications. Try Chrome.','الإشعارات مقفولة من إعدادات تلفونك. اسمح بيها لسودان دار من الإعدادات، وارجع هنا.':'Notifications are blocked in your phone settings. Allow them for Sudan Dar, then come back here.','✓ الإشعارات شغالة في التلفون ده':'✓ Notifications are on for this phone','إيقاف الإشعارات':'Turn off notifications','🔔 فعّل إشعارات التلفون':'🔔 Turn on phone notifications','يصلك تنبيه بطلبات الترحيل والأسئلة والردود، حتى لو التطبيق مقفول.':'Get alerts for transport requests, questions and replies, even when the app is closed.','الإشعارات لسه ما اتجهزت من الإدارة':'Notifications have not been set up by the admin yet','جهّز إشعارات التلفون':'Set up phone notifications','مرة واحدة بس، وبعدها كل زول يفعّلها من تلفونه.':'Only once. After that everyone can turn them on from their phone.','الإشعارات جاهزة. فعّلها هسي في تلفونك.':'Notifications are ready. Turn them on for your phone now.',
@@ -212,25 +229,51 @@ async function shrink(file){
 }
 const back='<button onclick="home()">رجوع</button>';
 
+// الشريط التحت
+const TABS=[['home','🏠','الرئيسية'],['transport','🚚','ترحيل'],['add','➕','أضف إعلان'],['notes','🔔','الإشعارات'],['me','👤','حسابي']];
+let tab='home',unread=0,admin=false,filterOpen=false,listY=0;
+// رقم بيزيد مع كل ضغطة، عشان صفحة اتأخرت في التحميل ما تغطي على الصفحة الجديدة
+let turn=0;
+function drawNav(t=tab){
+  tab=t;
+  document.getElementById('nav').innerHTML='<div>'+TABS.map(([k,icon,name])=>`<button ${k===tab?'aria-current="page"':''} onclick="go('${k}')"><span>${icon}</span>${name}${k==='notes'&&unread?`<i>${unread>99?'99+':unread}</i>`:''}</button>`).join('')+'</div>';
+}
+function go(t){
+  turn++;listY=0;drawNav(t);scrollTo(0,0);
+  if(!user&&['add','notes','me'].includes(t))return login();
+  return {home,transport,add:newAd,notes:notifications,me:profile}[t]();
+}
+// متين الإعلان نزل
+function ago(t){
+  if(!t)return '';
+  const start=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()),n=Math.round((start(new Date())-start(new Date(t)))/864e5);
+  if(lang==='en')return 'Posted '+(n<1?'today':n===1?'yesterday':n<30?n+' days ago':day(t));
+  return n<1?'نزل اليوم':n===1?'نزل أمس':n===2?'نزل قبل يومين':n<11?`نزل قبل ${n} أيام`:n<30?`نزل قبل ${n} يوم`:'نزل '+day(t);
+}
+const ICONS={'':'✨','العقارات':'🏠','السيارات':'🚗','الأثاث':'🛋️','الخدمات':'🔧'};
+const FILTERS=['sub','brand','car','year','purpose','state','city','max'];
+const filterText=()=>{const n=FILTERS.filter(k=>filters[k]).length;return 'تصفية'+(n?` (${n})`:'')};
+function toggleFilter(){filterOpen=!filterOpen;document.getElementById('filters').hidden=!filterOpen}
+function clearFilter(){for(const k of FILTERS)filters[k]='';filterOpen=false;home()}
 async function home(){
+  const t=turn;
   const res=await sb.from('listings').select('*').order('id',{ascending:false});
+  if(t!==turn)return;
   if(res.error){app.textContent='خطأ: '+res.error.message;return}
   ads=res.data;
   if(user){const {data}=await sb.from('blocks').select('blocked');const no=new Set((data||[]).map(x=>x.blocked));ads=ads.filter(a=>!no.has(a.owner))}
-  const isAdmin=user?(await sb.rpc('is_admin')).data===true:false;
-  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1><span translate="no">سودان دار</span><br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>عقارات، سيارات، أثاث، وخدمات</small></div><button class="lang" translate="no" aria-label="${lang==='en'?'العربية':'English'}" onclick="toggleLang()">${lang==='en'?'ع':'EN'}</button>${user?`<button class="me" aria-label="ملفي الشخصي" onclick="profile()">${face()}</button>`:''}</div>
-  <div class="actions"><button class="main" onclick="${user?'newAd()':'login()'}">+ أضف إعلان</button>
-  ${user?'<button id="bell" onclick="notifications()">🔔 الإشعارات</button>':''}
-  ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button><button onclick="usersLog()">سجل المستخدمين</button>':''}
-  ${user?'<button onclick="myAds()">إعلاناتي</button>':''}
-  ${user?'<button onclick="payPage()">دفع العمولة</button>':''}  <button onclick="${user?'logout()':'login()'}">${user?'خروج':'دخول'}</button></div></header>`+
-  `<div class="cats">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${filters.cat===v}" onclick="setMain('${v}')">${v||'الكل'}</button>`).join('')}<button onclick="transport()">🚚 ترحيل</button></div>
+  admin=user?(await sb.rpc('is_admin')).data===true:false;
+  if(t!==turn)return;
+  drawNav('home');
+  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1><span translate="no">سودان دار</span><br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>عقارات، سيارات، أثاث، وخدمات</small></div><button class="lang" translate="no" aria-label="${lang==='en'?'العربية':'English'}" onclick="toggleLang()">${lang==='en'?'ع':'EN'}</button>${user?`<button class="me" aria-label="ملفي الشخصي" onclick="go('me')">${face()}</button>`:`<button style="flex:none" onclick="go('me')">دخول</button>`}</div></header>`+
+  `<div class="sect">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${filters.cat===v}" onclick="setMain('${v}')"><span>${ICONS[v]}</span>${v||'الكل'}</button>`).join('')}<button onclick="go('transport')"><span>🚚</span>ترحيل</button></div>
   ${filters.cat==='العقارات'?`<div class="cats">${[['','كل العقارات'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع'],['محل','محلات']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>`:''}
   ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
   <form role="search" onsubmit="doSearch(event)" style="display:flex;gap:8px;margin:10px 0">
   <input name="q" type="search" enterkeyhint="search" aria-label="كلمة البحث" placeholder="اكتب الداير تبحث عنه" value="${esc(filters.q)}" style="flex:1;min-width:0;margin:0">
   <button class="main" style="width:auto;margin:0">بحث</button></form>
-  <div class="search">
+  <button id="filterBtn" onclick="toggleFilter()">${filterText()}</button>
+  <div class="search" id="filters" ${filterOpen?'':'hidden'}>
   ${SUB[CATS[filters.cat]?.[0]]?`<select aria-label="النوع" onchange="filters.sub=this.value;filters.brand='';filters.car='';home()"><option value="">كل الأنواع</option>${pick(CHOICES[SUB[CATS[filters.cat][0]]],filters.sub)}</select>`:''}
   ${filters.cat==='السيارات'?`<select aria-label="الماركة" onchange="filters.brand=this.value;filters.car='';home()"><option value="">كل الماركات</option>${pick(brandsOf(filters.sub),filters.brand)}</select>`:''}
   ${filters.cat==='السيارات'&&CARS[filters.brand]?`<select aria-label="فئة السيارة" onchange="filters.car=this.value;showList()"><option value="">كل سيارات ${esc(filters.brand)}</option>${pick(carsOf(filters.brand,filters.sub),filters.car)}</select>`:''}
@@ -239,12 +282,14 @@ async function home(){
   <select aria-label="الولاية" onchange="filters.state=this.value;showList()"><option value="">كل الولايات</option>${pick(STATES,filters.state)}</select>
   <input aria-label="المدينة أو الحي" placeholder="المدينة أو الحي" value="${esc(filters.city)}" oninput="filters.city=this.value.trim();showList()">
   <input aria-label="أعلى سعر" type="number" placeholder="أعلى سعر" value="${esc(filters.max)}" oninput="filters.max=this.value;showList()">
-  </div><div id="banner"></div><div id="list"></div><p style="text-align:center"><a href="privacy.html">الخصوصية والشروط</a></p>`;
+  <button onclick="clearFilter()">مسح التصفية</button>
+  </div><div id="banner" style="margin-top:12px"></div><div id="list"></div><p style="text-align:center"><a href="privacy.html">الخصوصية والشروط</a></p>`;
   showList();
+  scrollTo(0,listY);listY=0;
   countNotes();
   showBanner();
 }
-const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info">${isStar(a)?'<span class="tag" style="background:#efbd55;color:#3a2700;font-weight:700">⭐ إعلان مميز</span> ':''}<span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b translate="no">${esc(a.title)}</b><span class="price">${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','فئة السيارة','الموديل','التجهيز'].map(k=>tr(a.details?.[k]||'')).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small></span></button>`;
+const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info">${isStar(a)?'<span class="tag" style="background:#efbd55;color:#3a2700;font-weight:700">⭐ إعلان مميز</span> ':''}<span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b translate="no">${esc(a.title)}</b><span class="price">${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','فئة السيارة','الموديل','التجهيز'].map(k=>tr(a.details?.[k]||'')).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small><small>${ago(a.pledged_at)}</small></span></button>`;
 let myTab='available';
 const soldOut=a=>a.status.startsWith('تم');
 const myTabs={
@@ -281,10 +326,12 @@ function showList(){
   const f=filters;
   // المباع والمؤجر ما يظهر في البحث، إلا لصاحبه
   const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.q||matches(a,f.q))&&(!f.type||a.type===f.type)&&(!f.cat||catOf(a.type)===f.cat)&&(!f.sub||a.details?.[SUB[a.type]]===f.sub)&&(!f.brand||a.details?.['الماركة']===f.brand)&&(!f.car||a.details?.['فئة السيارة']===f.car)&&(!f.year||a.details?.['الموديل']===f.year)&&(!f.purpose||a.purpose===f.purpose)&&(!f.state||a.city.startsWith(f.state+'، '))&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
+  document.getElementById('filterBtn').textContent=filterText();
   document.getElementById('list').innerHTML=starFirst(found).map(card).join('')||'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>';
 }
 
 async function openAdmin(){
+  const t=turn;
   const [l,c]=await Promise.all([sb.from('listings').select('*').order('id'),sb.from('commissions').select('*')]);
   if(l.error||c.error)return alert((l.error||c.error).message);
   ads=l.data;
@@ -297,6 +344,7 @@ async function openAdmin(){
   const moving=await transportAdmin();
   const ads_=await starAdmin()+await pushAdmin()+await bannerAdmin(), backup=await backupAdmin();
   const reports=await reportSection(), debts=await debtSection(), banned=await bannedSection();
+  if(t!==turn)return;
   app.innerHTML=`${back}${backup}<h2>حساب استلام العمولة</h2><form onsubmit="saveBank(event)"><label>اسم البنك ورقم الحساب واسم صاحبه<textarea name="bank" rows="3">${esc(bank)}</textarea></label><button class="main">حفظ</button></form><h2>منتظرة المراجعة</h2>`+
   (ads.filter(waiting).map(a=>`<p>${info(a)}<button onclick="show(${a.id})">التفاصيل</button> <button class="main" onclick="reviewAd(${a.id},true)">موافقة</button> <button onclick="reviewAd(${a.id},false)">رفض</button></p>`).join('')||'<p>ما في إعلانات منتظرة.</p>')+
   ads_+moving+reports+banned+deeds+debts+'<h2>العمولة</h2>'+
@@ -590,19 +638,20 @@ const facePart=()=>`<div class="me big">${face()}</div><bdi dir="ltr" translate=
 function redrawFace(){const el=document.getElementById('myFace');if(el)el.innerHTML=facePart()}
 function profile(){
   const name=user.user_metadata?.name||'';
-  app.innerHTML=`${back}<h2>ملفي الشخصي</h2>
-  <form onsubmit="saveName(event)" style="text-align:center"><div id="myFace">${facePart()}</div>
+  app.innerHTML=`<h2>حسابي</h2>
+  <div class="menu"><button onclick="myAds()">📋 إعلاناتي</button><button onclick="payPage()">💰 دفع العمولة</button>${admin?'<button onclick="openAdmin()">🛠️ لوحة الإدارة</button><button onclick="usersLog()">👥 سجل المستخدمين</button>':''}</div>
+  <h2>ملفي الشخصي</h2><form onsubmit="saveName(event)" style="text-align:center"><div id="myFace">${facePart()}</div>
   <input id="pic" type="file" accept="image/*" hidden onchange="savePic(this)">
   <label style="text-align:start">الاسم<input name="name" maxlength="40" autocomplete="name" value="${esc(name)}" required></label>
   <button class="main">حفظ الاسم</button></form>
+  <h2>إشعارات التلفون</h2><div id="pushBox"></div>
   <h2>تغيير كلمة السر</h2><form onsubmit="savePass(event)">
   <label>كلمة السر الحالية<input name="old" type="password" dir="ltr" autocapitalize="none" autocomplete="current-password" required></label>
   <label>كلمة السر الجديدة<input name="password" type="password" minlength="6" dir="ltr" autocapitalize="none" autocomplete="new-password" required></label>
   <label>كرر كلمة السر الجديدة<input name="again" type="password" minlength="6" dir="ltr" autocapitalize="none" autocomplete="new-password" required></label>
   <label><input type="checkbox" style="display:inline;width:auto" onchange="for(const n of ['old','password','again'])this.form[n].type=this.checked?'text':'password'"> إظهار كلمة السر</label>
   <button class="main">تغيير كلمة السر</button></form>
-  <h2>إشعارات التلفون</h2><div id="pushBox"></div>
-  <div class="contact"><button onclick="myAds()">إعلاناتي</button><button onclick="logout()">خروج</button></div>`;
+  <div class="contact"><button class="danger" onclick="logout()">خروج</button></div>`;
   pushBox();
 }
 async function saveMe(data){
@@ -842,13 +891,14 @@ async function removeComment(id,c){
 // الإشعارات
 const seenAt=()=>{try{return localStorage.getItem('seen_'+user.id)||''}catch{return ''}};
 async function countNotes(){
-  if(!user)return;
+  if(!user){unread=0;return drawNav()}
   const {data}=await sb.rpc('my_notifications'); const seen=seenAt();
   const n=(data||[]).filter(x=>!seen||new Date(x.at)>new Date(seen)).length;
-  const b=document.getElementById('bell'); if(b&&n)b.textContent='🔔 الإشعارات ('+n+')';
+  unread=n;drawNav();
 }
 async function notifications(){
-  const {data,error}=await sb.rpc('my_notifications'); if(error)return alert(error.message);
+  const t=turn,{data,error}=await sb.rpc('my_notifications'); if(t!==turn)return; if(error)return alert(error.message);
+  unread=0;drawNav();
   const seen=seenAt(), text={'طلب ترحيل':'طلب ترحيل جديد قريب منك','قبول ترحيل':'سواق قبل طلبك، رقمه','سواق':'عربية ترحيل منتظرة موافقتك','رد':'صاحب الإعلان رد عليك','مستخدم':'مستخدم جديد سجّل'};
   app.innerHTML=`${back}<h2>الإشعارات</h2><div id="pushBox"></div>`+((data||[]).map(x=>{
     const fresh=!seen||new Date(x.at)>new Date(seen);
@@ -875,27 +925,35 @@ async function shareAd(id){
 }
 function openShared(){
   const q=new URLSearchParams(location.search),page={transport,notes:notifications,admin:openAdmin}[q.get('go')];
-  if(page){history.replaceState(null,'','/');return user?page():login()}
+  if(page){history.replaceState(null,'','/');turn++;drawNav({transport:'transport',notes:'notes',admin:'me'}[q.get('go')]);return user?page():login()}
   const id=Number(q.get('ad')||q.get('id'));
   if(!id)return;
   history.replaceState(null,'',location.pathname.replace(/\/ad$/,'/'));
   openAd(id);
 }
+// صور الإعلان بتتقلّب بالإصبع أو بالأزرار
+const gallery=p=>!p?.length?'':`<div class="gal"><div onscroll="galCount(this)">${p.map(img).join('')}</div>${p.length>1?`<b translate="no" dir="ltr">1 / ${p.length}</b><button style="inset-inline-start:8px" aria-label="السابق" onclick="galStep(this,-1)">‹</button><button style="inset-inline-end:8px" aria-label="التالي" onclick="galStep(this,1)">›</button>`:''}</div>`;
+function galCount(el){const b=el.parentElement.querySelector('b');if(b)b.textContent=Math.round(Math.abs(el.scrollLeft)/el.clientWidth)+1+' / '+el.children.length}
+function galStep(btn,n){const el=btn.parentElement.firstElementChild;el.scrollBy({left:n*el.clientWidth*(document.documentElement.dir==='ltr'?1:-1),behavior:'smooth'})}
 function show(id){
   const a=ads.find(a=>a.id===id);
   const done=a.purpose==='بيع'?'تم البيع':'تم التأجير';
-  app.innerHTML=`${back}<h2 translate="no">${esc(a.title)}</h2>${(a.photos||[]).map(img).join('')}<p class="price">${money(a.price)}</p>
-  <p>${esc(label(a))} في ${esc(a.city)}<br>${a.area?'المساحة: '+esc(a.area)+' م²<br>':''}
-  ${Object.entries(a.details).map(([k,v])=>esc(k)+': '+esc(v)).join('<br>')}</p>
-  ${carLine(a)?`<p><b>${esc(carLine(a))}</b></p>`:''}<p translate="no">${esc(a.description)}</p><p>للتواصل: <bdi dir="ltr">${esc(a.phone)}</bdi></p>
-  <div class="contact"><a class="btn main" href="tel:${esc(a.phone)}">اتصال</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${String(a.phone).replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'249')}">واتساب</a></div>
+  // نحفظ مكانه في القائمة عشان "رجوع" ترجعه لنفس الإعلان
+  if(document.getElementById('filterBtn'))listY=scrollY;
+  turn++;
+  const spec=[...(a.area?[['المساحة',a.area+' م²']]:[]),...Object.entries(a.details||{}).filter(([,v])=>v)];
+  app.innerHTML=`${back}${gallery(a.photos)}<h2 translate="no">${esc(a.title)}</h2><p class="price">${money(a.price)}</p>
+  <p>${esc(label(a))} في ${esc(a.city)}<br><small>${ago(a.pledged_at)}</small></p>
+  ${spec.length?`<dl class="spec">${spec.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
+  ${carLine(a)?`<p><b>${esc(carLine(a))}</b></p>`:''}${a.description?.trim()?`<p translate="no" style="white-space:pre-line">${esc(a.description)}</p>`:''}<p>للتواصل: <bdi dir="ltr">${esc(a.phone)}</bdi></p>
   ${shareable(a)?`<div class="contact"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(a)+'\n'+adUrl(id))}">📤 مشاركة في واتساب</a><button onclick="shareAd(${id})">🔗 نسخ الرابط</button></div>`:''}
   ${starPart(a)}<p>الحالة: ${esc(a.status)}</p>
   ${a.verified?'<p><span class="tag">✓ موثّق</span> <small>الإدارة راجعت مستند الإعلان. ده ما ضمان للملكية.</small></p>':''}
   <p><small>${isRealty(a.type)?'لا تدفع قبل التحقق من شهادة البحث في مكتب تسجيلات الأراضي.':a.type==='سيارة'?'لا تدفع قبل معاينة السيارة والتحقق من أوراقها عند الجهة المختصة.':'لا تدفع مقدماً قبل ما تعاين وتتأكد.'}</small></p>`+
   (user?.id===a.owner?'':`<button class="danger" onclick="reportForm(${id})">إبلاغ عن الإعلان</button> <button onclick="blockUser('${esc(a.owner)}')">حظر المعلن</button>`)+
   (user&&user.id===a.owner?(a.type==='خدمة'?['متاح','محجوز']:['متاح','محجوز',done]).map(s=>`<button aria-pressed="${a.status===s}" onclick="setStatus(${id},'${s}')">${s}</button> `).join('')+(isRealty(a.type)?`<label>رفع شهادة البحث (تشوفها الإدارة فقط)<input type="file" accept="image/jpeg,image/png,application/pdf" onchange="sendDeed(${id},this)"></label>`:'')+`<div class="contact"><button onclick="manage(${id},'${a.archived?'restore':'archive'}')">${a.archived?'إرجاع من الأرشيف':'أرشفة'}</button><button class="danger" onclick="manage(${id},'delete')">حذف</button></div>`:'');
-  app.insertAdjacentHTML('beforeend',`<section id="comments" data-id="${id}"></section>`);
+  app.insertAdjacentHTML('beforeend',`<section id="comments" data-id="${id}"></section>`+(user?.id===a.owner?'':`<div class="contact cta"><a class="btn main" href="tel:${esc(a.phone)}">📞 اتصال</a><a class="btn" target="_blank" rel="noopener" href="${wa(a.phone)}">واتساب</a></div>`));
+  scrollTo(0,0);
   loadComments(id);
 }
 async function setStatus(id,status){
@@ -918,7 +976,7 @@ let feed={driver:null,requests:[],offers:[]};
 async function transport(){
   const head=`${back}<h2>🚚 ترحيل</h2>`;
   if(!user){app.innerHTML=head+'<p>اطلب عربية لترحيل عفشك أو بضاعتك، أو سجّل عربيتك واستقبل طلبات.</p><p><button class="main" onclick="login()">دخول</button></p>';return}
-  const {data,error}=await sb.rpc('transport_feed'); if(error)return alert(error.message);
+  const t=turn,{data,error}=await sb.rpc('transport_feed'); if(t!==turn)return; if(error)return alert(error.message);
   feed=data;
   const d=data.driver;
   const mine=data.requests.map(j=>box(`${route(j)}<br>الحالة: <b>${esc(j.status)}</b>`+
