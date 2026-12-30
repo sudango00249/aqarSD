@@ -42,7 +42,8 @@ form{background:var(--card);border:1px solid var(--line);border-radius:18px;padd
 #app>p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .contact{display:flex;gap:8px;margin:10px 0}.contact a{flex:1;text-align:center;text-decoration:none}
 .cats{display:flex;gap:8px;overflow-x:auto;margin:12px 0 0}.cats button{flex:1 0 auto;white-space:nowrap;border-radius:99px}
-.me{margin-inline-start:auto;flex:none;width:56px;height:56px;padding:0;border:2px solid #fff;border-radius:50%;overflow:hidden;background:#fff;color:#0a5a2a}
+.lang{margin-inline-start:auto;flex:none;width:44px;height:44px;padding:0;border-radius:50%;background:transparent;color:#fff;border-color:#fff8;font-weight:700}
+.me{flex:none;width:56px;height:56px;padding:0;border:2px solid #fff;border-radius:50%;overflow:hidden;background:#fff;color:#0a5a2a}
 .me img,.brand .me img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}.me span{display:grid;place-items:center;height:100%;font-size:1.5rem;font-weight:800}
 .me.big{width:120px;height:120px;margin:0 auto 10px;border-color:var(--g)}.me.big span{font-size:3rem}
 .search>select{grid-column:1/-1}.danger{color:#c62828;border-color:#c62828}.contact button{flex:1}
@@ -217,14 +218,12 @@ async function home(){
   ads=res.data;
   if(user){const {data}=await sb.from('blocks').select('blocked');const no=new Set((data||[]).map(x=>x.blocked));ads=ads.filter(a=>!no.has(a.owner))}
   const isAdmin=user?(await sb.rpc('is_admin')).data===true:false;
-  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1><span translate="no">سودان دار</span><br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>عقارات، سيارات، أثاث، وخدمات</small></div>${user?`<button class="me" aria-label="ملفي الشخصي" onclick="profile()">${face()}</button>`:''}</div>
+  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1><span translate="no">سودان دار</span><br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>عقارات، سيارات، أثاث، وخدمات</small></div><button class="lang" translate="no" aria-label="${lang==='en'?'العربية':'English'}" onclick="toggleLang()">${lang==='en'?'ع':'EN'}</button>${user?`<button class="me" aria-label="ملفي الشخصي" onclick="profile()">${face()}</button>`:''}</div>
   <div class="actions"><button class="main" onclick="${user?'newAd()':'login()'}">+ أضف إعلان</button>
   ${user?'<button id="bell" onclick="notifications()">🔔 الإشعارات</button>':''}
   ${isAdmin?'<button onclick="openAdmin()">لوحة الإدارة</button><button onclick="usersLog()">سجل المستخدمين</button>':''}
   ${user?'<button onclick="myAds()">إعلاناتي</button>':''}
-  ${user?'<button onclick="payPage()">دفع العمولة</button>':''}
-  <button translate="no" onclick="toggleLang()">${lang==='en'?'عربي':'English'}</button>
-  <button onclick="${user?'logout()':'login()'}">${user?'خروج':'دخول'}</button></div></header>`+
+  ${user?'<button onclick="payPage()">دفع العمولة</button>':''}  <button onclick="${user?'logout()':'login()'}">${user?'خروج':'دخول'}</button></div></header>`+
   `<div class="cats">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${filters.cat===v}" onclick="setMain('${v}')">${v||'الكل'}</button>`).join('')}<button onclick="transport()">🚚 ترحيل</button></div>
   ${filters.cat==='العقارات'?`<div class="cats">${[['','كل العقارات'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع'],['محل','محلات']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>`:''}
   ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
