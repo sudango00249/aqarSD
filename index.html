@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <script>if(location.hostname==='sudango00249.github.io')location.replace('https://sudandar.pages.dev/'+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preconnect" href="https://cvtruiabfczaeuowwbkr.supabase.co" crossorigin>
 <title>سودان دار | Sudan Dar</title>
 <meta name="description" content="بيع وإيجار العقارات والسيارات والأثاث، وخدمات وترحيل في السودان">
 <meta property="og:site_name" content="سودان دار">
@@ -77,7 +78,7 @@ const app=document.getElementById('app');
 let lang='ar';
 try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch{}
 const EN={
-'القائمة':'Menu','الرئيسية':'Home','حسابي':'Account','أضف إعلان':'Post ad','تصفية':'Filter','مسح التصفية':'Clear filters','السابق':'Previous','التالي':'Next','📞 اتصال':'📞 Call','📋 إعلاناتي':'📋 My ads','💰 دفع العمولة':'💰 Pay commission','🛠️ لوحة الإدارة':'🛠️ Admin panel','👥 سجل المستخدمين':'👥 Users log',
+'عرض المزيد':'Show more','القائمة':'Menu','الرئيسية':'Home','حسابي':'Account','أضف إعلان':'Post ad','تصفية':'Filter','مسح التصفية':'Clear filters','السابق':'Previous','التالي':'Next','📞 اتصال':'📞 Call','📋 إعلاناتي':'📋 My ads','💰 دفع العمولة':'💰 Pay commission','🛠️ لوحة الإدارة':'🛠️ Admin panel','👥 سجل المستخدمين':'👥 Users log',
 'مجاني':'Free','أسبوع':'Week','شهر':'Month','المدة':'Duration','المبلغ':'Amount','لغاية':'Until','⭐ إعلان مميز':'⭐ Featured','إعلانك مميز':'Your ad is featured','زيادة المدة':'Extend','⭐ ميّز إعلانك':'⭐ Feature your ad','يظهر فوق كل الإعلانات بعلامة مميزة.':'Shown above all other ads with a special badge.','حوّل المبلغ على الحساب ده، وبعدها أرسل الطلب:':'Transfer the amount to this account, then send the request:','الإعلان بيتميّز بعد ما الإدارة توافق.':'Your ad is featured after admin approval.','وصل طلبك، وهيتميّز إعلانك بعد موافقة الإدارة':'Request received. Your ad will be featured after admin approval.','⭐ الإعلانات المميزة':'⭐ Featured ads','اتأكد إن المبلغ وصل حسابك قبل الموافقة.':'Check that the amount reached your account before approving.','ما في طلبات منتظرة.':'No requests waiting.','سعر الأسبوع بالجنيه (0 يعني مجاني)':'Week price in SDG (0 means free)','سعر الشهر بالجنيه (0 يعني مجاني)':'Month price in SDG (0 means free)','حفظ الأسعار':'Save prices','الإعلان لازم يكون موافق عليه ومتاح':'The ad must be approved and available','طلبك وصل قبل كده، منتظر الإدارة':'You already sent a request, waiting for the admin','المبلغ:':'Amount:',
 'النسخة الاحتياطية':'Backup','آخر نسخة':'Last backup','ما عملت أي نسخة لسه':'No backup yet','⚠️ نزّل نسخة جديدة هسي':'⚠️ Download a new backup now','تنزيل نسخة احتياطية':'Download backup','الملف فيه أرقام وإيميلات الناس. احفظه عندك وما ترسله لأي زول.':'This file holds private numbers and emails. Keep it safe and do not send it to anyone.','تم تنزيل النسخة':'Backup downloaded',
 'إشعارات التلفون':'Phone notifications','عشان تصلك الإشعارات في الآيفون: افتح الموقع في Safari، واضغط مشاركة، ثم "إضافة إلى الشاشة الرئيسية". بعدها افتح التطبيق من الأيقونة وارجع للصفحة دي.':'To get notifications on iPhone: open the site in Safari, tap Share, then "Add to Home Screen". Then open the app from its icon and come back to this page.','المتصفح ده ما بيدعم إشعارات التلفون. جرّب Chrome.':'This browser does not support phone notifications. Try Chrome.','الإشعارات مقفولة من إعدادات تلفونك. اسمح بيها لسودان دار من الإعدادات، وارجع هنا.':'Notifications are blocked in your phone settings. Allow them for Sudan Dar, then come back here.','✓ الإشعارات شغالة في التلفون ده':'✓ Notifications are on for this phone','إيقاف الإشعارات':'Turn off notifications','🔔 فعّل إشعارات التلفون':'🔔 Turn on phone notifications','يصلك تنبيه بطلبات الترحيل والأسئلة والردود، حتى لو التطبيق مقفول.':'Get alerts for transport requests, questions and replies, even when the app is closed.','الإشعارات لسه ما اتجهزت من الإدارة':'Notifications have not been set up by the admin yet','جهّز إشعارات التلفون':'Set up phone notifications','مرة واحدة بس، وبعدها كل زول يفعّلها من تلفونه.':'Only once. After that everyone can turn them on from their phone.','الإشعارات جاهزة. فعّلها هسي في تلفونك.':'Notifications are ready. Turn them on for your phone now.',
@@ -221,11 +222,20 @@ const money=n=>Number(n).toLocaleString('en')+(lang==='en'?' SDG':' ج.س');
 const options=a=>a.map(o=>`<option>${o}</option>`).join('');
 const img=p=>`<img src="${esc(sb.storage.from('photos').getPublicUrl(p).data.publicUrl)}" alt="صورة الإعلان" loading="lazy">`;
 // تصغير الصورة قبل الرفع عشان الإنترنت الضعيف
-async function shrink(file){
-  const b=await createImageBitmap(file),k=Math.min(1,1280/Math.max(b.width,b.height));
+async function shrink(file,max=1280,quality=.75){
+  const b=await createImageBitmap(file),k=Math.min(1,max/Math.max(b.width,b.height));
   const c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;
   c.getContext('2d').drawImage(b,0,0,c.width,c.height);
-  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.75));
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',quality));
+}
+// الصورة الاسمها منتهي بـ _t.jpg عندها نسخة مصغّرة للقائمة، والقديمة بتظهر زي ما هي
+const thumb=p=>p.endsWith('_t.jpg')?p.replace(/\.jpg$/,'_s.jpg'):p;
+async function upPhoto(file){
+  const store=sb.storage.from('photos'),opt={contentType:'image/jpeg',cacheControl:'31536000'},base=`${user.id}/${crypto.randomUUID()}`;
+  const small=await store.upload(base+'_t_s.jpg',await shrink(file,560,.65),opt);
+  const path=base+(small.error?'.jpg':'_t.jpg'),up=await store.upload(path,await shrink(file),opt);
+  if(up.error)throw up.error;
+  return path;
 }
 const back='<button onclick="home()">رجوع</button>';
 
@@ -255,15 +265,27 @@ const FILTERS=['sub','brand','car','year','purpose','state','city','max'];
 const filterText=()=>{const n=FILTERS.filter(k=>filters[k]).length;return 'تصفية'+(n?` (${n})`:'')};
 function toggleFilter(){filterOpen=!filterOpen;document.getElementById('filters').hidden=!filterOpen}
 function clearFilter(){for(const k of FILTERS)filters[k]='';filterOpen=false;home()}
+// قائمة الإعلانات بتفضل محفوظة: بنعرضها طوالي، ونجيب الجديد من النت بعدها
+let pub=null,pubAt=0,pubUser=null,ver=0,shown=20;
+const dirty=()=>{pub=null;ver++};
+function savedAds(){try{const c=JSON.parse(localStorage.getItem('ads_saved'));return c&&c.user===(user?.id||null)?c.list:null}catch{return null}}
 async function home(){
-  const t=turn;
-  const res=await sb.from('listings').select('*').order('id',{ascending:false});
+  const t=turn,me=user?.id||null;
+  if(pubUser!==me){dirty();pubUser=me;admin=false}
+  const v=ver,old=pub||savedAds();
+  if(old){ads=old;drawHome();if(pub&&Date.now()-pubAt<60000)return}
+  const [res,blocks,adm]=await Promise.all([sb.from('listings').select('*').order('id',{ascending:false}),me?sb.from('blocks').select('blocked'):null,me?sb.rpc('is_admin'):null]);
+  if(res.error){if(!old&&t===turn)app.textContent='خطأ: '+res.error.message;return}
+  if(v!==ver||me!==(user?.id||null))return;
+  const no=new Set((blocks?.data||[]).map(x=>x.blocked));
+  pub=res.data.filter(a=>!no.has(a.owner));pubAt=Date.now();admin=adm?.data===true;
+  try{localStorage.setItem('ads_saved',JSON.stringify({user:me,list:pub.slice(0,100)}))}catch{}
   if(t!==turn)return;
-  if(res.error){app.textContent='خطأ: '+res.error.message;return}
-  ads=res.data;
-  if(user){const {data}=await sb.from('blocks').select('blocked');const no=new Set((data||[]).map(x=>x.blocked));ads=ads.filter(a=>!no.has(a.owner))}
-  admin=user?(await sb.rpc('is_admin')).data===true:false;
-  if(t!==turn)return;
+  ads=pub;
+  // الصفحة معروضة أصلاً، فنحدّث القائمة بس عشان ما نقطع على الزول
+  document.getElementById('filterBtn')?showList(true):drawHome();
+}
+function drawHome(){
   drawNav('home');
   app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1><span translate="no">سودان دار</span><br><span dir="ltr" style="font-size:1.1rem">Sudan Dar</span></h1><small>عقارات، سيارات، أثاث، وخدمات</small></div><button class="lang" translate="no" aria-label="${lang==='en'?'العربية':'English'}" onclick="toggleLang()">${lang==='en'?'ع':'EN'}</button>${user?`<button class="me" aria-label="ملفي الشخصي" onclick="go('me')">${face()}</button>`:`<button style="flex:none" onclick="go('me')">دخول</button>`}</div></header>`+
   `<div class="sect">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${filters.cat===v}" onclick="setMain('${v}')"><span>${ICONS[v]}</span>${v||'الكل'}</button>`).join('')}<button onclick="go('transport')"><span>🚚</span>ترحيل</button></div>
@@ -284,12 +306,12 @@ async function home(){
   <input aria-label="أعلى سعر" type="number" placeholder="أعلى سعر" value="${esc(filters.max)}" oninput="filters.max=this.value;showList()">
   <button onclick="clearFilter()">مسح التصفية</button>
   </div><div id="banner" style="margin-top:12px"></div><div id="list"></div><p style="text-align:center"><a href="privacy.html">الخصوصية والشروط</a></p>`;
-  showList();
+  showList(listY>0);
   scrollTo(0,listY);listY=0;
   countNotes();
   showBanner();
 }
-const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(a.photos[0]):'<span class="noimg">بدون صورة</span>'}<span class="info">${isStar(a)?'<span class="tag" style="background:#efbd55;color:#3a2700;font-weight:700">⭐ إعلان مميز</span> ':''}<span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b translate="no">${esc(a.title)}</b><span class="price">${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','فئة السيارة','الموديل','التجهيز'].map(k=>tr(a.details?.[k]||'')).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small><small>${ago(a.pledged_at)}</small></span></button>`;
+const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(thumb(a.photos[0])):'<span class="noimg">بدون صورة</span>'}<span class="info">${isStar(a)?'<span class="tag" style="background:#efbd55;color:#3a2700;font-weight:700">⭐ إعلان مميز</span> ':''}<span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b translate="no">${esc(a.title)}</b><span class="price">${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','فئة السيارة','الموديل','التجهيز'].map(k=>tr(a.details?.[k]||'')).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small><small>${ago(a.pledged_at)}</small></span></button>`;
 let myTab='available';
 const soldOut=a=>a.status.startsWith('تم');
 const myTabs={
@@ -299,7 +321,7 @@ const myTabs={
   sold:['المباعة والمؤجرة',a=>soldOut(a)&&!a.archived],
   archived:['المؤرشفة',a=>a.archived]};
 async function myAds(tab=myTab){
-  myTab=tab;
+  myTab=tab;dirty();
   const {data,error}=await sb.from('listings').select('*').eq('owner',user.id).eq('deleted',false).order('id',{ascending:false});
   if(error)return alert(error.message);
   ads=data;
@@ -322,16 +344,18 @@ async function manage(listing,action){
   if(error)return alert(error.message);
   myAds();
 }
-function showList(){
-  const f=filters;
+function more(){shown+=20;showList(true)}
+// 20 إعلان في المرة، وkeep بيحافظ على العدد المفتوح
+function showList(keep){
+  const f=filters;if(!keep)shown=20;
   // المباع والمؤجر ما يظهر في البحث، إلا لصاحبه
   const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.q||matches(a,f.q))&&(!f.type||a.type===f.type)&&(!f.cat||catOf(a.type)===f.cat)&&(!f.sub||a.details?.[SUB[a.type]]===f.sub)&&(!f.brand||a.details?.['الماركة']===f.brand)&&(!f.car||a.details?.['فئة السيارة']===f.car)&&(!f.year||a.details?.['الموديل']===f.year)&&(!f.purpose||a.purpose===f.purpose)&&(!f.state||a.city.startsWith(f.state+'، '))&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
   document.getElementById('filterBtn').textContent=filterText();
-  document.getElementById('list').innerHTML=starFirst(found).map(card).join('')||'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>';
+  document.getElementById('list').innerHTML=starFirst(found).slice(0,shown).map(card).join('')+(found.length>shown?`<button style="grid-column:1/-1" onclick="more()">عرض المزيد (${found.length-shown})</button>`:'')||'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>';
 }
 
 async function openAdmin(){
-  const t=turn;
+  const t=turn;dirty();
   const [l,c]=await Promise.all([sb.from('listings').select('*').order('id'),sb.from('commissions').select('*')]);
   if(l.error||c.error)return alert((l.error||c.error).message);
   ads=l.data;
@@ -533,12 +557,13 @@ async function blockUser(blocked){
   if(!confirm('ما هتشوف إعلانات المعلن ده تاني. متأكد؟'))return;
   const {error}=await sb.from('blocks').insert({blocked});
   if(error&&error.code!=='23505')return alert(arabic(error.message));
+  if(pub)pub=pub.filter(a=>a.owner!==blocked);
   home();
 }
 async function unblockAll(){
   const {error}=await sb.from('blocks').delete().eq('blocker',user.id);
   if(error)return alert(arabic(error.message));
-  home();
+  dirty();home();
 }
 async function banUser(user_id,ban){
   if(!confirm(ban?'حظر المعلن وإخفاء كل إعلاناته؟':'إلغاء الحظر؟'))return;
@@ -760,7 +785,7 @@ async function setupPush(btn){
     alert('الإشعارات جاهزة. فعّلها هسي في تلفونك.');profile();
   }catch(err){btn.disabled=false;alert('خطأ: '+err.message)}
 }
-async function logout(){await stopPush();await sb.auth.signOut();user=null;home()}
+async function logout(){await stopPush();await sb.auth.signOut();user=null;try{localStorage.removeItem('ads_saved')}catch{}home()}
 
 function newAd(){
   const cat=filters.cat||'العقارات';
@@ -837,18 +862,13 @@ async function publish(e){
   const btn=e.target.querySelector('.main');btn.disabled=true;btn.textContent='جاري رفع الصور...';
   const fail=m=>{btn.disabled=false;btn.textContent='أوافق وأنشر';alert(m)};
   const photos=[];
-  try{for(const file of files){
-    const path=`${user.id}/${crypto.randomUUID()}.jpg`;
-    const up=await sb.storage.from('photos').upload(path,await shrink(file),{contentType:'image/jpeg'});
-    if(up.error)throw up.error;
-    photos.push(path);
-  }}catch(err){return fail('تعذر رفع الصورة: '+err.message)}
+  try{for(const file of files)photos.push(await upPhoto(file))}catch(err){return fail('تعذر رفع الصورة: '+err.message)}
   const {data:row,error}=await sb.from('listings').insert({photos,type:t,purpose,title,city,area,price,phone,description,details,oath_accepted:true}).select('id').single();
   if(error)return fail(error.message);
   const deed=isRealty(t)?e.target.deed.files[0]:null;
   const deedError=deed?await uploadDeed(row.id,deed):'';
   if(deedError)alert('الإعلان اتحفظ، لكن شهادة البحث ما اترفعت: '+deedError);
-  alert('وصل إعلانك، وبيظهر للناس بعد موافقة الإدارة');home();
+  dirty();alert('وصل إعلانك، وبيظهر للناس بعد موافقة الإدارة');home();
 }
 
 // أسئلة الإعلان: يشوفها الجميع ويرد صاحب الإعلان
@@ -959,7 +979,7 @@ function show(id){
 async function setStatus(id,status){
   const {error}=await sb.from('listings').update({status}).eq('id',id);
   if(error)return alert(error.message);
-  await home();
+  dirty();await home();
   if(status.startsWith('تم')){const a=ads.find(a=>a.id===id);return payPage(a?.price,a?rate(a):2.5)}
   show(id);
 }
