@@ -512,8 +512,8 @@ const myId=()=>user.email||(user.phone?'+'+user.phone.replace(/^\+/,''):'');
 const myPic=()=>{const a=user.user_metadata?.avatar;return typeof a==='string'&&a.startsWith(user.id+'/')?a:''};
 function face(){
   if(myPic())return `<img src="${esc(sb.storage.from('photos').getPublicUrl(myPic()).data.publicUrl)}" alt="صورتي" onerror="this.outerHTML='<span>👤</span>'">`;
-  const name=String(user.user_metadata?.name||'').trim();
-  return `<span translate="no">${name?esc([...name][0]):'👤'}</span>`;
+  // بدون صورة: أول حرف من الإيميل، والمسجل بالجوال تظهر ليه صورة شخص
+  return `<span translate="no">${user.email?esc(user.email[0].toUpperCase()):'👤'}</span>`;
 }
 const facePart=()=>`<div class="me big">${face()}</div><bdi dir="ltr" translate="no">${esc(myId())}</bdi>
   <div class="contact"><button type="button" onclick="document.getElementById('pic').click()">${myPic()?'تغيير الصورة':'إضافة صورة'}</button>${myPic()?'<button type="button" class="danger" onclick="removePic()">حذف الصورة</button>':''}</div>`;
