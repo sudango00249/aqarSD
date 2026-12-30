@@ -30,13 +30,15 @@ button,.btn{cursor:pointer}.main,[aria-pressed=true]{background:var(--g);border-
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.actions .main{flex:1;background:#fff;color:var(--gd)}
 .actions button:not(.main){background:transparent;color:#fff;border-color:#fff8}
 .search{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.search>*{min-width:0}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.ad{display:block;text-align:start;padding:0;overflow:hidden;border-radius:18px;box-shadow:0 2px 10px #0001}
-.ad img,.noimg{display:block;width:100%;height:170px;object-fit:cover;margin:0;border-radius:0;background:var(--line)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+.ad{display:flex;flex-direction:column;min-width:0;text-align:start;padding:0;overflow:hidden;border-radius:18px;box-shadow:0 2px 10px #0001}
+.ad img,.noimg{display:block;flex:none;width:100%;height:130px;object-fit:cover;margin:0;border-radius:0;background:var(--line)}
 .noimg{display:grid;place-items:center;color:var(--mute)}
-.info{display:block;padding:12px}.info b,.info .price,.info small{display:block}
+.info{display:block;padding:10px;overflow-wrap:anywhere}.info b,.info .price,.info small{display:block}
+.info b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.4;margin-top:4px}.info small{font-size:.78rem;line-height:1.5}.info .tag{font-size:.75rem}
+.head{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}.head h2{margin:0}.head p{margin:4px 0}
 .tag{display:inline-block;background:#0f7a3a22;border-radius:99px;padding:0 10px;font-size:.85rem}
-.price{color:var(--gold);font-weight:800;font-size:1.25rem}small{color:var(--mute)}.top small{color:#fff}
+.price{color:var(--gold);font-weight:800;font-size:1.25rem}.info .price{font-size:1.05rem}small{color:var(--mute)}.top small{color:#fff}
 img{max-width:100%;border-radius:14px;margin:4px 0}
 form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
 [hidden]{display:none!important}label{display:block;margin:10px 0}label input,label select,label textarea{display:block;width:100%}
@@ -79,7 +81,7 @@ const app=document.getElementById('app');
 let lang='ar';
 try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch{}
 const EN={
-'عرض المزيد':'Show more','القائمة':'Menu','الرئيسية':'Home','حسابي':'Account','أضف إعلان':'Post ad','تصفية':'Filter','مسح التصفية':'Clear filters','السابق':'Previous','التالي':'Next','📞 اتصال':'📞 Call','📋 إعلاناتي':'📋 My ads','💰 دفع العمولة':'💰 Pay commission','🛠️ لوحة الإدارة':'🛠️ Admin panel','👥 سجل المستخدمين':'👥 Users log',
+'عرض المزيد':'Show more','لسه ما في إعلانات هنا. كن أول واحد!':'No ads here yet. Be the first!','➕ أضف إعلان':'➕ Post ad','القائمة':'Menu','الرئيسية':'Home','حسابي':'Account','أضف إعلان':'Post ad','تصفية':'Filter','مسح التصفية':'Clear filters','السابق':'Previous','التالي':'Next','📞 اتصال':'📞 Call','📋 إعلاناتي':'📋 My ads','💰 دفع العمولة':'💰 Pay commission','🛠️ لوحة الإدارة':'🛠️ Admin panel','👥 سجل المستخدمين':'👥 Users log',
 'مجاني':'Free','أسبوع':'Week','شهر':'Month','المدة':'Duration','المبلغ':'Amount','لغاية':'Until','⭐ إعلان مميز':'⭐ Featured','إعلانك مميز':'Your ad is featured','زيادة المدة':'Extend','⭐ ميّز إعلانك':'⭐ Feature your ad','يظهر فوق كل الإعلانات بعلامة مميزة.':'Shown above all other ads with a special badge.','حوّل المبلغ على الحساب ده، وبعدها أرسل الطلب:':'Transfer the amount to this account, then send the request:','الإعلان بيتميّز بعد ما الإدارة توافق.':'Your ad is featured after admin approval.','وصل طلبك، وهيتميّز إعلانك بعد موافقة الإدارة':'Request received. Your ad will be featured after admin approval.','⭐ الإعلانات المميزة':'⭐ Featured ads','اتأكد إن المبلغ وصل حسابك قبل الموافقة.':'Check that the amount reached your account before approving.','ما في طلبات منتظرة.':'No requests waiting.','سعر الأسبوع بالجنيه (0 يعني مجاني)':'Week price in SDG (0 means free)','سعر الشهر بالجنيه (0 يعني مجاني)':'Month price in SDG (0 means free)','حفظ الأسعار':'Save prices','الإعلان لازم يكون موافق عليه ومتاح':'The ad must be approved and available','طلبك وصل قبل كده، منتظر الإدارة':'You already sent a request, waiting for the admin','المبلغ:':'Amount:',
 'النسخة الاحتياطية':'Backup','آخر نسخة':'Last backup','ما عملت أي نسخة لسه':'No backup yet','⚠️ نزّل نسخة جديدة هسي':'⚠️ Download a new backup now','تنزيل نسخة احتياطية':'Download backup','الملف فيه أرقام وإيميلات الناس. احفظه عندك وما ترسله لأي زول.':'This file holds private numbers and emails. Keep it safe and do not send it to anyone.','تم تنزيل النسخة':'Backup downloaded',
 'إشعارات التلفون':'Phone notifications','عشان تصلك الإشعارات في الآيفون: افتح الموقع في Safari، واضغط مشاركة، ثم "إضافة إلى الشاشة الرئيسية". بعدها افتح التطبيق من الأيقونة وارجع للصفحة دي.':'To get notifications on iPhone: open the site in Safari, tap Share, then "Add to Home Screen". Then open the app from its icon and come back to this page.','المتصفح ده ما بيدعم إشعارات التلفون. جرّب Chrome.':'This browser does not support phone notifications. Try Chrome.','الإشعارات مقفولة من إعدادات تلفونك. اسمح بيها لسودان دار من الإعدادات، وارجع هنا.':'Notifications are blocked in your phone settings. Allow them for Sudan Dar, then come back here.','✓ الإشعارات شغالة في التلفون ده':'✓ Notifications are on for this phone','إيقاف الإشعارات':'Turn off notifications','🔔 فعّل إشعارات التلفون':'🔔 Turn on phone notifications','يصلك تنبيه بطلبات الترحيل والأسئلة والردود، حتى لو التطبيق مقفول.':'Get alerts for transport requests, questions and replies, even when the app is closed.','الإشعارات لسه ما اتجهزت من الإدارة':'Notifications have not been set up by the admin yet','جهّز إشعارات التلفون':'Set up phone notifications','مرة واحدة بس، وبعدها كل زول يفعّلها من تلفونه.':'Only once. After that everyone can turn them on from their phone.','الإشعارات جاهزة. فعّلها هسي في تلفونك.':'Notifications are ready. Turn them on for your phone now.',
@@ -292,10 +294,9 @@ function drawHome(){
   `<div class="sect">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${filters.cat===v}" onclick="setMain('${v}')"><span>${ICONS[v]}</span>${v||'الكل'}</button>`).join('')}<button onclick="go('transport')"><span>🚚</span>ترحيل</button></div>
   ${filters.cat==='العقارات'?`<div class="cats">${[['','كل العقارات'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع'],['محل','محلات']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>`:''}
   ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
-  <form role="search" onsubmit="doSearch(event)" style="display:flex;gap:8px;margin:10px 0">
+  <form role="search" onsubmit="doSearch(event)" style="display:flex;gap:6px;margin:12px 0;padding:0;border:0;background:none">
   <input name="q" type="search" enterkeyhint="search" aria-label="كلمة البحث" placeholder="اكتب الداير تبحث عنه" value="${esc(filters.q)}" style="flex:1;min-width:0;margin:0">
-  <button class="main" style="width:auto;margin:0">بحث</button></form>
-  <button id="filterBtn" onclick="toggleFilter()">${filterText()}</button>
+  <button class="main" style="width:auto;margin:0">بحث</button><button type="button" id="filterBtn" style="flex:none" onclick="toggleFilter()">${filterText()}</button></form>
   <div class="search" id="filters" ${filterOpen?'':'hidden'}>
   ${SUB[CATS[filters.cat]?.[0]]?`<select aria-label="النوع" onchange="filters.sub=this.value;filters.brand='';filters.car='';home()"><option value="">كل الأنواع</option>${pick(CHOICES[SUB[CATS[filters.cat][0]]],filters.sub)}</select>`:''}
   ${filters.cat==='السيارات'?`<select aria-label="الماركة" onchange="filters.brand=this.value;filters.car='';home()"><option value="">كل الماركات</option>${pick(brandsOf(filters.sub),filters.brand)}</select>`:''}
@@ -352,7 +353,7 @@ function showList(keep){
   // المباع والمؤجر ما يظهر في البحث، إلا لصاحبه
   const found=ads.filter(a=>!a.deleted&&(filters.archive?a.archived&&user?.id===a.owner:!a.archived)&&(!f.use||a.details?.['الاستخدام']===f.use)&&(!f.q||matches(a,f.q))&&(!f.type||a.type===f.type)&&(!f.cat||catOf(a.type)===f.cat)&&(!f.sub||a.details?.[SUB[a.type]]===f.sub)&&(!f.brand||a.details?.['الماركة']===f.brand)&&(!f.car||a.details?.['فئة السيارة']===f.car)&&(!f.year||a.details?.['الموديل']===f.year)&&(!f.purpose||a.purpose===f.purpose)&&(!f.state||a.city.startsWith(f.state+'، '))&&(!f.city||a.city.includes(f.city))&&(!f.max||a.price<=Number(f.max))&&(!a.status.startsWith('تم')||user?.id===a.owner));
   document.getElementById('filterBtn').textContent=filterText();
-  document.getElementById('list').innerHTML=starFirst(found).slice(0,shown).map(card).join('')+(found.length>shown?`<button style="grid-column:1/-1" onclick="more()">عرض المزيد (${found.length-shown})</button>`:'')||'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>';
+  document.getElementById('list').innerHTML=starFirst(found).slice(0,shown).map(card).join('')+(found.length>shown?`<button style="grid-column:1/-1" onclick="more()">عرض المزيد (${found.length-shown})</button>`:'')||'<div style="grid-column:1/-1;text-align:center;padding:24px 0">'+(f.q||f.type||f.use||FILTERS.some(k=>f[k])?'<p>ما في إعلانات بالمواصفات دي. غيّر البحث.</p>':'<p>لسه ما في إعلانات هنا. كن أول واحد!</p><button class="main" onclick="go(\'add\')">➕ أضف إعلان</button>')+'</div>';
 }
 
 async function openAdmin(){
@@ -963,12 +964,12 @@ function show(id){
   if(document.getElementById('filterBtn'))listY=scrollY;
   turn++;
   const spec=[...(a.area?[['المساحة',a.area+' م²']]:[]),...Object.entries(a.details||{}).filter(([,v])=>v)];
-  app.innerHTML=`${back}${gallery(a.photos)}<h2 translate="no">${esc(a.title)}</h2><p class="price">${money(a.price)}</p>
-  <p>${esc(label(a))} في ${esc(a.city)}<br><small>${ago(a.pledged_at)}</small></p>
+  app.innerHTML=`${back}${gallery(a.photos)}<div class="head"><h2 translate="no">${esc(a.title)}</h2><p class="price">${money(a.price)}</p>
+  <p>${esc(label(a))} في ${esc(a.city)}</p><span class="tag">${esc(a.status)}</span> <small>${ago(a.pledged_at)}</small></div>
   ${spec.length?`<dl class="spec">${spec.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
   ${carLine(a)?`<p><b>${esc(carLine(a))}</b></p>`:''}${a.description?.trim()?`<p translate="no" style="white-space:pre-line">${esc(a.description)}</p>`:''}<p>للتواصل: <bdi dir="ltr">${esc(a.phone)}</bdi></p>
   ${shareable(a)?`<div class="contact"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(a)+'\n'+adUrl(id))}">📤 مشاركة في واتساب</a><button onclick="shareAd(${id})">🔗 نسخ الرابط</button></div>`:''}
-  ${starPart(a)}<p>الحالة: ${esc(a.status)}</p>
+  ${starPart(a)}
   ${a.verified?'<p><span class="tag">✓ موثّق</span> <small>الإدارة راجعت مستند الإعلان. ده ما ضمان للملكية.</small></p>':''}
   <p><small>${isRealty(a.type)?'لا تدفع قبل التحقق من شهادة البحث في مكتب تسجيلات الأراضي.':a.type==='سيارة'?'لا تدفع قبل معاينة السيارة والتحقق من أوراقها عند الجهة المختصة.':'لا تدفع مقدماً قبل ما تعاين وتتأكد.'}</small></p>`+
   (user?.id===a.owner?'':`<button class="danger" onclick="reportForm(${id})">إبلاغ عن الإعلان</button> <button onclick="blockUser('${esc(a.owner)}')">حظر المعلن</button>`)+
