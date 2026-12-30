@@ -68,6 +68,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--bar);backgrou
 .gal button{position:absolute;top:calc(50% - 21px);width:42px;height:42px;padding:0;border-radius:50%;background:#000a;color:#fff;border:0;font-size:1.3rem}
 .spec{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.spec dt{color:var(--mute)}.spec dd{margin:0;font-weight:700}
 .cta{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:10;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 4px 16px #0003}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0 0;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:16px}.seg button{border:0;padding:9px 4px}
+.want{display:block;width:100%;text-align:start;margin:10px 0;padding:12px;line-height:1.6;overflow-wrap:anywhere}.want>*{display:block}.want .tag{display:inline-block}.want .cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .menu{display:grid;gap:8px;margin:12px 0}.menu button{text-align:start;padding:14px}
 .search>select,.search>button{grid-column:1/-1}.danger{color:#c62828;border-color:#c62828}.contact button{flex:1}
 </style>
@@ -85,6 +87,7 @@ const app=document.getElementById('app');
 let lang='ar';
 try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch{}
 const EN={
+'🏷️ معروض':'🏷️ Offered','🙋 مطلوب':'🙋 Wanted','تجارية':'Commercial','للشراء':'to buy','شراء':'Buy','مقفول':'Closed','الميزانية':'Budget','🏷️ عندي حاجة أعرضها':'🏷️ I have something to offer','🙋 طالب حاجة':'🙋 I need something','🙋 طلباتي (مطلوب)':'🙋 My wanted requests','طلباتي (مطلوب)':'My wanted requests','🙋 اكتب طلبك':'🙋 Post a request','اكتب الدايرو، وينبهك التطبيق لما ينزل إعلان مناسب. مجاني.':'Say what you need and the app alerts you when a matching ad is posted. Free.','لسه ما في طلبات هنا.':'No requests here yet.','الطلب ما ظاهر حالياً':'This request is not available right now','المكان':'Place','✓ لقيت الدايرو':'✓ I found it','حذف الطلب':'Delete request','سجّل دخول عشان تتواصل':'Log in to contact','عندك الدايرو؟':'Do you have it?','نزّل إعلانك':'Post your ad','لو تم البيع أو الإيجار عن طريق التطبيق، على صاحب الحاجة عمولة 2.5%.':'If the sale or rental happens through the app, the owner pays a 2.5% commission.','إخفاء الطلب (الإدارة)':'Hide request (admin)','إعلانات تناسب الطلب':'Matching ads','ما في إعلان مناسب هسي.':'No matching ad right now.','طلب جديد':'New request','داير شنو؟':'What do you need?','المدينة والحي (اختياري)':'City and neighborhood (optional)','أعلى مبلغ تدفعه بالجنيه (اختياري)':'Highest amount you will pay in SDG (optional)','المواصفات الدايرها':'What exactly do you want?','الطلب مجاني، وبيظهر بعد موافقة الإدارة لمدة 60 يوم. رقمك بيظهر للمسجلين في التطبيق بس.':'Requests are free and shown for 60 days after admin approval. Your number is visible only to registered users.','أي نوع':'Any type','مثال: غرفتين وصالة، دور أرضي، قريبة من المواصلات':'Example: two bedrooms and a hall, ground floor, near transport','مثال: داير سباك يصلح لي الحمام، الأسبوع دا':'Example: I need a plumber to fix my bathroom this week','مثال: أكسنت أو إلنترا، موديل 2012 أو أحدث، أوتوماتيك':'Example: Accent or Elantra, 2012 or newer, automatic','مثال: عشرة فدان على النيل، فيها موية':'Example: ten feddans on the Nile with water','مثال: مزرعة فيها بير وكهرباء':'Example: a farm with a well and electricity','مثال: محل في شارع رئيسي، ينفع صيدلية':'Example: a shop on a main street, suitable for a pharmacy','مثال: غرفة نوم كاملة، مستعملة نظيفة':'Example: a full bedroom set, used and clean','وصل طلبك، وبيظهر للناس بعد موافقة الإدارة':'Request received. It appears after admin approval.','تقفل الطلب؟ ما هيظهر للناس تاني.':'Close the request? People will no longer see it.','متأكد من حذف الطلب؟':'Delete this request?','🙋 طلبات منتظرة المراجعة':'🙋 Requests waiting for review','فتح الطلب':'Open request','🎯 إعلان يناسب طلبك':'🎯 An ad matches your request','🙋 زول طالب حاجة زي إعلانك':'🙋 Someone wants what you offer','طلب "مطلوب" منتظر موافقتك':'A wanted request is waiting for approval','طلبات كثيرة اليوم، حاول بكرة':'Too many requests today, try tomorrow',
 'عرض المزيد':'Show more','لسه ما في إعلانات هنا. كن أول واحد!':'No ads here yet. Be the first!','➕ أضف إعلان':'➕ Post ad','القائمة':'Menu','الرئيسية':'Home','حسابي':'Account','أضف إعلان':'Post ad','تصفية':'Filter','مسح التصفية':'Clear filters','السابق':'Previous','التالي':'Next','📞 اتصال':'📞 Call','📋 إعلاناتي':'📋 My ads','💰 دفع العمولة':'💰 Pay commission','🛠️ لوحة الإدارة':'🛠️ Admin panel','👥 سجل المستخدمين':'👥 Users log',
 'مجاني':'Free','أسبوع':'Week','شهر':'Month','المدة':'Duration','المبلغ':'Amount','لغاية':'Until','⭐ إعلان مميز':'⭐ Featured','إعلانك مميز':'Your ad is featured','زيادة المدة':'Extend','⭐ ميّز إعلانك':'⭐ Feature your ad','يظهر فوق كل الإعلانات بعلامة مميزة.':'Shown above all other ads with a special badge.','حوّل المبلغ على الحساب ده، وبعدها أرسل الطلب:':'Transfer the amount to this account, then send the request:','الإعلان بيتميّز بعد ما الإدارة توافق.':'Your ad is featured after admin approval.','وصل طلبك، وهيتميّز إعلانك بعد موافقة الإدارة':'Request received. Your ad will be featured after admin approval.','⭐ الإعلانات المميزة':'⭐ Featured ads','اتأكد إن المبلغ وصل حسابك قبل الموافقة.':'Check that the amount reached your account before approving.','ما في طلبات منتظرة.':'No requests waiting.','سعر الأسبوع بالجنيه (0 يعني مجاني)':'Week price in SDG (0 means free)','سعر الشهر بالجنيه (0 يعني مجاني)':'Month price in SDG (0 means free)','حفظ الأسعار':'Save prices','الإعلان لازم يكون موافق عليه ومتاح':'The ad must be approved and available','طلبك وصل قبل كده، منتظر الإدارة':'You already sent a request, waiting for the admin','المبلغ:':'Amount:',
 'النسخة الاحتياطية':'Backup','آخر نسخة':'Last backup','ما عملت أي نسخة لسه':'No backup yet','⚠️ نزّل نسخة جديدة هسي':'⚠️ Download a new backup now','تنزيل نسخة احتياطية':'Download backup','الملف فيه أرقام وإيميلات الناس. احفظه عندك وما ترسله لأي زول.':'This file holds private numbers and emails. Keep it safe and do not send it to anyone.','تم تنزيل النسخة':'Backup downloaded',
@@ -206,7 +209,7 @@ const CHOICES={
   'التجهيز':['ستاندرد','نص فل','فل','فل كامل (فل أوبشن)'],
   'الماركة':[...Object.keys(CARS),'أخرى'],
   'الموديل':[...Array.from({length:48},(_,i)=>String(2027-i)),'أقدم من 1980'],
-  'الاستخدام':['سكنية','زراعية'],
+  'الاستخدام':['سكنية','زراعية','تجارية'],
   'نوع السيارة':['صالون','دفع رباعي','بوكس (بيك أب)','ميكروباص وأمجاد','حافلة','شاحنة ولوري','دفار','ركشة','دراجة نارية (موتر)','جرار وآليات','قطع غيار','أخرى'],
   'ناقل الحركة':['أوتوماتيك','عادي'],
   'الوقود':['بنزين','جازولين','غاز','هجين','كهرباء','بدون'],
@@ -247,7 +250,7 @@ async function upPhoto(file){
 const back='<button onclick="home()">رجوع</button>';
 
 // مكان الساعة والبطارية: لو الآيفون ما أدانا حجمه والصفحة مالية الشاشة كلها، بنستخدم حجم تقريبي
-const VERSION=46;
+const VERSION=47;
 let barInfo='';
 function fitBar(){
   const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)';
@@ -304,12 +307,14 @@ async function home(){
   // الصفحة معروضة أصلاً، فنحدّث القائمة بس عشان ما نقطع على الزول
   old&&document.getElementById('filterBtn')?showList(true):drawHome();
 }
+const seg=w=>`<div class="seg"><button aria-pressed="${!w}" onclick="go('home')">🏷️ معروض</button><button aria-pressed="${w}" onclick="wanted()">🙋 مطلوب</button></div>`;
+const topBar=()=>`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1><span translate="no">سودان دار</span><br><span dir="ltr" style="font-size:.85rem;font-weight:400">Sudan Dar</span></h1></div><button class="lang" translate="no" aria-label="${lang==='en'?'العربية':'English'}" onclick="toggleLang()">${lang==='en'?'ع':'EN'}</button>${user?`<button class="me" aria-label="ملفي الشخصي" onclick="go('me')">${face()}</button>`:`<button style="flex:none" onclick="go('me')">دخول</button>`}</div></header>`;
 function drawHome(){
   drawNav('home');
-  app.innerHTML=`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1><span translate="no">سودان دار</span><br><span dir="ltr" style="font-size:.85rem;font-weight:400">Sudan Dar</span></h1></div><button class="lang" translate="no" aria-label="${lang==='en'?'العربية':'English'}" onclick="toggleLang()">${lang==='en'?'ع':'EN'}</button>${user?`<button class="me" aria-label="ملفي الشخصي" onclick="go('me')">${face()}</button>`:`<button style="flex:none" onclick="go('me')">دخول</button>`}</div></header>`+
+  app.innerHTML=topBar()+seg(false)+
   `<div class="sect">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${filters.cat===v}" onclick="setMain('${v}')"><span>${ICONS[v]}</span>${v||'الكل'}</button>`).join('')}<button onclick="go('transport')"><span>🚚</span>ترحيل</button></div>
   ${filters.cat==='العقارات'?`<div class="cats">${[['','كل العقارات'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع'],['محل','محلات']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>`:''}
-  ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
+  ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية'],['تجارية','تجارية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
   <form role="search" onsubmit="doSearch(event)" style="display:flex;gap:6px;margin:12px 0;padding:0;border:0;background:none">
   <input name="q" type="search" enterkeyhint="search" aria-label="كلمة البحث" placeholder="اكتب الداير تبحث عنه" value="${esc(filters.q)}" style="flex:1;min-width:0;margin:0">
   <button class="main" style="width:auto;margin:0">بحث</button><button type="button" id="filterBtn" style="flex:none" onclick="toggleFilter()">${filterText()}</button></form>
@@ -384,13 +389,102 @@ async function openAdmin(){
   const bank=await getBank();
   const deeds=await deedSection();
   const moving=await transportAdmin();
-  const ads_=await starAdmin()+await pushAdmin()+await bannerAdmin(), backup=await backupAdmin();
+  const ads_=await wantAdmin()+await starAdmin()+await pushAdmin()+await bannerAdmin(), backup=await backupAdmin();
   const reports=await reportSection(), debts=await debtSection(), banned=await bannedSection();
   if(t!==turn)return;
   app.innerHTML=`${back}${backup}<h2>حساب استلام العمولة</h2><form onsubmit="saveBank(event)"><label>اسم البنك ورقم الحساب واسم صاحبه<textarea name="bank" rows="3">${esc(bank)}</textarea></label><button class="main">حفظ</button></form><h2>منتظرة المراجعة</h2>`+
   (ads.filter(waiting).map(a=>`<p>${info(a)}<button onclick="show(${a.id})">التفاصيل</button> <button class="main" onclick="reviewAd(${a.id},true)">موافقة</button> <button onclick="reviewAd(${a.id},false)">رفض</button></p>`).join('')||'<p>ما في إعلانات منتظرة.</p>')+
   ads_+moving+reports+banned+deeds+debts+'<h2>العمولة</h2>'+
   (ads.filter(done).map(a=>`<p>${info(a)}${esc(a.status)}، العمولة: <span class="price">${money(fee(a.price,rate(a)))}</span> (${rate(a)}%) ${paid.has(a.id)?'تم التحصيل':`<button onclick="markPaid(${a.id})">تم التحصيل</button>`}</p>`).join('')||'<p>ما في إعلانات تم بيعها أو تأجيرها.</p>');
+}
+// قسم "مطلوب": الزول الداير حاجة يكتب مواصفاته، والتطبيق يطابقه مع الإعلانات
+let wants=[],wantCat='',wantMine=false;
+const WANT_KIND={...SUB,'أرض':'الاستخدام'};
+const WANT_HINT={'خدمة':'مثال: داير سباك يصلح لي الحمام، الأسبوع دا','سيارة':'مثال: أكسنت أو إلنترا، موديل 2012 أو أحدث، أوتوماتيك','أرض':'مثال: عشرة فدان على النيل، فيها موية','مزرعة':'مثال: مزرعة فيها بير وكهرباء','محل':'مثال: محل في شارع رئيسي، ينفع صيدلية','أثاث':'مثال: غرفة نوم كاملة، مستعملة نظيفة'};
+const wantTag=w=>w.type==='خدمة'?'<span class="tag">خدمة</span>':`<span class="tag">${esc(w.type)}</span> <span class="tag">${w.purpose==='شراء'?'للشراء':'للإيجار'}</span>`;
+const wantState=w=>w.closed?'مقفول':w.approved?(Date.now()-new Date(w.created_at)>60*864e5?'منتهي':''):w.rejected?'مرفوض':'قيد المراجعة';
+const wantCard=w=>`<button class="want" onclick="showWant(${w.id})"><span>${wantTag(w)}${w.kind?` <span class="tag">${esc(w.kind)}</span>`:''}${wantState(w)?` <b>${wantState(w)}</b>`:''}</span><span class="cut" translate="no">${esc(w.body)}</span><small>${esc(w.state)}${w.city?`، <span translate="no">${esc(w.city)}</span>`:''}</small>${w.budget?`<span class="price">الميزانية: ${money(w.budget)}</span>`:''}<small>${ago(w.created_at)}</small></button>`;
+// نفس شروط المطابقة في قاعدة البيانات
+const wantFits=(w,a)=>a.type===w.type&&a.owner!==w.owner&&a.approved&&!a.archived&&!a.deleted&&!soldOut(a)&&(w.type==='خدمة'||a.purpose===(w.purpose==='شراء'?'بيع':'إيجار'))&&a.city.startsWith(w.state+'،')&&(!w.budget||Number(a.price)<=Number(w.budget))&&(!w.kind||a.details?.[WANT_KIND[w.type]]===w.kind);
+async function loadWants(){
+  // الزائر ما عنده صلاحية يشوف رقم التلفون
+  const cols='id,owner,type,purpose,kind,state,city,budget,body,created_at,approved,rejected,closed'+(user?',phone':'');
+  const [res,bl]=await Promise.all([sb.from('wants').select(cols).order('id',{ascending:false}),user?sb.from('blocks').select('blocked'):null]);
+  if(res.error){alert('خطأ: '+res.error.message);return false}
+  const no=new Set((bl?.data||[]).map(x=>x.blocked));
+  wants=res.data.filter(w=>!no.has(w.owner));return true;
+}
+async function wanted(mine=false){
+  const t=++turn;wantMine=mine;scrollTo(0,0);
+  if(!await loadWants()||t!==turn)return;
+  drawWants();
+}
+function drawWants(){
+  const list=wants.filter(w=>wantMine?w.owner===user?.id:w.approved&&!wantState(w)&&(!wantCat||catOf(w.type)===wantCat));
+  app.innerHTML=(wantMine?`<button onclick="go('me')">رجوع</button><h2>طلباتي (مطلوب)</h2>`:topBar()+seg(true)+`<div class="cats">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${wantCat===v}" onclick="wantCat='${v}';drawWants()">${v||'الكل'}</button>`).join('')}</div>`)+
+  `<p style="text-align:center"><button class="main" onclick="${user?'wantForm()':'login()'}">🙋 اكتب طلبك</button><br><small>اكتب الدايرو، وينبهك التطبيق لما ينزل إعلان مناسب. مجاني.</small></p>`+
+  (list.map(wantCard).join('')||'<p style="text-align:center">لسه ما في طلبات هنا.</p>');
+}
+async function openWant(id){if(!wants.some(w=>w.id===id))await loadWants();showWant(id)}
+function showWant(id){
+  const w=wants.find(w=>w.id===id);if(!w)return alert('الطلب ما ظاهر حالياً');
+  turn++;
+  const own=user?.id===w.owner,all=pub||ads,fit=all.filter(a=>wantFits(w,a));ads=all;
+  app.innerHTML=`<button onclick="wanted(${own&&wantMine})">رجوع</button><div class="head"><p>${wantTag(w)}${wantState(w)?` <b>${wantState(w)}</b>`:''}</p>
+  <p translate="no" style="white-space:pre-line">${esc(w.body)}</p>${w.budget?`<p class="price">الميزانية: ${money(w.budget)}</p>`:''}<small>${ago(w.created_at)}</small></div>
+  <dl class="spec">${w.kind?`<dt>النوع</dt><dd>${esc(w.kind)}</dd>`:''}<dt>الولاية</dt><dd>${esc(w.state)}</dd>${w.city?`<dt>المكان</dt><dd translate="no">${esc(w.city)}</dd>`:''}</dl>`+
+  (own?`<div class="contact">${w.closed?'':`<button class="main" onclick="closeWant(${id})">✓ لقيت الدايرو</button>`}<button class="danger" onclick="deleteWant(${id})">حذف الطلب</button></div>`:
+    `<div class="contact">${user?`<a class="btn main" href="tel:${esc(w.phone)}">📞 اتصال</a><a class="btn" target="_blank" rel="noopener" href="${wa(w.phone)}">واتساب</a>`:'<button class="main" onclick="login()">سجّل دخول عشان تتواصل</button>'}</div>
+    <p>عندك الدايرو؟ <button onclick="${user?'newAd()':'login()'}">نزّل إعلانك</button><br><small>لو تم البيع أو الإيجار عن طريق التطبيق، على صاحب الحاجة عمولة 2.5%.</small></p>${admin?`<p><button class="danger" onclick="reviewWant(${id},false)">إخفاء الطلب (الإدارة)</button></p>`:''}`)+
+  `<h2>إعلانات تناسب الطلب</h2>`+(fit.length?`<div id="list">${starFirst(fit).slice(0,20).map(card).join('')}</div>`:'<p>ما في إعلان مناسب هسي.</p>');
+  scrollTo(0,0);
+}
+function wantForm(){
+  app.innerHTML=`${back}<div class="seg"><button onclick="newAd()">🏷️ عندي حاجة أعرضها</button><button aria-pressed="true">🙋 طالب حاجة</button></div><h2>طلب جديد</h2><form onsubmit="sendWant(event)">
+  <label>داير شنو؟<select name="type" onchange="wantType(this.form)">${options(Object.keys(TYPES))}</select></label>
+  <label id="wantPurpose">الغرض<select name="purpose"><option>إيجار</option><option>شراء</option></select></label>
+  <label id="wantKind">النوع<select name="kind"></select></label>
+  <label>الولاية<select name="state" required><option value="">اختر الولاية</option>${options(STATES)}</select></label>
+  <label>المدينة والحي (اختياري)<input name="city" maxlength="90"></label>
+  <label>أعلى مبلغ تدفعه بالجنيه (اختياري)<input name="budget" type="number" min="1" inputmode="numeric"></label>
+  <label>المواصفات الدايرها<textarea name="body" minlength="5" maxlength="1000" required></textarea></label>
+  <label>رقم التواصل<input name="phone" type="tel" minlength="6" maxlength="20" required></label>
+  <p><small>الطلب مجاني، وبيظهر بعد موافقة الإدارة لمدة 60 يوم. رقمك بيظهر للمسجلين في التطبيق بس.</small></p>
+  <button class="main">أرسل الطلب</button></form>`;
+  const f=app.querySelector('form');if(filters.type)f.elements.type.value=filters.type;else if(filters.cat)f.elements.type.value=CATS[filters.cat][0];
+  wantType(f);scrollTo(0,0);
+}
+function wantType(form){
+  const f=form.elements,t=f.type.value,k=WANT_KIND[t];
+  document.getElementById('wantPurpose').hidden=t==='خدمة';
+  document.getElementById('wantKind').hidden=!k;
+  f.kind.innerHTML='<option value="">أي نوع</option>'+(k?options(CHOICES[k].filter(x=>x!=='أخرى')):'');
+  f.body.placeholder=WANT_HINT[t]||'مثال: غرفتين وصالة، دور أرضي، قريبة من المواصلات';
+}
+async function sendWant(e){
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),btn=e.submitter;btn.disabled=true;
+  const {error}=await sb.from('wants').insert({type:f.type,purpose:f.type==='خدمة'?'خدمة':f.purpose,kind:f.kind||null,state:f.state,city:f.city.trim()||null,budget:f.budget||null,body:f.body.trim(),phone:f.phone.trim()});
+  if(error){btn.disabled=false;return alert(error.message)}
+  alert('وصل طلبك، وبيظهر للناس بعد موافقة الإدارة');wanted(true);
+}
+async function closeWant(id){
+  if(!confirm('تقفل الطلب؟ ما هيظهر للناس تاني.'))return;
+  const {error}=await sb.from('wants').update({closed:true}).eq('id',id);
+  if(error)return alert(error.message);wanted(true);
+}
+async function deleteWant(id){
+  if(!confirm('متأكد من حذف الطلب؟'))return;
+  const {error}=await sb.from('wants').delete().eq('id',id);
+  if(error)return alert(error.message);wanted(true);
+}
+async function wantAdmin(){
+  const {data,error}=await sb.from('wants').select('*').eq('approved',false).eq('rejected',false).order('id');
+  if(error||!data)return '';
+  return '<h2>🙋 طلبات منتظرة المراجعة</h2>'+(data.map(w=>box(`${wantTag(w)}${w.kind?` <span class="tag">${esc(w.kind)}</span>`:''}<br><span translate="no">${esc(w.body)}</span><br>${esc(w.state)}${w.budget?'<br>الميزانية: '+money(w.budget):''}<br><bdi dir="ltr">${esc(w.phone)}</bdi><br><button class="main" onclick="reviewWant(${w.id},true)">موافقة</button> <button onclick="reviewWant(${w.id},false)">رفض</button>`)).join('')||'<p>ما في طلبات منتظرة.</p>');
+}
+async function reviewWant(id,ok){
+  const {error}=await sb.rpc('review_want',{p_id:id,p_ok:ok});
+  if(error)return alert(error.message);openAdmin();
 }
 // الإعلان المميز ⭐: يظهر فوق لحدي ما مدته تنتهي
 const isStar=a=>!!a.featured_until&&new Date(a.featured_until)>new Date();
@@ -682,7 +776,7 @@ function redrawFace(){const el=document.getElementById('myFace');if(el)el.innerH
 function profile(){
   const name=user.user_metadata?.name||'';
   app.innerHTML=`<h2>حسابي</h2>
-  <div class="menu"><button onclick="myAds()">📋 إعلاناتي</button><button onclick="payPage()">💰 دفع العمولة</button>${admin?'<button onclick="openAdmin()">🛠️ لوحة الإدارة</button><button onclick="usersLog()">👥 سجل المستخدمين</button>':''}</div>
+  <div class="menu"><button onclick="myAds()">📋 إعلاناتي</button><button onclick="wanted(true)">🙋 طلباتي (مطلوب)</button><button onclick="payPage()">💰 دفع العمولة</button>${admin?'<button onclick="openAdmin()">🛠️ لوحة الإدارة</button><button onclick="usersLog()">👥 سجل المستخدمين</button>':''}</div>
   <h2>ملفي الشخصي</h2><form onsubmit="saveName(event)" style="text-align:center"><div id="myFace">${facePart()}</div>
   <input id="pic" type="file" accept="image/*" hidden onchange="savePic(this)">
   <label style="text-align:start">الاسم<input name="name" maxlength="40" autocomplete="name" value="${esc(name)}" required></label>
@@ -807,7 +901,7 @@ async function logout(){await stopPush();await sb.auth.signOut();user=null;try{l
 
 function newAd(){
   const cat=filters.cat||'العقارات';
-  app.innerHTML=`${back}<h2>إعلان جديد</h2><form onsubmit="publish(event)">
+  app.innerHTML=`${back}<div class="seg"><button aria-pressed="true">🏷️ عندي حاجة أعرضها</button><button onclick="wantForm()">🙋 طالب حاجة</button></div><h2>إعلان جديد</h2><form onsubmit="publish(event)">
   <label>القسم<select onchange="setSection(this.value)">${pick(Object.keys(CATS),cat)}</select></label>
   <label id="typeBox">نوع العقار<select name="type" onchange="setType(this.value)"></select></label>
   <label id="purposeBox">الغرض<select name="purpose"></select></label>
@@ -937,12 +1031,12 @@ async function countNotes(){
 async function notifications(){
   const t=turn,{data,error}=await sb.rpc('my_notifications'); if(t!==turn)return; if(error)return alert(error.message);
   unread=0;drawNav();
-  const seen=seenAt(), text={'طلب ترحيل':'طلب ترحيل جديد قريب منك','قبول ترحيل':'سواق قبل طلبك، رقمه','سواق':'عربية ترحيل منتظرة موافقتك','رد':'صاحب الإعلان رد عليك','مستخدم':'مستخدم جديد سجّل'};
+  const seen=seenAt(), text={'سؤال':'سؤال جديد في إعلانك','مناسب':'🎯 إعلان يناسب طلبك','مطلوب':'🙋 زول طالب حاجة زي إعلانك','طلب جديد':'طلب "مطلوب" منتظر موافقتك','طلب ترحيل':'طلب ترحيل جديد قريب منك','قبول ترحيل':'سواق قبل طلبك، رقمه','سواق':'عربية ترحيل منتظرة موافقتك','رد':'صاحب الإعلان رد عليك','مستخدم':'مستخدم جديد سجّل'};
   app.innerHTML=`${back}<h2>الإشعارات</h2><div id="pushBox"></div>`+((data||[]).map(x=>{
     const fresh=!seen||new Date(x.at)>new Date(seen);
     return `<div style="border:1px solid #dde5e0;border-radius:12px;padding:10px;margin:8px 0">
     <b>${fresh?'● ':''}${text[x.kind]}</b>${x.title?`<br><small translate="no">${esc(x.title)}</small>`:''}<p style="margin:6px 0"><bdi translate="no">${esc(x.body)}</bdi></p><small>${day(x.at)}</small>
-    ${x.listing_id?`<br><button onclick="openAd(${x.listing_id})">فتح الإعلان</button>`:''}${x.kind.includes('ترحيل')?'<br><button onclick="transport()">فتح الترحيل</button>':''}${x.kind==='سواق'?'<br><button onclick="openAdmin()">لوحة الإدارة</button>':''}</div>`}).join('')||'<p>ما في إشعارات.</p>');
+    ${x.kind==='مطلوب'?`<br><button onclick="openWant(${x.listing_id})">فتح الطلب</button>`:x.kind==='طلب جديد'?'<br><button onclick="openAdmin()">لوحة الإدارة</button>':x.listing_id?`<br><button onclick="openAd(${x.listing_id})">فتح الإعلان</button>`:''}${x.kind.includes('ترحيل')?'<br><button onclick="transport()">فتح الترحيل</button>':''}${x.kind==='سواق'?'<br><button onclick="openAdmin()">لوحة الإدارة</button>':''}</div>`}).join('')||'<p>ما في إشعارات.</p>');
   if(data?.length)try{localStorage.setItem('seen_'+user.id,data[0].at)}catch{}
   pushBox();
 }
@@ -964,6 +1058,8 @@ async function shareAd(id){
 function openShared(){
   const q=new URLSearchParams(location.search),page={transport,notes:notifications,admin:openAdmin}[q.get('go')];
   if(page){history.replaceState(null,'','/');turn++;drawNav({transport:'transport',notes:'notes',admin:'me'}[q.get('go')]);return user?page():login()}
+  const want=Number(q.get('want'));
+  if(want){history.replaceState(null,'','/');return openWant(want)}
   const id=Number(q.get('ad')||q.get('id'));
   if(!id)return;
   history.replaceState(null,'',location.pathname.replace(/\/ad$/,'/'));
