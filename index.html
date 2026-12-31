@@ -70,6 +70,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--bar);backgrou
 .cta{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:10;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 4px 16px #0003}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0 0;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:16px}.seg button{border:0;padding:9px 4px}
 .want{display:block;width:100%;text-align:start;margin:10px 0;padding:12px;line-height:1.6;overflow-wrap:anywhere}.want>*{display:block}.want .tag{display:inline-block}.want .cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}.pics>div{display:grid;gap:4px;align-content:start;text-align:center}.pics img{width:100%;height:90px;object-fit:cover;margin:0;border-radius:10px}.pics button{padding:6px 2px;font-size:.78rem}
 .menu{display:grid;gap:8px;margin:12px 0}.menu button{text-align:start;padding:14px}
 .search>select,.search>button{grid-column:1/-1}.danger{color:#c62828;border-color:#c62828}.contact button{flex:1}
 </style>
@@ -87,6 +88,7 @@ const app=document.getElementById('app');
 let lang='ar';
 try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch{}
 const EN={
+'✏️ تعديل الإعلان':'✏️ Edit ad','تعديل الإعلان':'Edit ad','صور الإعلان':'Ad photos','أضف صور جديدة (أقصى عدد 6)':'Add new photos (6 at most)','حفظ التعديل':'Save changes','جاري الحفظ...':'Saving...','تغيير السعر أو ترتيب الصور بيظهر طوالي. أي تعديل تاني بيرجع الإعلان للمراجعة، وما بيظهر للناس لحدي ما الإدارة توافق.':'Price or photo order changes show right away. Any other change sends the ad back for review, and it is hidden until the admin approves.','خليها الأولى':'Make first','الصورة الأولى':'First photo','صورة جديدة':'New photo','ما في صور.':'No photos.','أضف صورة واحدة على الأقل':'Add at least one photo','تم الحفظ، والتعديل ظهر للناس':'Saved, and the change is live','تم الحفظ. الإعلان بيظهر تاني بعد موافقة الإدارة':'Saved. The ad shows again after admin approval','✏️ معدّل':'✏️ Edited','السعر الأول':'Original price','الإعلان اتباع أو اتأجر، ما بيتعدل':'This ad is sold or rented and cannot be edited','تعديلات كثيرة اليوم، حاول بكرة':'Too many edits today, try tomorrow','في خانة ناقصة':'A field is missing','الصور لازم تكون من 1 إلى 6':'Photos must be 1 to 6',
 'أضف إيميلك':'Add your email','⚠️ حسابك برقم الجوال، ولو نسيت كلمة السر ما بنقدر نرجّعها ليك. أضف إيميلك وتقدر ترجّعها بنفسك.':'⚠️ Your account uses a mobile number, so we cannot recover a forgotten password. Add your email and you can reset it yourself.','أرسل رمز التأكيد':'Send confirmation code','أرسلنا رمز على':'We sent a code to','شوف Spam كمان.':'Check Spam too.','تم إضافة الإيميل. تقدر تدخل بيه أو برقم الجوال، بنفس كلمة السر.':'Email added. You can log in with it or your mobile number, using the same password.','الإيميل ده مسجل في حساب تاني':'This email belongs to another account',
 '⚠️':'⚠️','ننصحك تسجّل بالإيميل':'We advise you to sign up with email','حساب رقم الجوال ما بنقدر نرجّع ليهو كلمة السر لو نسيتها. بالإيميل بترجّعها بنفسك في أي وقت.':'We cannot recover a forgotten password for mobile number accounts. With email you can reset it yourself any time.','⚠️ لو نسيت كلمة السر، ما هنقدر نرجّعها ليك لأنك مسجل برقم الجوال. ننصحك تسجّل بالإيميل. داير تكمل برقم الجوال؟':'⚠️ If you forget your password we cannot recover it, because you are signing up with a mobile number. We advise you to use email. Continue with the mobile number?',
 '🏷️ معروض':'🏷️ Offered','🙋 مطلوب':'🙋 Wanted','تجارية':'Commercial','للشراء':'to buy','شراء':'Buy','مقفول':'Closed','الميزانية':'Budget','🏷️ عندي حاجة أعرضها':'🏷️ I have something to offer','🙋 طالب حاجة':'🙋 I need something','🙋 طلباتي (مطلوب)':'🙋 My wanted requests','طلباتي (مطلوب)':'My wanted requests','🙋 اكتب طلبك':'🙋 Post a request','اكتب الدايرو، وينبهك التطبيق لما ينزل إعلان مناسب. مجاني.':'Say what you need and the app alerts you when a matching ad is posted. Free.','لسه ما في طلبات هنا.':'No requests here yet.','الطلب ما ظاهر حالياً':'This request is not available right now','المكان':'Place','✓ لقيت الدايرو':'✓ I found it','حذف الطلب':'Delete request','سجّل دخول عشان تتواصل':'Log in to contact','عندك الدايرو؟':'Do you have it?','نزّل إعلانك':'Post your ad','لو تم البيع أو الإيجار عن طريق التطبيق، على صاحب الحاجة عمولة 2.5%.':'If the sale or rental happens through the app, the owner pays a 2.5% commission.','إخفاء الطلب (الإدارة)':'Hide request (admin)','إعلانات تناسب الطلب':'Matching ads','ما في إعلان مناسب هسي.':'No matching ad right now.','طلب جديد':'New request','داير شنو؟':'What do you need?','المدينة والحي (اختياري)':'City and neighborhood (optional)','أعلى مبلغ تدفعه بالجنيه (اختياري)':'Highest amount you will pay in SDG (optional)','المواصفات الدايرها':'What exactly do you want?','الطلب مجاني، وبيظهر بعد موافقة الإدارة لمدة 60 يوم. رقمك بيظهر للمسجلين في التطبيق بس.':'Requests are free and shown for 60 days after admin approval. Your number is visible only to registered users.','أي نوع':'Any type','مثال: غرفتين وصالة، دور أرضي، قريبة من المواصلات':'Example: two bedrooms and a hall, ground floor, near transport','مثال: داير سباك يصلح لي الحمام، الأسبوع دا':'Example: I need a plumber to fix my bathroom this week','مثال: أكسنت أو إلنترا، موديل 2012 أو أحدث، أوتوماتيك':'Example: Accent or Elantra, 2012 or newer, automatic','مثال: عشرة فدان على النيل، فيها موية':'Example: ten feddans on the Nile with water','مثال: مزرعة فيها بير وكهرباء':'Example: a farm with a well and electricity','مثال: محل في شارع رئيسي، ينفع صيدلية':'Example: a shop on a main street, suitable for a pharmacy','مثال: غرفة نوم كاملة، مستعملة نظيفة':'Example: a full bedroom set, used and clean','وصل طلبك، وبيظهر للناس بعد موافقة الإدارة':'Request received. It appears after admin approval.','تقفل الطلب؟ ما هيظهر للناس تاني.':'Close the request? People will no longer see it.','متأكد من حذف الطلب؟':'Delete this request?','🙋 طلبات منتظرة المراجعة':'🙋 Requests waiting for review','فتح الطلب':'Open request','🎯 إعلان يناسب طلبك':'🎯 An ad matches your request','🙋 زول طالب حاجة زي إعلانك':'🙋 Someone wants what you offer','طلب "مطلوب" منتظر موافقتك':'A wanted request is waiting for approval','طلبات كثيرة اليوم، حاول بكرة':'Too many requests today, try tomorrow',
@@ -252,7 +254,7 @@ async function upPhoto(file){
 const back='<button onclick="home()">رجوع</button>';
 
 // مكان الساعة والبطارية: لو الآيفون ما أدانا حجمه والصفحة مالية الشاشة كلها، بنستخدم حجم تقريبي
-const VERSION=50;
+const VERSION=51;
 let barInfo='';
 function fitBar(){
   const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)';
@@ -385,7 +387,7 @@ async function openAdmin(){
   if(l.error||c.error)return alert((l.error||c.error).message);
   ads=l.data;
   const paid=new Set(c.data.map(x=>x.listing_id));
-  const info=a=>`<b>${esc(a.title)}</b>${a.deleted?' (حذفه المعلن)':''}<br>${esc(label(a))}، ${esc(a.city)}، ${money(a.price)}<br>المعلن: <bdi dir="ltr">${esc(a.phone)}</bdi><br>`;
+  const info=a=>`<b>${esc(a.title)}</b>${a.deleted?' (حذفه المعلن)':''}${a.edited_at?' <span class="tag">✏️ معدّل</span>':''}<br>${a.price_was&&Number(a.price_was)!==Number(a.price)?`<small>السعر الأول: ${money(a.price_was)}</small><br>`:''}${esc(label(a))}، ${esc(a.city)}، ${money(a.price)}<br>المعلن: <bdi dir="ltr">${esc(a.phone)}</bdi><br>`;
   const waiting=a=>!a.approved&&!a.rejected&&!a.deleted;
   const done=a=>a.status==='تم البيع'||a.status==='تم التأجير';
   const bank=await getBank();
@@ -988,6 +990,74 @@ function setCar(v){
   const box=document.getElementById('otherBox');
   box.hidden=v!=='أخرى';box.querySelector('input').required=v==='أخرى';
 }
+// تعديل الإعلان: نفس فورم الإضافة، معبّي ببيانات الإعلان
+let edPics=[],edAd=null;
+const lockable=a=>user?.id===a.owner&&!a.deleted&&!soldOut(a)&&'edited_at' in a;
+function editAd(id){
+  const a=ads.find(a=>a.id===id);if(!a)return;
+  edAd=a;edPics=(a.photos||[]).map(path=>({path}));
+  newAd();
+  const f=app.querySelector('form'),el=f.elements;
+  setSection(catOf(a.type));el.type.value=a.type;setType(a.type);
+  document.querySelector('.seg').remove();app.querySelector('h2').textContent='تعديل الإعلان';
+  f.querySelector('label').hidden=true;
+  for(const x of ['typeBox','purposeBox','deedBox'])document.getElementById(x).hidden=true;
+  // لو القيمة القديمة ما موجودة في القائمة، نضيفها عشان ما تضيع
+  const put=(field,v)=>{if(field.tagName==='SELECT'&&v&&![...field.options].some(o=>o.value===v))field.add(new Option(v,v));field.value=v||''};
+  const d=a.details||{};
+  if(a.type==='سيارة'){
+    put(el.body,d['نوع السيارة']);setBody(el.body.value);
+    put(el.brand,d['الماركة']);setBrand(el.brand.value);
+  }
+  TYPES[a.type].forEach((k,i)=>{
+    // الإعلانات القديمة ممكن تكون ناقصة خانات، فما نجبره يملاها
+    if(!d[k])el['x'+i].required=false;
+    if(k==='نوع السيارة'||k==='الماركة'||!d[k])return;
+    if(k==='فئة السيارة'){
+      const known=[...el.carName.options].some(o=>o.value===d[k]);
+      el.carName.value=known?d[k]:'أخرى';setCar(el.carName.value);if(!known)el.other.value=d[k]||'';
+    }else put(el['x'+i],d[k]);
+  });
+  const [state,...rest]=a.city.split('، ');
+  put(el.state,state);el.city.value=rest.join('، ');
+  el.title.value=a.title;el.area.value=a.area||'';el.price.value=a.price;el.phone.value=a.phone;el.description.value=a.description||'';
+  el.oath.required=false;el.oath.closest('label').hidden=true;
+  el.pics.required=false;document.getElementById('picsText').textContent='أضف صور جديدة (أقصى عدد 6)';
+  el.pics.onchange=()=>{
+    const add=[...el.pics.files];el.pics.value='';
+    if(edPics.length+add.length>6)alert('أقصى عدد 6 صور');
+    edPics.push(...add.slice(0,6-edPics.length).map(file=>({file,url:URL.createObjectURL(file)})));drawPics();
+  };
+  const picsLabel=el.pics.closest('label');
+  f.insertAdjacentHTML('afterbegin','<div><b>صور الإعلان</b><div id="edPics" class="pics"></div></div>');
+  f.firstElementChild.after(picsLabel);
+  const btn=f.querySelector('button.main');btn.textContent='حفظ التعديل';
+  btn.insertAdjacentHTML('beforebegin','<p><small>تغيير السعر أو ترتيب الصور بيظهر طوالي. أي تعديل تاني بيرجع الإعلان للمراجعة، وما بيظهر للناس لحدي ما الإدارة توافق.</small></p>');
+  f.onsubmit=saveEdit;
+  drawPics();scrollTo(0,0);
+}
+function drawPics(){
+  document.getElementById('edPics').innerHTML=edPics.map((p,i)=>`<div>${p.path?img(thumb(p.path)):`<img src="${p.url}" alt="صورة جديدة">`}${i?`<button type="button" onclick="edPics.unshift(...edPics.splice(${i},1));drawPics()">خليها الأولى</button>`:'<span class="tag">الصورة الأولى</span>'}<button type="button" class="danger" onclick="edPics.splice(${i},1);drawPics()">حذف</button></div>`).join('')||'<small>ما في صور.</small>';
+}
+async function saveEdit(e){
+  e.preventDefault();
+  const a=edAd,f=Object.fromEntries(new FormData(e.target)),btn=e.target.querySelector('button.main');
+  if(a.type!=='خدمة'&&!edPics.length)return alert('أضف صورة واحدة على الأقل');
+  const details=Object.fromEntries(TYPES[a.type].map((k,i)=>[k,f['x'+i]]).filter(([,v])=>v));
+  if(details['فئة السيارة']==='أخرى')details['فئة السيارة']=f.other.trim();
+  // نحافظ على أي بيانات قديمة ما عندها خانة في الفورم
+  for(const [k,v] of Object.entries(a.details||{}))if(!TYPES[a.type].includes(k))details[k]=v;
+  btn.disabled=true;btn.textContent='جاري الحفظ...';
+  const fail=m=>{btn.disabled=false;btn.textContent='حفظ التعديل';alert(m)};
+  try{for(const p of edPics)if(!p.path)p.path=await upPhoto(p.file)}catch(err){return fail('تعذر رفع الصورة: '+err.message)}
+  const photos=edPics.map(p=>p.path);
+  const {data,error}=await sb.rpc('edit_listing',{p_id:a.id,p_title:f.title,p_city:f.state+'، '+f.city.trim(),p_area:isRealty(a.type)?Number(f.area):null,p_price:Number(f.price),p_phone:f.phone,p_description:f.description,p_details:details,p_photos:photos});
+  if(error)return fail(error.message);
+  const gone=(a.photos||[]).filter(p=>!photos.includes(p)).flatMap(p=>[...new Set([p,thumb(p)])]);
+  if(gone.length)await sb.storage.from('photos').remove(gone);
+  alert(data==='live'?'تم الحفظ، والتعديل ظهر للناس':'تم الحفظ. الإعلان بيظهر تاني بعد موافقة الإدارة');
+  myAds();
+}
 async function publish(e){
   e.preventDefault();
   const f=Object.fromEntries(new FormData(e.target));
@@ -1108,7 +1178,7 @@ function show(id){
   ${spec.length?`<dl class="spec">${spec.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
   ${carLine(a)?`<p><b>${esc(carLine(a))}</b></p>`:''}${a.description?.trim()?`<p translate="no" style="white-space:pre-line">${esc(a.description)}</p>`:''}<p>للتواصل: <bdi dir="ltr">${esc(a.phone)}</bdi></p>
   ${shareable(a)?`<div class="contact"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(a)+'\n'+adUrl(id))}">📤 مشاركة في واتساب</a><button onclick="shareAd(${id})">🔗 نسخ الرابط</button></div>`:''}
-  ${starPart(a)}
+  ${lockable(a)?`<p><button class="main" onclick="editAd(${id})">✏️ تعديل الإعلان</button></p>`:''}${starPart(a)}
   ${a.verified?'<p><span class="tag">✓ موثّق</span> <small>الإدارة راجعت مستند الإعلان. ده ما ضمان للملكية.</small></p>':''}
   <p><small>${isRealty(a.type)?'لا تدفع قبل التحقق من شهادة البحث في مكتب تسجيلات الأراضي.':a.type==='سيارة'?'لا تدفع قبل معاينة السيارة والتحقق من أوراقها عند الجهة المختصة.':'لا تدفع مقدماً قبل ما تعاين وتتأكد.'}</small></p>`+
   (user?.id===a.owner?'':`<button class="danger" onclick="reportForm(${id})">إبلاغ عن الإعلان</button> <button onclick="blockUser('${esc(a.owner)}')">حظر المعلن</button>`)+
