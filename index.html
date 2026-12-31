@@ -70,6 +70,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--bar);backgrou
 .cta{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:10;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 4px 16px #0003}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0 0;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:16px}.seg button{border:0;padding:9px 4px}
 .want{display:block;width:100%;text-align:start;margin:10px 0;padding:12px;line-height:1.6;overflow-wrap:anywhere}.want>*{display:block}.want .tag{display:inline-block}.want .cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.was{display:inline-block;color:#c62828;font-size:.8em;font-weight:400;margin-inline-end:6px}@media(prefers-color-scheme:dark){.was{color:#ff8a80}}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}.pics>div{display:grid;gap:4px;align-content:start;text-align:center}.pics img{width:100%;height:90px;object-fit:cover;margin:0;border-radius:10px}.pics button{padding:6px 2px;font-size:.78rem}
 .menu{display:grid;gap:8px;margin:12px 0}.menu button{text-align:start;padding:14px}
 .search>select,.search>button{grid-column:1/-1}.danger{color:#c62828;border-color:#c62828}.contact button{flex:1}
@@ -254,7 +255,7 @@ async function upPhoto(file){
 const back='<button onclick="home()">رجوع</button>';
 
 // مكان الساعة والبطارية: لو الآيفون ما أدانا حجمه والصفحة مالية الشاشة كلها، بنستخدم حجم تقريبي
-const VERSION=51;
+const VERSION=52;
 let barInfo='';
 function fitBar(){
   const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)';
@@ -279,6 +280,8 @@ function go(t){
   if(!user&&['add','notes','me'].includes(t))return login();
   return {home,transport,add:newAd,notes:notifications,me:profile}[t]();
 }
+// السعر القديم مشطوب جنب الجديد، لما السعر ينزل
+const wasPrice=a=>a.price_was&&Number(a.price_was)>Number(a.price)?`<s class="was">${money(a.price_was)}</s> `:'';
 // متين الإعلان نزل
 function ago(t){
   if(!t)return '';
@@ -338,7 +341,7 @@ function drawHome(){
   countNotes();
   showBanner();
 }
-const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(thumb(a.photos[0])):'<span class="noimg">بدون صورة</span>'}<span class="info">${isStar(a)?'<span class="tag" style="background:#efbd55;color:#3a2700;font-weight:700">⭐ إعلان مميز</span> ':''}<span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b translate="no">${esc(a.title)}</b><span class="price">${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','فئة السيارة','الموديل','التجهيز'].map(k=>tr(a.details?.[k]||'')).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small><small>${ago(a.pledged_at)}</small></span></button>`;
+const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(thumb(a.photos[0])):'<span class="noimg">بدون صورة</span>'}<span class="info">${isStar(a)?'<span class="tag" style="background:#efbd55;color:#3a2700;font-weight:700">⭐ إعلان مميز</span> ':''}<span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b translate="no">${esc(a.title)}</b><span class="price">${wasPrice(a)}${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','فئة السيارة','الموديل','التجهيز'].map(k=>tr(a.details?.[k]||'')).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small><small>${ago(a.pledged_at)}</small></span></button>`;
 let myTab='available';
 const soldOut=a=>a.status.startsWith('تم');
 const myTabs={
@@ -1173,7 +1176,7 @@ function show(id){
   if(document.getElementById('filterBtn'))listY=scrollY;
   turn++;
   const spec=[...(a.area?[['المساحة',a.area+' م²']]:[]),...Object.entries(a.details||{}).filter(([,v])=>v)];
-  app.innerHTML=`${back}${gallery(a.photos)}<div class="head"><h2 translate="no">${esc(a.title)}</h2><p class="price">${money(a.price)}</p>
+  app.innerHTML=`${back}${gallery(a.photos)}<div class="head"><h2 translate="no">${esc(a.title)}</h2><p class="price">${wasPrice(a)}${money(a.price)}</p>
   <p>${esc(label(a))} في ${esc(a.city)}</p><span class="tag">${esc(a.status)}</span> <small>${ago(a.pledged_at)}</small></div>
   ${spec.length?`<dl class="spec">${spec.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
   ${carLine(a)?`<p><b>${esc(carLine(a))}</b></p>`:''}${a.description?.trim()?`<p translate="no" style="white-space:pre-line">${esc(a.description)}</p>`:''}<p>للتواصل: <bdi dir="ltr">${esc(a.phone)}</bdi></p>
