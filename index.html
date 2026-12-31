@@ -25,7 +25,15 @@ h2{margin:14px 0 8px;font-size:1.3rem}
 button,input,select,textarea,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 button,.btn{cursor:pointer}.main,[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
 .top{background:var(--g);color:#fff;margin:calc(-14px - var(--st)) -14px 0;border-radius:0 0 18px 18px;padding:calc(var(--st) + 14px) 14px 10px}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:12px;margin:0}
+.brand{display:flex;align-items:center;gap:10px}.brand .logo{flex:none;width:44px;height:44px}
+/* الذهبي للحاجات المهمة بس: أضف إعلان، والاتصال، والطلب */
+.gold,a.btn.gold{background:#efbd55;border-color:#efbd55;color:#2b1d00;font-weight:800}
+.hero{background:var(--g);color:#fff;margin:-18px -14px 0;padding:22px 18px 18px;border-radius:0 0 24px 24px}.hero h2{margin:0;font-size:1.45rem;line-height:1.4}.hero p{margin:4px 0 14px;opacity:.92}
+.hero>div{display:flex;gap:8px}.hero button{flex:1;padding:11px 6px}.hero button:not(.gold){background:transparent;border-color:#fff9;color:#fff}
+.steps{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}.steps li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.steps b{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#efbd55;color:#2b1d00;font-size:1.1rem}
+.welcome{text-align:center;margin:18px 0 14px}.welcome img{width:84px;height:84px;margin:0;border-radius:22px;border:1px solid var(--line)}.welcome h2{margin:8px 0 0}.welcome p{margin:0;color:var(--mute)}
+.wide{display:block;width:100%;margin-top:8px}
 .brand h1{margin:0;font-size:1.2rem;line-height:1.25}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.actions .main{flex:1;background:#fff;color:var(--gd)}
 .actions button:not(.main){background:transparent;color:#fff;border-color:#fff8}
@@ -58,6 +66,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--bar);backgrou
 #nav{position:fixed;inset:auto 0 0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 #nav>div{display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:auto}
 #nav button{position:relative;background:none;border:0;border-radius:0;padding:8px 2px;font-size:.75rem;line-height:1.35;color:var(--mute)}
+#nav .plus span{width:54px;height:54px;margin:-30px auto 0;border-radius:50%;background:#efbd55;color:#2b1d00;border:4px solid var(--card);font:700 2rem/44px sans-serif;box-shadow:0 3px 10px #0004}#nav .plus{color:var(--ink);font-weight:700}
+.seg button[aria-pressed=true],.sect button[aria-pressed=true]{background:#0f7a3a1f;color:var(--price);font-weight:800}.sect button[aria-pressed=true]{border-color:var(--price)}
 #nav span{display:block;font-size:1.35rem}#nav [aria-current]{color:var(--g);font-weight:800}
 #nav i{position:absolute;top:4px;inset-inline-start:52%;min-width:18px;padding:0 5px;border-radius:99px;background:#c62828;color:#fff;font:700 .7rem/18px sans-serif}
 @media(prefers-color-scheme:dark){#nav [aria-current]{color:#5fd08d}}
@@ -67,7 +77,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--bar);backgrou
 .gal b{position:absolute;bottom:10px;inset-inline-start:10px;background:#000a;color:#fff;border-radius:99px;padding:0 12px;font-size:.85rem}
 .gal button{position:absolute;top:calc(50% - 21px);width:42px;height:42px;padding:0;border-radius:50%;background:#000a;color:#fff;border:0;font-size:1.3rem}
 .spec{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.spec dt{color:var(--mute)}.spec dd{margin:0;font-weight:700}
-.cta{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:10;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 4px 16px #0003}
+.cta{position:sticky;bottom:calc(94px + env(safe-area-inset-bottom));z-index:10;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 4px 16px #0003}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0 0;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:16px}.seg button{border:0;padding:9px 4px}
 .want{display:block;width:100%;text-align:start;margin:10px 0;padding:12px;line-height:1.6;overflow-wrap:anywhere}.want>*{display:block}.want .tag{display:inline-block}.want .cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .was{display:inline-block;color:#c62828;font-size:.8em;font-weight:400;margin-inline-end:6px}@media(prefers-color-scheme:dark){.was{color:#ff8a80}}
@@ -89,6 +99,7 @@ const app=document.getElementById('app');
 let lang='ar';
 try{lang=localStorage.getItem('lang')==='en'?'en':'ar'}catch{}
 const EN={
+'بيع، وأجّر، ورحّل في السودان':'Buy, sell, rent and move in Sudan','نزّل إعلانك مجاناً، أو اكتب الدايرو وينبهك التطبيق لما يلقاه.':'Post your ad for free, or say what you need and the app alerts you when it is found.','أضف إعلانك مجاناً':'Post your ad free','اكتب من وين لي وين، والعربية الدايرها.':'Say where from, where to, and which vehicle you need.','طلبك يصل لأقرب السواقين طوالي.':'Your request goes straight to the nearest drivers.','أول سواق يقبل، يظهر ليك رقمه وتتفقوا على السعر.':'When a driver accepts, you get their number and agree on the price.','عندك بوكس، دفار، ولا لوري؟':'Do you have a pickup, truck or lorry?','سجّل عربيتك، وتصلك طلبات الترحيل القريبة منك. العمولة 2.5% من قيمة المشوار.':'Register your vehicle and get nearby transport requests. The commission is 2.5% of the trip price.','أهلاً بيك في سودان دار':'Welcome to Sudan Dar','كلو في مكان واحد':'Everything in one place','عندي حساب':'I have an account','أنشئ حسابي':'Create my account',
 '✏️ تعديل الإعلان':'✏️ Edit ad','تعديل الإعلان':'Edit ad','صور الإعلان':'Ad photos','أضف صور جديدة (أقصى عدد 6)':'Add new photos (6 at most)','حفظ التعديل':'Save changes','جاري الحفظ...':'Saving...','تغيير السعر أو ترتيب الصور بيظهر طوالي. أي تعديل تاني بيرجع الإعلان للمراجعة، وما بيظهر للناس لحدي ما الإدارة توافق.':'Price or photo order changes show right away. Any other change sends the ad back for review, and it is hidden until the admin approves.','خليها الأولى':'Make first','الصورة الأولى':'First photo','صورة جديدة':'New photo','ما في صور.':'No photos.','أضف صورة واحدة على الأقل':'Add at least one photo','تم الحفظ، والتعديل ظهر للناس':'Saved, and the change is live','تم الحفظ. الإعلان بيظهر تاني بعد موافقة الإدارة':'Saved. The ad shows again after admin approval','✏️ معدّل':'✏️ Edited','السعر الأول':'Original price','الإعلان اتباع أو اتأجر، ما بيتعدل':'This ad is sold or rented and cannot be edited','تعديلات كثيرة اليوم، حاول بكرة':'Too many edits today, try tomorrow','في خانة ناقصة':'A field is missing','الصور لازم تكون من 1 إلى 6':'Photos must be 1 to 6',
 'أضف إيميلك':'Add your email','⚠️ حسابك برقم الجوال، ولو نسيت كلمة السر ما بنقدر نرجّعها ليك. أضف إيميلك وتقدر ترجّعها بنفسك.':'⚠️ Your account uses a mobile number, so we cannot recover a forgotten password. Add your email and you can reset it yourself.','أرسل رمز التأكيد':'Send confirmation code','أرسلنا رمز على':'We sent a code to','شوف Spam كمان.':'Check Spam too.','تم إضافة الإيميل. تقدر تدخل بيه أو برقم الجوال، بنفس كلمة السر.':'Email added. You can log in with it or your mobile number, using the same password.','الإيميل ده مسجل في حساب تاني':'This email belongs to another account',
 '⚠️':'⚠️','ننصحك تسجّل بالإيميل':'We advise you to sign up with email','حساب رقم الجوال ما بنقدر نرجّع ليهو كلمة السر لو نسيتها. بالإيميل بترجّعها بنفسك في أي وقت.':'We cannot recover a forgotten password for mobile number accounts. With email you can reset it yourself any time.','⚠️ لو نسيت كلمة السر، ما هنقدر نرجّعها ليك لأنك مسجل برقم الجوال. ننصحك تسجّل بالإيميل. داير تكمل برقم الجوال؟':'⚠️ If you forget your password we cannot recover it, because you are signing up with a mobile number. We advise you to use email. Continue with the mobile number?',
@@ -99,7 +110,7 @@ const EN={
 'إشعارات التلفون':'Phone notifications','عشان تصلك الإشعارات في الآيفون: افتح الموقع في Safari، واضغط مشاركة، ثم "إضافة إلى الشاشة الرئيسية". بعدها افتح التطبيق من الأيقونة وارجع للصفحة دي.':'To get notifications on iPhone: open the site in Safari, tap Share, then "Add to Home Screen". Then open the app from its icon and come back to this page.','المتصفح ده ما بيدعم إشعارات التلفون. جرّب Chrome.':'This browser does not support phone notifications. Try Chrome.','الإشعارات مقفولة من إعدادات تلفونك. اسمح بيها لسودان دار من الإعدادات، وارجع هنا.':'Notifications are blocked in your phone settings. Allow them for Sudan Dar, then come back here.','✓ الإشعارات شغالة على هذا الجوال':'✓ Notifications are on for this phone','إيقاف الإشعارات':'Turn off notifications','🔔 فعّل إشعارات التلفون':'🔔 Turn on phone notifications','يصلك تنبيه بطلبات الترحيل والأسئلة والردود، حتى لو التطبيق مقفول.':'Get alerts for transport requests, questions and replies, even when the app is closed.','الإشعارات لسه ما اتجهزت من الإدارة':'Notifications have not been set up by the admin yet','جهّز إشعارات التلفون':'Set up phone notifications','مرة واحدة بس، وبعدها كل زول يفعّلها من تلفونه.':'Only once. After that everyone can turn them on from their phone.','الإشعارات جاهزة. فعّلها هسي في تلفونك.':'Notifications are ready. Turn them on for your phone now.',
 '📤 مشاركة في واتساب':'📤 Share on WhatsApp','🔗 نسخ الرابط':'🔗 Copy link','تم نسخ الرابط':'Link copied','انسخ الرابط:':'Copy the link:','شوف الصور والتفاصيل في سودان دار:':'See photos and details on Sudan Dar:',
 'تغيير الصورة':'Change photo','جاري رفع الصورة...':'Uploading photo...','ملفي الشخصي':'My profile','صورتي':'My photo','إضافة صورة':'Add photo','حذف الصورة':'Remove photo','الاسم':'Name','حفظ الاسم':'Save name','تغيير كلمة السر':'Change password','كلمة السر الحالية':'Current password','كرر كلمة السر الجديدة':'Repeat new password','تحذف صورتك؟':'Remove your photo?','كلمتا السر الجديدتين ما متطابقتين':'The new passwords do not match','كلمة السر الحالية غير صحيحة':'Current password is wrong','كلمة السر الجديدة لازم تختلف عن القديمة':'The new password must be different from the old one',
-'الإيميل أو رقم الجوال':'Email or mobile number','الحساب ده مسجل من قبل، اضغط دخول':'This account is already registered, press Log in','الإيميل أو الرقم أو كلمة السر غير صحيحة':'Wrong email, number or password','التسجيل برقم الجوال ما مفعّل لسه':'Mobile sign up is not enabled yet','الدخول برقم الجوال ما مفعّل لسه':'Mobile login is not enabled yet','حساب رقم الجوال ما فيه استرجاع تلقائي. تواصل معانا: sudango00249@gmail.com':'Mobile accounts have no automatic recovery. Contact us: sudango00249@gmail.com','اكتب إيميلك في الخانة أولاً':'Type your email in the field first','اكتب رقم صحيح، مثلاً 09xxxxxxxx أو بمفتاح الدولة +':'Enter a valid number, e.g. 09xxxxxxxx or with country code +','التسجيل برقم الجوال ما اكتمل، تواصل مع الإدارة':'Mobile sign up did not complete, contact the admin',
+'الإيميل أو رقم الجوال':'Email or mobile number','الحساب ده مسجل من قبل، اختار "عندي حساب"':'This account is already registered, choose "I have an account"','الإيميل أو الرقم أو كلمة السر غير صحيحة':'Wrong email, number or password','التسجيل برقم الجوال ما مفعّل لسه':'Mobile sign up is not enabled yet','الدخول برقم الجوال ما مفعّل لسه':'Mobile login is not enabled yet','حساب رقم الجوال ما فيه استرجاع تلقائي. تواصل معانا: sudango00249@gmail.com':'Mobile accounts have no automatic recovery. Contact us: sudango00249@gmail.com','اكتب إيميلك في الخانة أولاً':'Type your email in the field first','اكتب رقم صحيح، مثلاً 09xxxxxxxx أو بمفتاح الدولة +':'Enter a valid number, e.g. 09xxxxxxxx or with country code +','التسجيل برقم الجوال ما اكتمل، تواصل مع الإدارة':'Mobile sign up did not complete, contact the admin',
 'الإعلانات التجارية':'Commercial ads','اسم المعلن أو المحل':'Advertiser or shop name','رقم واتساب (مع مفتاح الدولة) أو رابط يبدأ بـ https':'WhatsApp number (with country code) or a link starting with https','المدة بالأيام':'Duration in days','صورة الإعلان (بالعرض)':'Banner image (landscape)','أضف البانر':'Add banner','منتهي':'Expired','شغال':'Running','موقوف':'Paused','تشغيل':'Start','تحذف البانر؟':'Delete the banner?','اكتب رقم واتساب صحيح أو رابط يبدأ بـ https':'Enter a valid WhatsApp number or an https link','إعلان':'Ad',
 'أوقف الطلبات':'Pause requests','بتستقبل طلبات':'Receiving requests','تعديل بيانات عربيتي':'Edit my vehicle','✓ عربيتك مقبولة':'✓ Your vehicle is approved','نوع العربية':'Vehicle type',
 'ترحيل':'Transport','🚚 ترحيل':'🚚 Transport','طلب ترحيل جديد قريب منك':'New transport request near you','سواق قبل طلبك، رقمه':'A driver accepted your request, number','عربية ترحيل منتظرة موافقتك':'A transport vehicle is waiting for approval','فتح الترحيل':'Open transport','لوري':'Lorry','قلاب':'Tipper truck','تريلا':'Trailer truck','شاحنة مبردة':'Refrigerated truck','صهريج موية':'Water tanker','أمجاد / ميكروباص':'Van / minibus','ركشة وترحيل خفيف':'Rickshaw / light transport','أي عربية':'Any vehicle','اطلب عربية لترحيل عفشك أو بضاعتك، أو سجّل عربيتك واستقبل طلبات.':'Request a vehicle to move your furniture or goods, or register your vehicle and receive requests.','منتظر':'Waiting','مقبول':'Accepted','تم':'Done','ملغي':'Cancelled','الحالة:':'Status:','أرسل لسواقين تانيين':'Send to more drivers','رقم السواق:':'Driver number:','رقم العميل:':'Customer number:','إلغاء الطلب':'Cancel request','أقبل الطلب':'Accept request','قيمة المشوار بالجنيه (بعد ما تخلص)':'Trip price in SDG (after you finish)','تم المشوار':'Trip done','ما قدرت أرحل':'I cannot do it','العمولة:':'Commission:','اطلب ترحيل':'Request transport','سجّل عربيتك':'Register your vehicle','طلباتي':'My requests','طلبات وصلتني':'Requests sent to me','منتظرة موافقة الإدارة':'Waiting for admin approval','موقّف استقبال الطلبات':'Requests are paused','موقعك ما محدد':'Your location is not set','استقبل الطلبات':'Receive requests','حدّث موقعي':'Update my location','ما في طلبات حالياً.':'No requests right now.','تحديث الصفحة':'Refresh','ولاية التحميل':'Pickup state','مكان التحميل (المدينة والحي)':'Pickup city and neighborhood','أنا هسي في مكان التحميل، استخدم موقعي':'I am at the pickup place now, use my location','ولاية التوصيل':'Delivery state','مكان التوصيل (المدينة والحي)':'Delivery city and neighborhood','الداير ترحله':'What are you moving?','رقم تلفونك':'Your phone number','رقمك بيظهر للسواق البيقبل الطلب بس.':'Your number is shown only to the driver who accepts.','أرسل الطلب':'Send request','طلبك اتحفظ، لكن ما لقينا عربية مناسبة في المنطقة حالياً':'Request saved, but no suitable vehicle was found in the area right now','مكانك (المدينة والحي)':'Your city and neighborhood','رقم التلفون':'Phone number','برحّل بين الولايات':'I travel between states','أقسم بالله العظيم أن أدفع 2.5% من قيمة كل مشوار عمولةً لتطبيق سودان دار.':'I swear by Almighty God to pay Sudan Dar a commission of 2.5% of the value of every trip.','لما يطلب منك المتصفح إذن الموقع، وافق عشان تصلك الطلبات القريبة منك.':'When the browser asks for your location, allow it so nearby requests reach you.','ما قدرنا نحدد موقعك، اسمح للمتصفح باستخدام الموقع':'Could not get your location, allow location access','تم تحديث موقعك':'Location updated','تلغي الطلب؟':'Cancel the request?','ترجّع الطلب لسواق تاني؟':'Return the request to another driver?','تقبل الطلب؟ عليك عمولة 2.5% من قيمة المشوار.':'Accept the request? You owe a 2.5% commission on the trip price.','ما في سواقين تانيين حالياً':'No more drivers right now','عربيات منتظرة الموافقة':'Vehicles waiting for approval','ما في عربيات منتظرة.':'No vehicles waiting.','العربيات المقبولة':'Approved vehicles','إيقاف':'Suspend','عمولة الترحيل':'Transport commission','ما في مشاوير مكتملة.':'No completed trips.','الطلب ما متاح، ممكن سبقك سواق تاني':'Not available, another driver may have taken it','اكتب قيمة المشوار':'Enter the trip price','اكتب رقم صحيح':'Enter a valid number','عندك 3 طلبات منتظرة، ألغي واحد أول':'You have 3 waiting requests, cancel one first','طلبات كثيرة، حاول بكرة':'Too many requests, try tomorrow',
@@ -255,7 +266,7 @@ async function upPhoto(file){
 const back='<button onclick="home()">رجوع</button>';
 
 // مكان الساعة والبطارية: لو الآيفون ما أدانا حجمه والصفحة مالية الشاشة كلها، بنستخدم حجم تقريبي
-const VERSION=53;
+const VERSION=54;
 let barInfo='';
 function fitBar(){
   const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)';
@@ -267,13 +278,13 @@ function fitBar(){
 }
 addEventListener('resize',fitBar);
 // الشريط التحت
-const TABS=[['home','🏠','الرئيسية'],['transport','🚚','ترحيل'],['add','➕','أضف إعلان'],['notes','🔔','الإشعارات'],['me','👤','حسابي']];
+const TABS=[['home','🏠','الرئيسية'],['transport','🚚','ترحيل'],['add','+','أضف إعلان'],['notes','🔔','الإشعارات'],['me','👤','حسابي']];
 let tab='home',unread=0,admin=false,filterOpen=false,listY=0;
 // رقم بيزيد مع كل ضغطة، عشان صفحة اتأخرت في التحميل ما تغطي على الصفحة الجديدة
 let turn=0;
 function drawNav(t=tab){
   tab=t;
-  document.getElementById('nav').innerHTML='<div>'+TABS.map(([k,icon,name])=>`<button ${k===tab?'aria-current="page"':''} onclick="go('${k}')"><span>${icon}</span>${name}${k==='notes'&&unread?`<i>${unread>99?'99+':unread}</i>`:''}</button>`).join('')+'</div>';
+  document.getElementById('nav').innerHTML='<div>'+TABS.map(([k,icon,name])=>`<button ${k==='add'?'class="plus"':''} ${k===tab?'aria-current="page"':''} onclick="go('${k}')"><span>${icon}</span>${name}${k==='notes'&&unread?`<i>${unread>99?'99+':unread}</i>`:''}</button>`).join('')+'</div>';
 }
 function go(t){
   turn++;listY=0;drawNav(t);scrollTo(0,0);
@@ -315,10 +326,13 @@ async function home(){
   old&&document.getElementById('filterBtn')?showList(true):drawHome();
 }
 const seg=w=>`<div class="seg"><button aria-pressed="${!w}" onclick="go('home')">🏷️ معروض</button><button aria-pressed="${w}" onclick="wanted()">🙋 مطلوب</button></div>`;
-const topBar=()=>`<header class="top"><div class="brand"><img src="icon-192.png" alt=""><div><h1><span translate="no">سودان دار</span><br><span dir="ltr" style="font-size:.85rem;font-weight:400">Sudan Dar</span></h1></div><button class="lang" translate="no" aria-label="${lang==='en'?'العربية':'English'}" onclick="toggleLang()">${lang==='en'?'ع':'EN'}</button>${user?`<button class="me" aria-label="ملفي الشخصي" onclick="go('me')">${face()}</button>`:`<button style="flex:none" onclick="go('me')">دخول</button>`}</div></header>`;
+// شعار مبسّط للحجم الصغير: خريطة السودان وفيها بيت واحد
+const LOGO='<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="25" fill="#fff"/><g transform="translate(6 6) scale(.88)"><path fill="#0f7a3a" d="M80 8 72 15 21 15 21 26 15 26 15 51 10 51 6 59 7 60 5 62 6 65 4 69 6 69 10 79 13 83 12 89 14 92 18 90 22 82 25 82 31 87 37 86 38 87 43 87 49 82 54 86 57 85 62 78 61 73 64 72 65 71 67 71 67 80 70 82 71 87 73 81 75 79 78 72 82 69 84 64 84 56 87 44 89 42 93 41 96 38 91 34 88 21 89 20 87 15 82 11Z"/><path fill="#fff" d="M49 25 24 46 28 51 32 48V69H66V48L70 51 74 46Z"/><rect x="43" y="53" width="12" height="16" rx="1" fill="#efbd55"/></g></svg>';
+const topBar=()=>`<header class="top"><div class="brand">${LOGO}<div><h1><span translate="no">سودان دار</span><br><span dir="ltr" style="font-size:.85rem;font-weight:400">Sudan Dar</span></h1></div><button class="lang" translate="no" aria-label="${lang==='en'?'العربية':'English'}" onclick="toggleLang()">${lang==='en'?'ع':'EN'}</button>${user?`<button class="me" aria-label="ملفي الشخصي" onclick="go('me')">${face()}</button>`:`<button style="flex:none" onclick="go('me')">دخول</button>`}</div></header>`;
 function drawHome(){
   drawNav('home');
-  app.innerHTML=topBar()+seg(false)+
+  // ترحيب للزائر الجديد، بيختفي لما يسجل دخوله
+  app.innerHTML=topBar()+(user?'':`<div class="hero"><h2>بيع، وأجّر، ورحّل في السودان</h2><p>نزّل إعلانك مجاناً، أو اكتب الدايرو وينبهك التطبيق لما يلقاه.</p><div><button class="gold" onclick="go('add')">أضف إعلانك مجاناً</button><button onclick="wanted()">🙋 اكتب طلبك</button></div></div>`)+seg(false)+
   `<div class="sect">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${filters.cat===v}" onclick="setMain('${v}')"><span>${ICONS[v]}</span>${v||'الكل'}</button>`).join('')}<button onclick="go('transport')"><span>🚚</span>ترحيل</button></div>
   ${filters.cat==='العقارات'?`<div class="cats">${[['','كل العقارات'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع'],['محل','محلات']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>`:''}
   ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية'],['تجارية','تجارية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
@@ -429,7 +443,7 @@ async function wanted(mine=false){
 function drawWants(){
   const list=wants.filter(w=>wantMine?w.owner===user?.id:w.approved&&!wantState(w)&&(!wantCat||catOf(w.type)===wantCat));
   app.innerHTML=(wantMine?`<button onclick="go('me')">رجوع</button><h2>طلباتي (مطلوب)</h2>`:topBar()+seg(true)+`<div class="cats">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${wantCat===v}" onclick="wantCat='${v}';drawWants()">${v||'الكل'}</button>`).join('')}</div>`)+
-  `<p style="text-align:center"><button class="main" onclick="${user?'wantForm()':'login()'}">🙋 اكتب طلبك</button><br><small>اكتب الدايرو، وينبهك التطبيق لما ينزل إعلان مناسب. مجاني.</small></p>`+
+  `<p style="text-align:center"><button class="gold" onclick="${user?'wantForm()':'login()'}">🙋 اكتب طلبك</button><br><small>اكتب الدايرو، وينبهك التطبيق لما ينزل إعلان مناسب. مجاني.</small></p>`+
   (list.map(wantCard).join('')||'<p style="text-align:center">لسه ما في طلبات هنا.</p>');
 }
 async function openWant(id){if(!wants.some(w=>w.id===id))await loadWants();showWant(id)}
@@ -441,7 +455,7 @@ function showWant(id){
   <p translate="no" style="white-space:pre-line">${esc(w.body)}</p>${w.budget?`<p class="price">الميزانية: ${money(w.budget)}</p>`:''}<small>${ago(w.created_at)}</small></div>
   <dl class="spec">${w.kind?`<dt>النوع</dt><dd>${esc(w.kind)}</dd>`:''}<dt>الولاية</dt><dd>${esc(w.state)}</dd>${w.city?`<dt>المكان</dt><dd translate="no">${esc(w.city)}</dd>`:''}</dl>`+
   (own?`<div class="contact">${w.closed?'':`<button class="main" onclick="closeWant(${id})">✓ لقيت الدايرو</button>`}<button class="danger" onclick="deleteWant(${id})">حذف الطلب</button></div>`:
-    `<div class="contact">${user?`<a class="btn main" href="tel:${esc(w.phone)}">📞 اتصال</a><a class="btn" target="_blank" rel="noopener" href="${wa(w.phone)}">واتساب</a>`:'<button class="main" onclick="login()">سجّل دخول عشان تتواصل</button>'}</div>
+    `<div class="contact">${user?`<a class="btn gold" href="tel:${esc(w.phone)}">📞 اتصال</a><a class="btn main"target="_blank" rel="noopener" href="${wa(w.phone)}">واتساب</a>`:'<button class="main" onclick="login()">سجّل دخول عشان تتواصل</button>'}</div>
     <p>عندك الدايرو؟ <button onclick="${user?'newAd()':'login()'}">نزّل إعلانك</button><br><small>لو تم البيع أو الإيجار عن طريق التطبيق، على صاحب الحاجة عمولة 2.5%.</small></p>${admin?`<p><button class="danger" onclick="reviewWant(${id},false)">إخفاء الطلب (الإدارة)</button></p>`:''}`)+
   `<h2>إعلانات تناسب الطلب</h2>`+(fit.length?`<div id="list">${starFirst(fit).slice(0,20).map(card).join('')}</div>`:'<p>ما في إعلان مناسب هسي.</p>');
   scrollTo(0,0);
@@ -697,15 +711,16 @@ async function bannedSection(){
 }
 
 function login(){
-  app.innerHTML=`${back}<h2>الدخول</h2><form onsubmit="auth(event)">
+  app.innerHTML=`${back}<div class="welcome"><img src="icon-192.png" alt=""><h2>أهلاً بيك في سودان دار</h2><p>كلو في مكان واحد</p></div>
+  <div class="seg" id="logTabs" style="margin-bottom:12px"><button aria-pressed="true" onclick="logTab(false)">عندي حساب</button><button aria-pressed="false" onclick="logTab(true)">حساب جديد</button></div><form onsubmit="auth(event)">
   <label>الإيميل أو رقم الجوال<input name="id" dir="ltr" autocapitalize="none" autocomplete="username" placeholder="09xxxxxxxx" oninput="phoneNote(this.value)" required></label>
   <p id="phoneNote" hidden style="border:1px solid #efbd55;background:#efbd5522;border-radius:12px;padding:10px">⚠️ <b>ننصحك تسجّل بالإيميل</b><br><small>حساب رقم الجوال ما بنقدر نرجّع ليهو كلمة السر لو نسيتها. بالإيميل بترجّعها بنفسك في أي وقت.</small></p>
   <label>كلمة السر<input name="password" type="password" minlength="6" dir="ltr" autocapitalize="none" required></label>
   <label><input type="checkbox" style="display:inline;width:auto" onchange="this.form.password.type=this.checked?'text':'password'"> إظهار كلمة السر</label>
-  <button class="main" value="in">دخول</button> <button value="up">حساب جديد</button> <button type="button" onclick="forgot(this.form.id.value)">نسيت كلمة السر؟</button><p><small>بالتسجيل أنت توافق على <a href="privacy.html">الشروط وسياسة الخصوصية</a></small></p></form>`;
+  <button class="main wide" id="logBtn" value="in">دخول</button><button type="button" class="wide" id="forgotBtn" onclick="forgot(this.form.elements.id.value)">نسيت كلمة السر؟</button><p><small>بالتسجيل أنت توافق على <a href="privacy.html">الشروط وسياسة الخصوصية</a></small></p></form>`;
 }
 function arabic(m){
-  const known=[['been registered','الإيميل ده مسجل في حساب تاني'],['Invalid login','الإيميل أو الرقم أو كلمة السر غير صحيحة'],['phone signups are disabled','التسجيل برقم الجوال ما مفعّل لسه'],['phone logins are disabled','الدخول برقم الجوال ما مفعّل لسه'],['already registered','الحساب ده مسجل من قبل، اضغط دخول'],['different from the old','كلمة السر الجديدة لازم تختلف عن القديمة'],['at least 6','كلمة السر لازم تكون 6 خانات على الأقل'],['valid email','اكتب إيميل صحيح'],['invalid format','اكتب إيميل صحيح'],['expired','الرمز غلط أو انتهت صلاحيته'],['sending','تعذر إرسال الرسالة، جرّب بعد شوية'],['security purposes','انتظر دقيقة قبل ما تطلب رمز تاني'],['different from the old','اختار كلمة سر غير القديمة'],['rate limit','محاولات كتيرة، انتظر شوية وجرّب تاني'],['fetch','تأكد من اتصال الإنترنت']];
+  const known=[['been registered','الإيميل ده مسجل في حساب تاني'],['Invalid login','الإيميل أو الرقم أو كلمة السر غير صحيحة'],['phone signups are disabled','التسجيل برقم الجوال ما مفعّل لسه'],['phone logins are disabled','الدخول برقم الجوال ما مفعّل لسه'],['already registered','الحساب ده مسجل من قبل، اختار "عندي حساب"'],['different from the old','كلمة السر الجديدة لازم تختلف عن القديمة'],['at least 6','كلمة السر لازم تكون 6 خانات على الأقل'],['valid email','اكتب إيميل صحيح'],['invalid format','اكتب إيميل صحيح'],['expired','الرمز غلط أو انتهت صلاحيته'],['sending','تعذر إرسال الرسالة، جرّب بعد شوية'],['security purposes','انتظر دقيقة قبل ما تطلب رمز تاني'],['different from the old','اختار كلمة سر غير القديمة'],['rate limit','محاولات كتيرة، انتظر شوية وجرّب تاني'],['fetch','تأكد من اتصال الإنترنت']];
   const hit=known.find(([k])=>m.toLowerCase().includes(k.toLowerCase()));
   return hit?hit[1]:'حصل خطأ، جرّب تاني ('+m+')';
 }
@@ -752,7 +767,15 @@ async function forgot(email){
   verified=false;codeForm(email,'recovery');
 }
 // تنبيه المسجل برقم الجوال: ما في استرجاع لكلمة السر
-function phoneNote(v){document.getElementById('phoneNote').hidden=!/^\s*[+\d٠-٩]{2}/.test(v)||v.includes('@')}
+function phoneNote(v){document.getElementById('phoneNote').hidden=document.getElementById('logBtn').value!=='up'||!/^\s*[+\d٠-٩]{2}/.test(v)||v.includes('@')}
+// التبديل بين "عندي حساب" و"حساب جديد" بدون مسح المكتوب
+function logTab(up){
+  const btn=document.getElementById('logBtn');
+  [...document.getElementById('logTabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(up)));
+  btn.value=up?'up':'in';btn.textContent=up?'أنشئ حسابي':'دخول';btn.className=(up?'gold':'main')+' wide';
+  document.getElementById('forgotBtn').hidden=up;
+  phoneNote(btn.form.elements.id.value);
+}
 async function auth(e){
   e.preventDefault();
   const f=Object.fromEntries(new FormData(e.target)), id=f.id.trim();
@@ -1186,7 +1209,7 @@ function show(id){
   <p><small>${isRealty(a.type)?'لا تدفع قبل التحقق من شهادة البحث في مكتب تسجيلات الأراضي.':a.type==='سيارة'?'لا تدفع قبل معاينة السيارة والتحقق من أوراقها عند الجهة المختصة.':'لا تدفع مقدماً قبل ما تعاين وتتأكد.'}</small></p>`+
   (user?.id===a.owner?'':`<button class="danger" onclick="reportForm(${id})">إبلاغ عن الإعلان</button> <button onclick="blockUser('${esc(a.owner)}')">حظر المعلن</button>`)+
   (user&&user.id===a.owner?(a.type==='خدمة'?['متاح','محجوز']:['متاح','محجوز',done]).map(s=>`<button aria-pressed="${a.status===s}" onclick="setStatus(${id},'${s}')">${s}</button> `).join('')+(isRealty(a.type)?`<label>رفع شهادة البحث (تشوفها الإدارة فقط)<input type="file" accept="image/jpeg,image/png,application/pdf" onchange="sendDeed(${id},this)"></label>`:'')+`<div class="contact"><button onclick="manage(${id},'${a.archived?'restore':'archive'}')">${a.archived?'إرجاع من الأرشيف':'أرشفة'}</button><button class="danger" onclick="manage(${id},'delete')">حذف</button></div>`:'');
-  app.insertAdjacentHTML('beforeend',`<section id="comments" data-id="${id}"></section>`+(user?.id===a.owner?'':`<div class="contact cta"><a class="btn main" href="tel:${esc(a.phone)}">📞 اتصال</a><a class="btn" target="_blank" rel="noopener" href="${wa(a.phone)}">واتساب</a></div>`));
+  app.insertAdjacentHTML('beforeend',`<section id="comments" data-id="${id}"></section>`+(user?.id===a.owner?'':`<div class="contact cta"><a class="btn gold" href="tel:${esc(a.phone)}">📞 اتصال</a><a class="btn main"target="_blank" rel="noopener" href="${wa(a.phone)}">واتساب</a></div>`));
   scrollTo(0,0);
   loadComments(id);
 }
@@ -1209,7 +1232,10 @@ const route=j=>`<b>من: ${esc(j.from_state)}، <span translate="no">${esc(j.fro
 let feed={driver:null,requests:[],offers:[]};
 async function transport(){
   const head=`${back}<h2>🚚 ترحيل</h2>`;
-  if(!user){app.innerHTML=head+'<p>اطلب عربية لترحيل عفشك أو بضاعتك، أو سجّل عربيتك واستقبل طلبات.</p><p><button class="main" onclick="login()">دخول</button></p>';return}
+  const steps=`<ol class="steps"><li><b>1</b><span>اكتب من وين لي وين، والعربية الدايرها.</span></li><li><b>2</b><span>طلبك يصل لأقرب السواقين طوالي.</span></li><li><b>3</b><span>أول سواق يقبل، يظهر ليك رقمه وتتفقوا على السعر.</span></li></ol>`;
+  const ask=(a,b,edit)=>`<div class="contact"><button class="gold" style="flex:1" onclick="${a}">اطلب ترحيل</button><button style="flex:1" onclick="${b}">${edit?'تعديل بيانات عربيتي':'سجّل عربيتك'}</button></div>`;
+  const driverNote='<p>🚛 <b>عندك بوكس، دفار، ولا لوري؟</b><br><small>سجّل عربيتك، وتصلك طلبات الترحيل القريبة منك. العمولة 2.5% من قيمة المشوار.</small></p>';
+  if(!user){app.innerHTML=head+steps+ask('login()','login()')+driverNote;return}
   const t=turn,{data,error}=await sb.rpc('transport_feed'); if(t!==turn)return; if(error)return alert(error.message);
   feed=data;
   const d=data.driver;
@@ -1223,13 +1249,13 @@ async function transport(){
     (j.phone?'<br>رقم العميل:'+call(j.phone):'')+
     (j.status==='مقبول'?`<form onsubmit="finishJob(event,${j.id})"><label>قيمة المشوار بالجنيه (بعد ما تخلص)<input name="price" type="number" min="1" inputmode="numeric" required></label><button class="main">تم المشوار</button> <button type="button" onclick="jobAction(${j.id},'release')">ما قدرت أرحل</button></form>`:'')+
     (j.status==='تم'?`<br>قيمة المشوار: ${money(j.price)}<br>العمولة: <span class="price">${money(fee(j.price,TPCT))}</span> ${j.paid?'تم التحصيل':`<button onclick="payPage(${Number(j.price)},TPCT)">دفع العمولة</button>`}`:''))).join('');
-  app.innerHTML=head+`<div class="contact"><button class="main" onclick="jobForm()">اطلب ترحيل</button><button onclick="driverForm()">${d?'تعديل بيانات عربيتي':'سجّل عربيتك'}</button></div>`+
+  app.innerHTML=head+(mine||d?'':steps)+ask('jobForm()','driverForm()',d)+(d?'':driverNote)+
   (mine?'<h2>طلباتي</h2>'+mine:'')+
   (d?'<h2>طلبات وصلتني</h2>'+
     `<p>${esc(d.vehicle)}، ${esc(d.state)}<br>${d.approved?'✓ عربيتك مقبولة':d.rejected?'الإدارة رفضت التسجيل':'منتظرة موافقة الإدارة'}<br>${d.active?'بتستقبل طلبات':'موقّف استقبال الطلبات'}${d.lat==null?'<br>موقعك ما محدد':''}</p>
     <div class="contact"><button onclick="driverSet(${!d.active})">${d.active?'أوقف الطلبات':'استقبل الطلبات'}</button><button onclick="updatePos()">حدّث موقعي</button></div>`+
     (offers||'<p>ما في طلبات حالياً.</p>'):'')+
-  '<div id="pushBox"></div><p><button onclick="transport()">تحديث الصفحة</button></p>';
+  '<div id="pushBox"></div>'+(mine||d?'<p><button onclick="transport()">تحديث الصفحة</button></p>':'');
   pushBox();
 }
 const stateSelect=(name,v)=>`<select name="${name}" required><option value="">اختر الولاية</option>${pick(STATES,v)}</select>`;
