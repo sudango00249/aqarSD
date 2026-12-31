@@ -17,8 +17,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0f7a3a">
 <style>
-:root{color-scheme:light dark;--g:#0f7a3a;--gd:#0a5a2a;--gold:#a86f00;--bg:#f3f6f4;--card:#fff;--ink:#17241c;--mute:#66756c;--line:#dce5df}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1712;--card:#19241d;--ink:#e8f1eb;--mute:#9fb0a5;--line:#2c3b31;--gold:#efbd55}}
+:root{color-scheme:light dark;--price:#0f7a3a;--g:#0f7a3a;--gd:#0a5a2a;--gold:#a86f00;--bg:#f3f6f4;--card:#fff;--ink:#17241c;--mute:#66756c;--line:#dce5df}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1712;--card:#19241d;--ink:#e8f1eb;--mute:#9fb0a5;--line:#2c3b31;--gold:#efbd55;--price:#5fd08d}}
 *{box-sizing:border-box}
 body{max-width:760px;margin:auto;padding:14px;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,Tahoma,sans-serif}
 h2{margin:14px 0 8px;font-size:1.3rem}
@@ -38,7 +38,7 @@ button,.btn{cursor:pointer}.main,[aria-pressed=true]{background:var(--g);border-
 .info b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.4;margin-top:4px}.info small{font-size:.78rem;line-height:1.5}.info .tag{font-size:.75rem}
 .head{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}.head h2{margin:0}.head p{margin:4px 0}
 .tag{display:inline-block;background:#0f7a3a22;border-radius:99px;padding:0 10px;font-size:.85rem}
-.price{color:var(--gold);font-weight:800;font-size:1.25rem}.info .price{font-size:1.05rem}small{color:var(--mute)}.top small{color:#fff}
+.price{color:var(--price);font-weight:800;font-size:1.25rem}.info .price{font-size:1.05rem}small{color:var(--mute)}.top small{color:#fff}
 img{max-width:100%;border-radius:14px;margin:4px 0}
 form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
 [hidden]{display:none!important}label{display:block;margin:10px 0}label input,label select,label textarea{display:block;width:100%}
@@ -255,7 +255,7 @@ async function upPhoto(file){
 const back='<button onclick="home()">رجوع</button>';
 
 // مكان الساعة والبطارية: لو الآيفون ما أدانا حجمه والصفحة مالية الشاشة كلها، بنستخدم حجم تقريبي
-const VERSION=52;
+const VERSION=53;
 let barInfo='';
 function fitBar(){
   const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)';
