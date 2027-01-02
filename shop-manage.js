@@ -21,7 +21,7 @@ const mkRange=k=>{const d=mkDay(),[y,m]=d.split('-').map(Number),iso=(a,b,c)=>ne
   return {today:[d,d],week:[mkDay(6),d],month:[d.slice(0,8)+'01',d],last:[iso(y,m-2,1),iso(y,m-1,0)],year:[y+'-01-01',d]}[k]};
 let mkPer='month',mkDates=null,mkAcc=null,mkSale={},mkInv={q:'',cat:'',f:''};
 // لما يطلع من حسابه، ما يفضل شي من حسابات المحل في الذاكرة
-{const old=window.logout;window.logout=()=>{mkAcc=null;mkAt=0;mkSale={};mkTab='home';mkInv={q:'',cat:'',f:''};return old()}}
+{const old=window.logout;window.logout=()=>{pushOk='';mkAcc=null;mkAt=0;mkSale={};mkTab='home';mkInv={q:'',cat:'',f:''};return old()}}
 const mkNum=n=>Number(n).toLocaleString('en');
 const mkNet=a=>a.online.total+a.store.total-a.online.cost-a.store.cost-a.online.fee-a.spent-a.loss;
 const mkStat=(l,v,cls='')=>`<div class="stat"><small>${l}</small><b class="${cls}" translate="no">${v}</b></div>`;
@@ -69,6 +69,39 @@ document.body.insertAdjacentHTML('beforeend','<div id="busy" role="progressbar" 
     b.then=function(ok,no){n++;draw();const end=()=>{n--;draw()};return then.call(this,v=>{end();return ok?ok(v):v},e=>{end();if(no)return no(e);throw e})};return b};
   const rpc=sb.rpc.bind(sb);sb.rpc=(...a)=>watch(rpc(...a));
   if(sb.from){const from=sb.from.bind(sb);sb.from=(...a)=>{const q=from(...a);for(const m of ['select','insert','update','delete']){const f=q[m];if(f)q[m]=(...x)=>watch(f.apply(q,x))}return q}}
+}
+// ===== الإشعارات: تفعّلها مرة واحدة، وبعدها بتشتغل براها مع كل دخول =====
+var pushOk='';
+{
+  let busy=false;
+  const off=v=>{try{if(v===undefined)return localStorage.getItem('push_off')==='1';v?localStorage.setItem('push_off','1'):localStorage.removeItem('push_off')}catch{return false}};
+  const saved=v=>{try{if(v===undefined)return Number(localStorage.getItem('push_at'))||0;localStorage.setItem('push_at',v)}catch{return 0}};
+  // لو الزول وافق قبل كدا وما وقّفها بنفسه، بنرجّعها بدون ما يضغط حاجة
+  window.autoPush=async()=>{
+    const me=user?.id;
+    if(!me||busy||pushOk===me||off()||!canPush()||(isIOS&&!installed())||Notification.permission!=='granted')return;
+    busy=true;
+    try{
+      const reg=await navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready);
+      let sub=await reg.pushManager.getSubscription();
+      if(sub&&pushOwner()===me&&Date.now()-saved()<864e5){pushOk=me;return}
+      if(!sub){
+        const {data:key,error}=await sb.rpc('push_key');if(error||!key)return;
+        sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))});
+      }
+      // لو طلع من حسابه وإحنا شغالين، ما نسجّل الجهاز
+      if(user?.id!==me)return;
+      const j=sub.toJSON(),{error}=await sb.rpc('save_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh.replace(/=+$/,''),p_auth:j.keys.auth.replace(/=+$/,'')});
+      if(error)return;
+      pushOwner(me);saved(Date.now());pushOk=me;pushBox();
+    }catch(e){console.log('push',e.message)}finally{busy=false}
+  };
+  window.pushOff=async()=>{off(true);pushOk='';await stopPush();pushBox()};
+  const start=window.startPush;window.startPush=btn=>{off(false);return start(btn)};
+  // زر "إيقاف الإشعارات" بيحفظ اختيارك، لكن تسجيل الخروج ما بيعتبر إيقاف
+  const draw=window.pushBox;window.pushBox=async()=>{await draw();document.querySelector('#pushBox [onclick^="stopPush()"]')?.setAttribute('onclick','pushOff()')};
+  const count=window.countNotes;window.countNotes=(...a)=>{autoPush();return count(...a)};
+  if(user)autoPush();
 }
 // ===== لوحة الإدارة: كل الأقسام بتتطلب مع بعض، وكل قسم بيظهر أول ما يصل =====
 Object.assign(EN,{"المراجعة":"Review","السواقين":"Drivers","الإعدادات":"Settings"});
