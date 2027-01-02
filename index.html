@@ -338,7 +338,7 @@ async function upPhoto(file){
 const back='<button onclick="home()">رجوع</button>';
 
 // مكان الساعة والبطارية: لو الآيفون ما أدانا حجمه والصفحة مالية الشاشة كلها، بنستخدم حجم تقريبي
-const VERSION=61;
+const VERSION=62;
 let barInfo='';
 function fitBar(){
   const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)';
@@ -759,7 +759,7 @@ async function deleteAccount(){
   const {error}=await sb.rpc('delete_account');
   if(error)return alert(arabic(error.message));
   await stopPush();await sb.auth.signOut({scope:'local'});
-  user=null;alert('تم حذف حسابك');home();
+  user=null;mkForget();alert('تم حذف حسابك');home();
 }
 
 async function blockUser(blocked){
@@ -1029,7 +1029,9 @@ async function setupPush(btn){
     alert('الإشعارات جاهزة. فعّلها هسي في تلفونك.');profile();
   }catch(err){btn.disabled=false;alert('خطأ: '+err.message)}
 }
-async function logout(){await stopPush();await sb.auth.signOut();user=null;try{localStorage.removeItem('ads_saved')}catch{}home()}
+// العنوان والسلة ما بيفضلوا في التلفون للزول البعده
+const mkForget=()=>{mkCart={};mkMine=null;try{for(const k of ['mk_cart','mk_to'])localStorage.removeItem(k)}catch{}};
+async function logout(){await stopPush();await sb.auth.signOut();user=null;mkForget();try{localStorage.removeItem('ads_saved')}catch{}home()}
 
 function newAd(){
   const cat=filters.cat||'العقارات';
