@@ -194,3 +194,5 @@ function accCsv(){
   const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'})),[x,y]=mkDates||mkRange(mkPer);
   a.href=url;a.download=`sudandar-accounts-${x}-${y}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
+// قسم التواصل في ملف براهو
+{const s=document.createElement('script');s.src='/messages.js';document.head.append(s)}
