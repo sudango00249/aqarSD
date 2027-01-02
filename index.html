@@ -25,7 +25,7 @@ h2{margin:14px 0 8px;font-size:1.3rem}
 button,input,select,textarea,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 button,.btn{cursor:pointer}.main,[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
 .top{background:var(--g);color:#fff;margin:calc(-14px - var(--st)) -14px 0;border-radius:0 0 18px 18px;padding:calc(var(--st) + 14px) 14px 10px}
-.brand{display:flex;align-items:center;gap:10px}.brand .logo{flex:none;width:48px;height:48px;object-fit:cover;margin:0;border:2px solid #fff;border-radius:13px}.catpic{display:block;position:relative}.ad .catpic small{position:absolute;bottom:6px;inset-inline-start:6px;margin:0;padding:1px 8px;border-radius:9px;background:rgba(0,0,0,.72);color:#fff;font-size:.72rem}
+.brand{display:flex;align-items:center;gap:10px}.brand .logo{flex:none;width:48px;height:48px;object-fit:cover;margin:0;border:2px solid #fff;border-radius:13px}
 /* الذهبي للحاجات المهمة بس: أضف إعلان، والاتصال، والطلب */
 .gold,a.btn.gold{background:#efbd55;border-color:#efbd55;color:#2b1d00;font-weight:800}
 .hero{background:var(--g);color:#fff;margin:-18px -14px 0;padding:22px 18px 18px;border-radius:0 0 24px 24px}.hero h2{margin:0;font-size:1.45rem;line-height:1.4}.hero p{margin:4px 0 14px;opacity:.92}
@@ -141,7 +141,7 @@ const EN={
 'بناء ومقاولات':'Construction','طاقة شمسية':'Solar power','سباكة':'Plumbing','نجارة':'Carpentry','حدادة وألمنيوم':'Metal and aluminium work','دهان وديكور':'Painting and decor','تكييف وتبريد':'AC and refrigeration','صيانة أجهزة':'Appliance repair','ميكانيكا سيارات':'Car mechanic','نقل وترحيل':'Transport and moving','نظافة':'Cleaning','دروس وتعليم':'Lessons and tutoring','تمريض ورعاية منزلية':'Home nursing and care','تصوير ومناسبات':'Photography and events','طبخ وضيافة':'Catering','خياطة':'Tailoring','تصميم وبرمجة':'Design and programming',
 'عقارات، سيارات، أثاث، وخدمات':'Real estate, cars, furniture and services','+ أضف إعلان':'+ Post ad','🔔 الإشعارات':'🔔 Notifications','لوحة الإدارة':'Admin panel','سجل المستخدمين':'Users log','إعلاناتي':'My ads','دفع العمولة':'Pay commission','خروج':'Log out','دخول':'Log in',
 'كلمة البحث':'Search words','اكتب الداير تبحث عنه':'What are you looking for?','بحث':'Search','النوع':'Type','كل الأنواع':'All types','كل الماركات':'All makes','كل الموديلات (السنة)':'All years','الغرض':'Purpose','الولاية':'State','كل الولايات':'All states','المدينة أو الحي':'City or neighborhood','أعلى سعر':'Maximum price','الخصوصية والشروط':'Privacy and terms',
-'بدون صورة':'No photo','✓ موثّق':'✓ Verified','متاح':'Available','محجوز':'Reserved','تم البيع':'Sold','تم التأجير':'Rented','مرفوض':'Rejected','قيد المراجعة':'Under review','صورة الإعلان':'Ad photo','صورة توضيحية':'Illustration','رجوع':'Back',
+'بدون صورة':'No photo','✓ موثّق':'✓ Verified','متاح':'Available','محجوز':'Reserved','تم البيع':'Sold','تم التأجير':'Rented','مرفوض':'Rejected','قيد المراجعة':'Under review','صورة الإعلان':'Ad photo','رجوع':'Back',
 'المتاحة':'Available','الموافق عليها':'Approved','المباعة والمؤجرة':'Sold and rented','المؤرشفة':'Archived','ما في إعلانات في القسم ده.':'No ads in this section.','حذف حسابي نهائياً':'Delete my account permanently','إلغاء حظر كل المعلنين':'Unblock all advertisers',
 'ما في إعلانات بالمواصفات دي. غيّر البحث.':'No ads match. Try a different search.','متأكد من حذف الإعلان؟ ما بترجع تشوفه.':'Delete this ad? You will not see it again.',
 'إعلان جديد':'New ad','القسم':'Section','نوع العقار':'Property type','عنوان الإعلان':'Ad title','اختر الولاية':'Choose state','المدينة والحي':'City and neighborhood','المساحة بالمتر المربع':'Area in square meters','رقم التواصل':'Contact number','شهادة البحث (اختياري، تشوفها الإدارة فقط)':'Land search certificate (optional, admin only)','وصف ومواصفات':'Description','أوافق وأنشر':'Agree and publish',
@@ -400,9 +400,6 @@ async function home(){
 const seg=w=>`<div class="seg"><button aria-pressed="${!w}" onclick="go('home')">🏷️ معروض</button><button aria-pressed="${w}" onclick="wanted()">🙋 مطلوب</button></div>`;
 // شعار الحجم الصغير: البيت وحده عشان يكون واضح
 const LOGO='<img class="logo" src="/logo.jpg" alt="">';
-// إعلان بدون صورة: صورة القسم ومكتوب عليها إنها توضيحية. الأرض والمزرعة والمحل ما عندهم صورة مناسبة
-const CATPIC={'شقة':'house','بيت':'house','سيارة':'car','أثاث':'sofa','خدمة':'tool'};
-const noPic=a=>CATPIC[a.type]?`<span class="catpic"><img src="/cat-${CATPIC[a.type]}.jpg" alt="" loading="lazy"><small>صورة توضيحية</small></span>`:'<span class="noimg">بدون صورة</span>';
 const topBar=()=>`<header class="top"><div class="brand">${LOGO}<div><h1><span translate="no">حوش</span><br><span dir="ltr" style="font-size:.85rem;font-weight:400">Hosh</span></h1></div><button class="lang" translate="no" aria-label="${lang==='en'?'العربية':'English'}" onclick="toggleLang()">${lang==='en'?'ع':'EN'}</button>${user?`<button class="me" aria-label="ملفي الشخصي" onclick="go('me')">${face()}</button>`:`<button style="flex:none" onclick="go('me')">دخول</button>`}</div></header>`;
 function drawHome(){
   drawNav('home');
@@ -431,7 +428,7 @@ function drawHome(){
   countNotes();
   showBanner();
 }
-const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(thumb(a.photos[0])):noPic(a)}<span class="info">${isStar(a)?'<span class="tag" style="background:#efbd55;color:#3a2700;font-weight:700">⭐ إعلان مميز</span> ':''}<span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b translate="no">${esc(a.title)}</b><span class="price">${wasPrice(a)}${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','فئة السيارة','الموديل','التجهيز'].map(k=>tr(a.details?.[k]||'')).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small><small>${ago(a.pledged_at)}</small></span></button>`;
+const card=a=>`<button class="ad" onclick="show(${a.id})">${a.photos?.length?img(thumb(a.photos[0])):'<span class="noimg">بدون صورة</span>'}<span class="info">${isStar(a)?'<span class="tag" style="background:#efbd55;color:#3a2700;font-weight:700">⭐ إعلان مميز</span> ':''}<span class="tag">${esc(label(a))}</span>${a.verified?' <span class="tag">✓ موثّق</span>':''}<b translate="no">${esc(a.title)}</b><span class="price">${wasPrice(a)}${money(a.price)}</span>${a.type==='سيارة'?`<small>${esc(['الماركة','فئة السيارة','الموديل','التجهيز'].map(k=>tr(a.details?.[k]||'')).filter(Boolean).join(' '))}</small>`:''}${carLine(a)?`<small>${esc(carLine(a))}</small>`:''}<small>${esc(a.city)}، ${a.area?esc(a.area)+' م²، ':''}${esc(a.status)}${a.approved?'':a.rejected?' (مرفوض)':' (قيد المراجعة)'}</small><small>${ago(a.pledged_at)}</small></span></button>`;
 let myTab='available';
 const soldOut=a=>a.status.startsWith('تم');
 const myTabs={
