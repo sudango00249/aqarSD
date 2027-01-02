@@ -72,34 +72,64 @@ document.body.insertAdjacentHTML('beforeend','<div id="busy" role="progressbar" 
 }
 // ===== الإشعارات: تفعّلها مرة واحدة، وبعدها بتشتغل براها مع كل دخول =====
 var pushOk='';
+Object.assign(EN,{'لحظة، بنشغّل الإشعارات...':'One moment, turning notifications on...','ما رجعت براها. السبب:':'They did not come back on their own. Reason:'});
 {
-  let busy=false;
-  const off=v=>{try{if(v===undefined)return localStorage.getItem('push_off')==='1';v?localStorage.setItem('push_off','1'):localStorage.removeItem('push_off')}catch{return false}};
-  const saved=v=>{try{if(v===undefined)return Number(localStorage.getItem('push_at'))||0;localStorage.setItem('push_at',v)}catch{return 0}};
+  let job=null,why='',soft=false,armed=false;
+  const flag=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}return ''};
+  const off=()=>flag('push_off')==='1',on=()=>flag('push_on')==='1';
+  // المتصفح أحياناً بيقول "ما في إذن" مع إن الاشتراك موجود، فبنعتمد على موافقتك المحفوظة كمان
+  const may=()=>!!user&&!off()&&canPush()&&!(isIOS&&!installed())&&Notification.permission!=='denied'&&(Notification.permission==='granted'||on());
+  const slow=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('الشبكة بطيئة')),ms))]);
+  async function link(me,tap){
+    if(tap&&Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted')throw Error('الجوال ما أدى الإذن');
+    const reg=await navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready);
+    let sub=await reg.pushManager.getSubscription();
+    if(sub&&pushOwner()===me&&Date.now()-(Number(flag('push_at'))||0)<864e5)return true;
+    if(!sub){
+      const {data:key,error}=await sb.rpc('push_key');if(error)throw error;if(!key)return false;
+      sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))});
+    }
+    // لو طلع من حسابه وإحنا شغالين، ما نسجّل الجهاز
+    if(user?.id!==me)return false;
+    const j=sub.toJSON(),{error}=await sb.rpc('save_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh.replace(/=+$/,''),p_auth:j.keys.auth.replace(/=+$/,'')});
+    if(error)throw error;
+    if(user?.id!==me){await sb.rpc('drop_push',{p_endpoint:j.endpoint});return false}
+    pushOwner(me);flag('push_at',String(Date.now()));return true;
+  }
   // لو الزول وافق قبل كدا وما وقّفها بنفسه، بنرجّعها بدون ما يضغط حاجة
-  window.autoPush=async()=>{
+  window.autoPush=(tap=false)=>{
     const me=user?.id;
-    if(!me||busy||pushOk===me||off()||!canPush()||(isIOS&&!installed())||Notification.permission!=='granted')return;
-    busy=true;
-    try{
-      const reg=await navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready);
-      let sub=await reg.pushManager.getSubscription();
-      if(sub&&pushOwner()===me&&Date.now()-saved()<864e5){pushOk=me;return}
-      if(!sub){
-        const {data:key,error}=await sb.rpc('push_key');if(error||!key)return;
-        sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))});
-      }
-      // لو طلع من حسابه وإحنا شغالين، ما نسجّل الجهاز
-      if(user?.id!==me)return;
-      const j=sub.toJSON(),{error}=await sb.rpc('save_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh.replace(/=+$/,''),p_auth:j.keys.auth.replace(/=+$/,'')});
-      if(error)return;
-      pushOwner(me);saved(Date.now());pushOk=me;pushBox();
-    }catch(e){console.log('push',e.message)}finally{busy=false}
+    if(job)return job.then(()=>{if(user&&user.id!==me)return autoPush()});
+    if(!may()||pushOk===me)return Promise.resolve();
+    job=slow(link(me,tap),20000).then(ok=>{why='';if(ok&&user?.id===me){pushOk=me;flag('push_on','1')}},e=>{why=e?.message||String(e);if(!tap)arm()}).finally(()=>{job=null;if(user?.id===me)paint()});
+    return job;
   };
-  window.pushOff=async()=>{off(true);pushOk='';await stopPush();pushBox()};
-  const start=window.startPush;window.startPush=btn=>{off(false);return start(btn)};
-  // زر "إيقاف الإشعارات" بيحفظ اختيارك، لكن تسجيل الخروج ما بيعتبر إيقاف
-  const draw=window.pushBox;window.pushBox=async()=>{await draw();document.querySelector('#pushBox [onclick^="stopPush()"]')?.setAttribute('onclick','pushOff()')};
+  // في جوالات ما بتقبل إلا بعد لمسة: بنجرب تاني مع أول لمسة في أي مكان
+  function arm(){if(armed)return;armed=true;addEventListener('click',()=>{armed=false;autoPush(true)},{once:true,capture:true})}
+  const draw=window.pushBox;
+  async function paint(){
+    await draw();const el=document.getElementById('pushBox');if(!el)return;
+    el.querySelector('[onclick^="stopPush()"]')?.setAttribute('onclick','pushOff()');
+    if(why&&el.querySelector('.main'))el.insertAdjacentHTML('beforeend',`<p><small>ما رجعت براها. السبب: <span dir="auto" translate="no">${esc(why)}</span></small></p>`);
+  }
+  // صفحة حسابي بترجّعها كمان، وبتكتب "لحظة" بدل ما تطلب منك تضغط
+  window.pushBox=async()=>{
+    const el=document.getElementById('pushBox');
+    if(el&&may()&&pushOk!==user.id){el.innerHTML='<p>لحظة، بنشغّل الإشعارات...</p>';await autoPush();return paint()}
+    return paint();
+  };
+  window.pushOff=async()=>{flag('push_off','1');flag('push_on','');pushOk='';why='';await stopPush();paint()};
+  const start=window.startPush;window.startPush=async btn=>{flag('push_off','');why='';await start(btn);if(user&&pushOwner()===user.id){pushOk=user.id;flag('push_on','1');flag('push_at',String(Date.now()))}};
+  // الخروج: بنشيل الجوال من حسابك في السيرفر بس، وبنخلي اشتراك الجوال جاهز للدخول الجاي
+  const stop=window.stopPush;window.stopPush=async()=>{
+    if(soft)try{
+      const sub=await mySub();if(!sub){pushOwner(null);return}
+      const {error}=await slow(sb.rpc('drop_push',{p_endpoint:sub.endpoint}),8000);
+      if(!error){pushOwner(null);return}
+    }catch{}
+    return stop(); // لو السيرفر ما رد، بنلغي الاشتراك كله عشان ما تصل إشعارات حسابك لزول تاني
+  };
+  const out=window.logout;window.logout=async()=>{soft=true;pushOk='';why='';try{if(job)await job;pushOk='';return await out()}finally{soft=false}};
   const count=window.countNotes;window.countNotes=(...a)=>{autoPush();return count(...a)};
   if(user)autoPush();
 }
