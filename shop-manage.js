@@ -19,24 +19,28 @@ const mkRange=k=>{const d=mkDay(),[y,m]=d.split('-').map(Number),iso=(a,b,c)=>ne
   return {today:[d,d],week:[mkDay(6),d],month:[d.slice(0,8)+'01',d],last:[iso(y,m-2,1),iso(y,m-1,0)],year:[y+'-01-01',d]}[k]};
 let mkPer='month',mkDates=null,mkAcc=null,mkSale={},mkInv={q:'',cat:'',f:''};
 // لما يطلع من حسابه، ما يفضل شي من حسابات المحل في الذاكرة
-{const old=window.logout;window.logout=()=>{mkAcc=null;mkSale={};mkTab='home';mkInv={q:'',cat:'',f:''};return old()}}
+{const old=window.logout;window.logout=()=>{mkAcc=null;mkAt=0;mkSale={};mkTab='home';mkInv={q:'',cat:'',f:''};return old()}}
 const mkNum=n=>Number(n).toLocaleString('en');
 const mkNet=a=>a.online.total+a.store.total-a.online.cost-a.store.cost-a.online.fee-a.spent-a.loss;
 const mkStat=(l,v,cls='')=>`<div class="stat"><small>${l}</small><b class="${cls}" translate="no">${v}</b></div>`;
 const isLow=p=>!p.removed&&p.stock<=p.low_at;
 async function mkRun(fn,args,then){const {error}=await sb.rpc(fn,args);if(error){alert(arabicMk(error.message));return false}await then?.();return true}
-async function myShop(tab_=mkTab){
+let mkAt=0; // متين آخر مرة جبنا بيانات المتجر
+async function myShop(tab_=mkTab,quick){
   if(!user)return login();mkTab=tab_;
   const t=mkOpen('🏪 متجري',mkBack('market()')),acct=([a,b])=>sb.rpc('shop_accounts',{p_from:a,p_to:b});
   drawNav('shop');
-  const {data,error}=await sb.rpc('my_shop');if(t!==turn)return;if(error)return mkFail(error);
+  // التنقل بين الأزرار ما محتاج نسأل الخادم من جديد لو البيانات لسه جديدة
+  const fresh=quick&&mkMine&&Date.now()-mkAt<30000&&['products','sell','info'].includes(tab_);
+  const [mine,...acc]=await Promise.all([fresh?{data:mkMine}:sb.rpc('my_shop'),...(tab_==='home'?[acct(mkRange('today')),acct(mkRange('month'))]:tab_==='money'?[acct(mkDates||mkRange(mkPer))]:[])]);
+  if(t!==turn)return;if(mine.error)return mkFail(mine.error);
+  const data=mine.data;if(!fresh)mkAt=Date.now();
   mkMine=data;if(!data)return shopForm();
-  const acc=await Promise.all(tab_==='home'?[acct(mkRange('today')),acct(mkRange('month'))]:tab_==='money'?[acct(mkDates||mkRange(mkPer))]:[]);if(t!==turn)return;
   const bad=acc.find(x=>x.error);if(bad)return mkFail(bad.error);
   const s=data.shop,stop=Number(s.debt)>=Number(s.debt_limit),open_=data.orders.filter(o=>!['تم التسليم','ملغي'].includes(o.status)).length;
   app.innerHTML=`${mkBack('market()')} <button onclick="myShop()">تحديث</button><div class="head mkrow">${s.logo?img(s.logo):'<span class="noimg">🏪</span>'}<div><h2 translate="no">${esc(s.name)}</h2><p>${s.approved?(s.active?'✓ متجرك شغال':'متجرك مقفول مؤقتاً'):s.rejected?'الإدارة أوقفت المتجر':'منتظر موافقة الإدارة'}</p></div></div>
   ${s.debt>0?box(`${stop?'<b class="neg">متجرك ما ظاهر للزبائن</b><br>':''}عليك عمولة: <b class="price" translate="no">${money(s.debt)}</b><br><small>${stop?'ادفع العمولة عشان يرجع متجرك.':'لو العمولة وصلت الحد دا، المتجر بيختفي لحدي ما تدفع:'}</small>${stop?'':` <small translate="no">${money(s.debt_limit)}</small>`}${s.paid_claim?'<p>✓ بلّغت الإدارة إنك دفعت، منتظر التأكيد.</p>':''}<div class="contact"><button class="gold" onclick="shopDebt()">ادفع العمولة</button></div>`):''}
-  <div class="menu mk3">${[['home','الملخص'],['orders','الطلبات'+(open_?` (${open_})`:'')],['products','البضاعة'],['sell','بيع من المحل'],['money','الحسابات'],['info','بيانات المتجر']].map(([k,l])=>`<button aria-pressed="${k===tab_}" onclick="myShop('${k}')">${l}</button>`).join('')}</div>${tab_==='orders'?'<div id="pushBox"></div>':''}<div id="mkBody"></div>`;
+  <div class="menu mk3">${[['home','الملخص'],['orders','الطلبات'+(open_?` (${open_})`:'')],['products','البضاعة'],['sell','بيع من المحل'],['money','الحسابات'],['info','بيانات المتجر']].map(([k,l])=>`<button aria-pressed="${k===tab_}" onclick="myShop('${k}',1)">${l}</button>`).join('')}</div>${tab_==='orders'?'<div id="pushBox"></div>':''}<div id="mkBody"></div>`;
   const el=document.getElementById('mkBody');
   if(tab_==='home')el.innerHTML=shopHome(acc[0].data,acc[1].data);
   if(tab_==='orders')el.innerHTML=data.orders.map(shopOrder).join('')||'<p>ما في طلبات لسه.</p>';
@@ -51,6 +55,43 @@ document.head.insertAdjacentHTML('beforeend',`<style>#nav>div{grid-template-colu
 if(!TABS.some(x=>x[0]==='shop'))TABS.splice(4,0,['shop','🏪','متجري']);
 {const old=window.go;window.go=t=>{if(t!=='shop')return old(t);turn++;listY=0;drawNav('shop');scrollTo(0,0);return myShop()}}
 if(document.getElementById('nav').children.length)drawNav();
+// ===== مؤشر التحميل: خط فوق الشاشة لما تضغط حاجة ولسه البيانات جاية =====
+document.head.insertAdjacentHTML('beforeend',`<style>#busy{position:fixed;inset:var(--bar,0px) 0 auto;height:4px;z-index:80;overflow:hidden;background:#efbd5555}#busy::before{content:"";position:absolute;inset-block:0;width:40%;background:#efbd55;animation:busy 1s linear infinite}@keyframes busy{from{left:-40%}to{left:100%}}@media(prefers-reduced-motion:reduce){#busy::before{animation:none;width:100%}}</style>`);
+document.body.insertAdjacentHTML('beforeend','<div id="busy" role="progressbar" aria-label="جاري التحميل..." hidden></div>');
+{
+  let n=0,armed=false,timer=0;
+  const el=document.getElementById('busy'),draw=()=>{clearTimeout(timer);if(armed&&n>0)timer=setTimeout(()=>{el.hidden=!(armed&&n>0)},120);else timer=setTimeout(()=>{if(!n){el.hidden=true;armed=false}},150)};
+  addEventListener('click',e=>{if(e.target.closest?.('button,a,select')){armed=true;draw()}},true);
+  addEventListener('submit',()=>{armed=true;draw()},true);
+  const watch=b=>{const then=b?.then;if(typeof then!=='function')return b;
+    b.then=function(ok,no){n++;draw();const end=()=>{n--;draw()};return then.call(this,v=>{end();return ok?ok(v):v},e=>{end();if(no)return no(e);throw e})};return b};
+  const rpc=sb.rpc.bind(sb);sb.rpc=(...a)=>watch(rpc(...a));
+  if(sb.from){const from=sb.from.bind(sb);sb.from=(...a)=>{const q=from(...a);for(const m of ['select','insert','update','delete']){const f=q[m];if(f)q[m]=(...x)=>watch(f.apply(q,x))}return q}}
+}
+// ===== لوحة الإدارة: كل الأقسام بتتطلب مع بعض، وكل قسم بيظهر أول ما يصل =====
+Object.assign(EN,{"المراجعة":"Review","السواقين":"Drivers","الإعدادات":"Settings"});
+const ADM=[
+  ['backup',()=>backupAdmin()],
+  ['wait',()=>{const l=ads.filter(a=>!a.approved&&!a.rejected&&!a.deleted);return '<h2>منتظرة المراجعة</h2>'+(l.map(a=>`<p>${admInfo(a)}<button onclick="show(${a.id})">التفاصيل</button> <button class="main" onclick="reviewAd(${a.id},true)">موافقة</button> <button onclick="reviewAd(${a.id},false)">رفض</button></p>`).join('')||'<p>ما في إعلانات منتظرة.</p>')},1],
+  ['want',()=>wantAdmin()],['star',()=>starAdmin()],['market',()=>marketAdmin()],['drive',()=>transportAdmin()],
+  ['report',()=>reportSection(),1],['banned',()=>bannedSection(),1],['deed',()=>deedSection(),1],['debt',()=>debtSection()],
+  ['fee',paid=>{const l=ads.filter(a=>a.status==='تم البيع'||a.status==='تم التأجير');return '<h2>العمولة</h2>'+(l.map(a=>`<p>${admInfo(a)}${esc(a.status)}، العمولة: <span class="price">${money(fee(a.price,rate(a)))}</span> (${rate(a)}%) ${paid.has(a.id)?'تم التحصيل':`<button onclick="markPaid(${a.id})">تم التحصيل</button>`}</p>`).join('')||'<p>ما في إعلانات تم بيعها أو تأجيرها.</p>')},1],
+  ['bank',async()=>`<h2>حساب استلام العمولة</h2><form onsubmit="saveBank(event)"><label>اسم البنك ورقم الحساب واسم صاحبه<textarea name="bank" rows="3">${esc(await getBank())}</textarea></label><button class="main">حفظ</button></form>`],
+  ['push',()=>pushAdmin()],['banner',()=>bannerAdmin()],['chat',()=>typeof chAdmin==='function'?chAdmin():'']];
+const admInfo=a=>`<b translate="no">${esc(a.title)}</b>${a.deleted?' (حذفه المعلن)':''}${a.edited_at?' <span class="tag">✏️ معدّل</span>':''}<br>${a.price_was&&Number(a.price_was)!==Number(a.price)?`<small>السعر الأول: ${money(a.price_was)}</small><br>`:''}${esc(label(a))}، ${esc(a.city)}، ${money(a.price)}<br>المعلن: <bdi dir="ltr">${esc(a.phone)}</bdi><br>`;
+async function openAdmin(){
+  // لو اللوحة مفتوحة أصلاً، بنحدّث الأقسام في مكانها وما بنرجعك لأول الصفحة
+  const open_=document.getElementById('adm'),t=open_?turn:++turn;dirty();
+  if(!open_){
+    app.innerHTML=`<button onclick="go('home')">رجوع</button><h2>🛠️ لوحة الإدارة</h2><div class="cats">${[['wait','المراجعة'],['market','المتاجر'],['drive','السواقين'],['report','البلاغات'],['fee','العمولة'],['bank','الإعدادات']].map(([k,l])=>`<button onclick="document.getElementById('adm-${k}').scrollIntoView({behavior:'smooth'})">${l}</button>`).join('')}</div><div id="adm">${ADM.map(([k])=>`<section id="adm-${k}" style="scroll-margin-top:12px">${k==='wait'?'<p>جاري التحميل...</p>':''}</section>`).join('')}</div>`;scrollTo(0,0);
+  }
+  const base=Promise.all([sb.from('listings').select('*').order('id'),sb.from('commissions').select('*')]).then(([l,c])=>{
+    if(l.error||c.error)throw l.error||c.error;if(t===turn)ads=l.data;return new Set(c.data.map(x=>x.listing_id))});
+  await Promise.all(ADM.map(async([k,draw,needs])=>{
+    let h;try{const paid=needs?await base:null;if(t!==turn)return;h=await draw(paid)}catch(e){h=`<p>${esc(e.message)}</p>`}
+    const el=document.getElementById('adm-'+k);if(t===turn&&el&&el.innerHTML!==h)el.innerHTML=h||'';
+  }));
+}
 // ===== الملخص =====
 function shopHome(d,m){
   const o=mkMine.orders.filter(o=>o.status==='جديد').length,low=mkMine.products.filter(isLow),debt=mkMine.debts.reduce((n,x)=>n+x.total-x.paid,0);
