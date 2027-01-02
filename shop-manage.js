@@ -28,6 +28,7 @@ async function mkRun(fn,args,then){const {error}=await sb.rpc(fn,args);if(error)
 async function myShop(tab_=mkTab){
   if(!user)return login();mkTab=tab_;
   const t=mkOpen('🏪 متجري',mkBack('market()')),acct=([a,b])=>sb.rpc('shop_accounts',{p_from:a,p_to:b});
+  drawNav('shop');
   const {data,error}=await sb.rpc('my_shop');if(t!==turn)return;if(error)return mkFail(error);
   mkMine=data;if(!data)return shopForm();
   const acc=await Promise.all(tab_==='home'?[acct(mkRange('today')),acct(mkRange('month'))]:tab_==='money'?[acct(mkDates||mkRange(mkPer))]:[]);if(t!==turn)return;
@@ -45,6 +46,11 @@ async function myShop(tab_=mkTab){
   if(tab_==='info')el.innerHTML=`<div class="menu"><button onclick="shopForm()">✏️ تعديل بيانات المتجر</button><button onclick="shopActive(${!s.active})">${s.active?'اقفل المتجر مؤقتاً':'افتح المتجر'}</button>${s.approved?`<button onclick="shopPage(${s.id})">🏪 شوف متجرك زي الزبون</button>`:''}</div>${s.approved?`<div class="contact"><a class="btn main" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(s.name+'\nhttps://sudandar.pages.dev/?shop='+s.id)}">📤 مشاركة في واتساب</a></div>`:''}`;
   pushBox();
 }
+// "متجري" في الشريط التحت: سبعة أزرار، و"أضف إعلان" في النص
+document.head.insertAdjacentHTML('beforeend',`<style>#nav>div{grid-template-columns:repeat(7,minmax(0,1fr))}#nav button{padding-inline:0;font-size:clamp(.58rem,2.7vw,.75rem);white-space:nowrap}</style>`);
+if(!TABS.some(x=>x[0]==='shop'))TABS.splice(4,0,['shop','🏪','متجري']);
+{const old=window.go;window.go=t=>{if(t!=='shop')return old(t);turn++;listY=0;drawNav('shop');scrollTo(0,0);return myShop()}}
+if(document.getElementById('nav').children.length)drawNav();
 // ===== الملخص =====
 function shopHome(d,m){
   const o=mkMine.orders.filter(o=>o.status==='جديد').length,low=mkMine.products.filter(isLow),debt=mkMine.debts.reduce((n,x)=>n+x.total-x.paid,0);
