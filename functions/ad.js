@@ -18,21 +18,21 @@ export async function onRequestGet({ request }) {
     const photo = ad.photos?.[0];
     const image = photo ? API + '/storage/v1/object/public/photos/' + photo.split('/').map(encodeURIComponent).join('/') : origin + '/icon-512.png';
     const title = esc(ad.title + ' | ' + Number(ad.price).toLocaleString('en') + ' ج.س');
-    const text = esc(kind + '، ' + ad.city + '. شوف التفاصيل في سودان دار');
+    const text = esc(kind + '، ' + ad.city + '. شوف التفاصيل في حوش');
     return new Response(`<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${text}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="سودان دار">
+<meta property="og:site_name" content="حوش">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${text}">
 <meta property="og:image" content="${esc(image)}">
 <meta property="og:url" content="${origin}/ad?id=${id}">
 <meta name="twitter:card" content="${photo ? 'summary_large_image' : 'summary'}">
 <script>location.replace('/?ad=${id}')</script>
-</head><body><p><a href="/?ad=${id}">افتح الإعلان في سودان دار</a></p></body></html>`,
+</head><body><p><a href="/?ad=${id}">افتح الإعلان في حوش</a></p></body></html>`,
       { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
   } catch {
     return Response.redirect(target, 302);
