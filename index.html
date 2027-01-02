@@ -89,6 +89,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--bar);backgrou
 .sect .ic{display:block;width:27px;height:27px;margin:0 auto 4px;color:var(--price);stroke-width:1.8}.menu .ic{color:var(--price)}h2 .ic{color:var(--price)}
 .menu{display:grid;gap:8px;margin:12px 0}.menu button{text-align:start;padding:14px}
 .search>select,.search>button{grid-column:1/-1}.danger{color:#c62828;border-color:#c62828}.contact button{flex:1}
+/* السوق */
+.mk3{grid-template-columns:repeat(3,1fr)}.mk3 button{text-align:center;padding:10px 4px;font-size:.85rem}
+.go2 .mkbig{grid-column:1/-1}
+.mkrow{display:flex;gap:12px;align-items:center}.mkrow>*{display:block}.mkrow>img,.mkrow>.noimg{flex:none;width:64px;height:64px;object-fit:cover;margin:0;border-radius:14px}.mkrow>.noimg{display:grid}.mkrow>div,.mkrow>span:last-child{min-width:0;overflow-wrap:anywhere}.mkrow>span>*{display:block}.mkrow .tag,.mkrow .stars{display:inline}
+.mkline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.mkline img,.mkline .noimg{flex:none;width:58px;height:58px;object-fit:cover;margin:0;border-radius:10px}.mkline>span:nth-child(2){flex:1;min-width:120px;overflow-wrap:anywhere}.mkline b,.mkline small{display:block}.mkline>span:last-child button{padding:7px 10px;font-size:.85rem}
+.mkq{display:flex;align-items:center;gap:8px}.mkq button{width:40px;height:40px;padding:0!important;font-size:1.2rem!important}
+.track{list-style:none;margin:12px 0;padding:0}.track li{position:relative;padding:0 26px 10px 0;padding-inline:26px 0;color:var(--mute)}.track li::before{content:"";position:absolute;top:6px;inset-inline-start:4px;width:12px;height:12px;border-radius:50%;background:var(--line)}.track li:not(:last-child)::after{content:"";position:absolute;top:18px;bottom:-6px;inset-inline-start:9px;width:2px;background:var(--line)}.track .done{color:var(--ink);font-weight:700}.track .done::before{background:var(--price)}.track small{font-weight:400;margin-inline-start:8px}
 </style>
 </head>
 <body>
@@ -160,6 +167,19 @@ const EN={
 'تويوتا':'Toyota','هيونداي':'Hyundai','كيا':'Kia','نيسان':'Nissan','ميتسوبيشي':'Mitsubishi','سوزوكي':'Suzuki','هوندا':'Honda','مازدا':'Mazda','إيسوزو':'Isuzu','دايهاتسو':'Daihatsu','شيفروليه':'Chevrolet','فورد':'Ford','مرسيدس':'Mercedes','بي إم دبليو':'BMW','لكزس':'Lexus','بيجو':'Peugeot','رينو':'Renault','فولكس فاجن':'Volkswagen','جيلي':'Geely','شيري':'Chery','شانجان':'Changan','جريت وول وهافال':'Great Wall / Haval','جاك':'JAC','فوتون':'Foton','سينوتراك':'Sinotruk','مان':'MAN','فولفو':'Volvo','ماسي فيرجسون':'Massey Ferguson','جون دير':'John Deere','باجاج':'Bajaj','تي في إس':'TVS','هاوجي':'Haojue'};
 // أسماء السيارات
 ('بوكس:Box pickup,كورولا:Corolla,كامري:Camry,يارس:Yaris,أفانزا:Avanza,راش:Rush,هايلكس:Hilux,لاندكروزر:Land Cruiser,برادو:Prado,فورتشنر:Fortuner,راف 4:RAV4,إف جي كروزر:FJ Cruiser,هايس:Hiace,كوستر:Coaster,دينا:Dyna,ستارلت:Starlet,كارينا:Carina,كورونا:Corona,فيتز:Vitz,أكسنت:Accent,إلنترا:Elantra,سوناتا:Sonata,أتوس:Atos,جيتز:Getz,كريتا:Creta,توسان:Tucson,سانتافي:Santa Fe,كاونتي:County,بيكانتو:Picanto,ريو:Rio,سيراتو:Cerato,أوبتيما:Optima,سبورتاج:Sportage,سورينتو:Sorento,كارنفال:Carnival,صني:Sunny,تيدا:Tiida,سنترا:Sentra,ألتيما:Altima,ماكسيما:Maxima,إكس تريل:X-Trail,باترول:Patrol,باثفايندر:Pathfinder,نافارا:Navara,بيك أب:Pickup,أورفان:Urvan,سيفيليان:Civilian,لانسر:Lancer,أتراج:Attrage,أوتلاندر:Outlander,باجيرو:Pajero,كانتر:Canter,روزا:Rosa,فوسو:Fuso,ألتو:Alto,سويفت:Swift,ديزاير:Dzire,سياز:Ciaz,إرتيجا:Ertiga,فيتارا:Vitara,جيمني:Jimny,كاري:Carry,سيتي:City,سيفيك:Civic,أكورد:Accord,بايلوت:Pilot,مازدا 2:Mazda 2,مازدا 3:Mazda 3,مازدا 6:Mazda 6,ديماكس:D-Max,تيريوس:Terios,شاريد:Charade,جران ماكس:Gran Max,دلتا:Delta,أفيو:Aveo,كروز:Cruze,كابتيفا:Captiva,تاهو:Tahoe,سلفرادو:Silverado,فوكس:Focus,إكسبلورر:Explorer,إكسبيديشن:Expedition,رينجر:Ranger,سبرنتر:Sprinter,أكتروس:Actros,أتيجو:Atego,الفئة 3:3 Series,الفئة 5:5 Series,الفئة 7:7 Series,بارتنر:Partner,لوجان:Logan,سانديرو:Sandero,داستر:Duster,جولف:Golf,باسات:Passat,تيجوان:Tiguan,أماروك:Amarok,إمجراند:Emgrand,كولراي:Coolray,أزكارا:Azkarra,تيجو 2:Tiggo 2,تيجو 4:Tiggo 4,تيجو 7:Tiggo 7,تيجو 8:Tiggo 8,أريزو 5:Arrizo 5,إيدو:Eado,السفن:Alsvin,وينجل:Wingle,بوير:Poer,تونلاند:Tunland,أومارك:Aumark,أومان:Auman,هوو:Howo,بوكسر:Boxer,بلسر:Pulsar,أباتشي:Apache,RE (ركشة):RE (rickshaw),King (ركشة):King (rickshaw)').split(',').forEach(p=>{const [a,e]=p.split(':');EN[a]=e});
+// ترجمة السوق
+Object.assign(EN,{"السوق":"Market","🛒 السوق":"🛒 Market","اشتري من متاجر السودان، أو افتح متجرك":"Buy from Sudanese shops, or open your own","السلة":"Cart","مشترياتي":"My purchases","متجري":"My shop","مشترياتي من السوق":"My market purchases","المنتجات":"Products","المتاجر":"Shops","المتجر":"Shop","المتجر:":"Shop:","المنتج:":"Product:","الطلب:":"Order:","ابحث عن منتج أو متجر":"Search for a product or shop","جاري التحميل...":"Loading...",
+"السوق لسه ما اتجهز من الإدارة":"The market has not been set up by the admin yet","في خانة ما صحيحة، راجع البيانات":"A field is not valid, check the details","متجر جديد":"New shop","عدد المنتجات":"Products","عدد المنتجات:":"Products:","ما لقينا حاجة بالمواصفات دي. غيّر البحث.":"Nothing matches. Try a different search.","لسه ما في متاجر هنا. افتح أول متجر!":"No shops here yet. Open the first one!","افتح متجرك":"Open your shop","خلص":"Out of stock","المتجر ما ظاهر حالياً":"This shop is not visible right now","طلبات مكتملة":"Completed orders","طلبات مكتملة:":"Completed orders:","طلبات ملغية":"Cancelled orders","المبيعات":"Sales","المتجر ما بيستقبل طلبات حالياً.":"This shop is not taking orders right now.","المتجر ما بيستقبل طلبات حالياً":"This shop is not taking orders right now","التوصيل":"Delivery","ما في منتجات لسه.":"No products yet.","المتوفر":"In stock","إبلاغ عن المنتج":"Report product","أضف للسلة":"Add to cart","اطلب الآن":"Order now","دي كل الكمية المتوفرة":"That is all the stock available","✓ في السلة":"✓ In cart",
+"المجموع:":"Total:","إتمام الطلب":"Checkout","السلة فاضية.":"Your cart is empty.","السلة فاضية":"Your cart is empty","كل متجر بتطلب منه براهو.":"Each shop is ordered from separately.","نقص":"Less","زيد":"More","المنتجات دي خلصت":"These products are out of stock","في سعر أو كمية اتغيرت، راجع الطلب.":"A price or quantity changed. Check your order.","سعر التوصيل ما محسوب هنا، بتتفق عليه مع المتجر.":"Delivery is not included. You agree on it with the shop.","اسمك":"Your name","العنوان (المدينة والحي وأقرب معلم)":"Address (city, neighborhood, nearest landmark)","طريقة الدفع":"Payment method","عند الاستلام":"Cash on delivery","تحويل بنكي":"Bank transfer","حساب المتجر بيظهر ليك بعد ما يقبل الطلب. التحويل بيمشي للمتجر مباشرة، وسودان دار ما بتستلم المبلغ وما بتقدر ترجّعه. لو ما متأكد من المتجر، اختار الدفع عند الاستلام.":"The shop's account appears after it accepts your order. The transfer goes straight to the shop. Sudan Dar does not receive the money and cannot refund it. If you are not sure about the shop, choose cash on delivery.","ملاحظات للمتجر (اختياري)":"Notes for the shop (optional)","اسمك ورقمك وعنوانك بيظهروا للمتجر دا والإدارة بس.":"Your name, number and address are shown only to this shop and the admin.","وصل طلبك للمتجر":"Your order reached the shop",
+"قيد التجهيز":"Being prepared","خرج للتوصيل":"Out for delivery","تم التسليم":"Delivered","السبب:":"Reason:","الدفع":"Payment","حوّل للمتجر على الحساب دا:":"Transfer to the shop on this account:","رقم المتجر:":"Shop number:","✓ استلمت الطلب":"✓ I received the order","قيّم المتجر:":"Rate the shop:","عندي مشكلة في الطلب":"I have a problem with this order","ما طلبت حاجة لسه.":"You have not ordered anything yet.","اكتب سبب الإلغاء، الزبون بيشوفه":"Write the reason for cancelling. The customer sees it.","استلمت الطلب كامل؟":"Did you receive the full order?","تقبل الطلب؟ بعد التسليم عليك عمولة 2.5% من قيمة المنتجات.":"Accept the order? After delivery you owe a 2.5% commission on the products.","بدأت تجهيز الطلب؟":"Started preparing the order?","الطلب خرج للتوصيل؟":"Is the order out for delivery?","الزبون استلم الطلب؟ العمولة بتتسجل عليك هسي.":"Did the customer receive the order? The commission is recorded now.","تقييمك للمتجر":"Your shop rating",
+"بلّغ الإدارة":"Report to admin","دفعت وما وصلني الطلب":"I paid and did not get the order","المنتج مختلف عن الصورة":"Product differs from the photo","المنتج خربان أو ناقص":"Product is broken or incomplete","المتجر طلب سعر زيادة":"Shop asked for a higher price","المتجر ما بيرد":"Shop does not answer","استلمت الطلب والمتجر لغاه":"I received the order but the shop cancelled it","منتج ممنوع أو خطر":"Banned or dangerous product","منتج مقلد أو مغشوش":"Fake product","صور أو معلومات غير صحيحة":"Incorrect photos or information",
+"✓ متجرك شغال":"✓ Your shop is open","متجرك مقفول مؤقتاً":"Your shop is closed for now","الإدارة أوقفت المتجر":"The admin suspended the shop","منتظر موافقة الإدارة":"Waiting for admin approval","متجرك ما ظاهر للزبائن":"Customers cannot see your shop","ادفع العمولة عشان يرجع متجرك.":"Pay the commission to bring your shop back.","لو العمولة وصلت الحد دا، المتجر بيختفي لحدي ما تدفع:":"If the commission reaches this limit, the shop is hidden until you pay:","الطلبات":"Orders","بيانات المتجر":"Shop details","ما في طلبات لسه.":"No orders yet.","أضف منتج":"Add product","أوقفته الإدارة":"Removed by admin","مخفي":"Hidden","تعديل":"Edit","إظهار":"Show","إخفاء":"Hide","تعديل بيانات المتجر":"Edit shop details","اقفل المتجر مؤقتاً":"Close the shop for now","افتح المتجر":"Open the shop","شوف متجرك زي الزبون":"See your shop as a customer","بدأت التجهيز":"Start preparing","الزبون:":"Customer:","العنوان:":"Address:","ملاحظات:":"Notes:","اتأكد إن المبلغ وصل حسابك من تطبيق البنك، ما من صورة الإشعار.":"Check in your bank app that the money arrived, not from a receipt photo.","اطلب عربية من إشحن":"Request a vehicle from Freight","تقييم الزبون:":"Customer rating:",
+"افتح متجرك مجاناً، واعرض بضاعتك لكل السودان. الزبون بيدفع ليك مباشرة، وعليك عمولة 2.5% بعد التسليم بس.":"Open your shop for free and show your goods to all of Sudan. Customers pay you directly, and you owe a 2.5% commission only after delivery.","اسم المتجر":"Shop name","شعار أو صورة المتجر (اختياري)":"Shop logo or photo (optional)","عن المتجر (اختياري)":"About the shop (optional)","رقمك بيظهر للزبون بعد ما يرسل طلب بس.":"Your number is shown to a customer only after they order.","التوصيل: بتوصل وين وبكم؟":"Delivery: where do you deliver and for how much?","مثال: داخل الخرطوم 5000، باقي الولايات بالاتفاق":"Example: inside Khartoum 5000, other states by agreement","حسابك البنكي لاستلام التحويل (اختياري)":"Your bank account for transfers (optional)","الحساب بيظهر للزبون بعد ما تقبل طلبه بس. لو خليته فاضي، الدفع بيكون عند الاستلام.":"The account is shown only after you accept an order. If you leave it empty, payment is on delivery.","لو غيّرت الاسم أو الشعار أو الرقم، الإدارة بتراجع المتجر من جديد.":"If you change the name, logo or number, the admin reviews the shop again.","ممنوع بيع السلاح والأدوية والمخدرات والحاجات المسروقة أو المقلدة.":"Selling weapons, medicines, drugs, and stolen or fake goods is not allowed.","أقسم بالله العظيم أن أدفع 2.5% من قيمة كل طلب يتم تسليمه عمولةً لتطبيق سودان دار.":"I swear by Almighty God to pay Sudan Dar a commission of 2.5% of the value of every delivered order.","تم الحفظ. متجرك بيظهر للناس بعد موافقة الإدارة، وممكن تضيف منتجاتك من هسي.":"Saved. Your shop appears after admin approval, and you can add products now.",
+"تعديل المنتج":"Edit product","منتج جديد":"New product","صور المنتج":"Product photos","أضف صور (من 1 إلى 6)":"Add photos (1 to 6)","اسم المنتج":"Product name","التصنيف":"Category","الكمية المتوفرة":"Stock available","تحذف المنتج؟":"Delete the product?","وصل للإدارة، وبتأكد المبلغ.":"Sent to the admin, who will confirm the amount.",
+"متاجر منتظرة الموافقة":"Shops waiting for approval","ما في متاجر منتظرة.":"No shops waiting.","🚨 بلاغات السوق":"🚨 Market reports","إيقاف المنتج":"Remove product","إيقاف المتجر":"Suspend shop","المتاجر المقبولة":"Approved shops","فتح المتجر":"Open shop","متاجر موقوفة":"Suspended shops","إرجاع المتجر":"Restore shop","عمولة على متاجر محذوفة":"Commission owed by deleted shops","المتجر بيقيف لما عمولته تصل (بالجنيه)":"Shop stops when its commission reaches (SDG)","وصلتك كل العمولة الباقية على المتجر دا؟":"Did you receive all the commission this shop owes?","فتح متجري":"Open my shop","فتح مشترياتي":"Open my purchases",
+"إلكترونيات وجوالات":"Electronics and phones","ملابس وأحذية":"Clothes and shoes","عطور وتجميل":"Perfume and beauty","أجهزة منزلية":"Home appliances","أدوات منزلية":"Housewares","مواد غذائية":"Food","أطفال وألعاب":"Kids and toys","كتب وقرطاسية":"Books and stationery","مستلزمات سيارات":"Car accessories","مواد بناء":"Building materials","منتجات سودانية":"Sudanese products",
+"متجر جديد منتظر موافقتك":"A new shop is waiting for approval","متجر عدّل بياناته، راجعه":"A shop changed its details, review it","متجر حوّل العمولة، أكدها":"A shop sent the commission, confirm it","طلب جديد في متجرك":"New order in your shop","المتجر قبل طلبك":"The shop accepted your order","طلبك قيد التجهيز":"Your order is being prepared","طلبك خرج للتوصيل":"Your order is out for delivery","تم تسليم طلبك":"Your order was delivered","المتجر ألغى طلبك":"The shop cancelled your order","الزبون ألغى الطلب":"The customer cancelled the order","الزبون أكد الاستلام":"The customer confirmed receipt","🚨 بلاغ عن متجر":"🚨 Shop report","الإدارة وافقت على متجرك":"The admin approved your shop","الإدارة أوقفت متجرك":"The admin suspended your shop","الإدارة أكدت استلام العمولة":"The admin confirmed the commission",
+"سجّل دخولك أول":"Log in first","حسابك موقوف، تواصل مع الإدارة":"Your account is suspended, contact the admin","الصورة ما صحيحة":"The photo is not valid","لازم توافق على العمولة":"You must agree to the commission","افتح متجرك أول":"Open your shop first","وصلت أقصى عدد منتجات":"You reached the maximum number of products","المنتج ما موجود أو أوقفته الإدارة":"The product does not exist or was removed by the admin","ما بتقدر تطلب من متجرك":"You cannot order from your own shop","المتجر دا بيقبل الدفع عند الاستلام بس":"This shop accepts cash on delivery only","عندك 5 طلبات منتظرة، ألغي واحد أول":"You have 5 waiting orders, cancel one first","الكمية ما صحيحة":"The quantity is not valid","في منتج ما عاد متوفر، راجع السلة":"A product is no longer available, check your cart","الكمية المطلوبة ما متوفرة، راجع السلة":"Not enough stock, check your cart","السعر اتغير، راجع السلة":"The price changed, check your cart","الطلب ما موجود":"Order not found","حالة الطلب اتغيرت، حدّث الصفحة":"The order status changed, refresh the page","ما بتقدر تقيّم الطلب دا":"You cannot rate this order","المتجر ما موجود":"Shop not found","وصل بلاغك قبل كدا":"You already sent this report","بلاغات كثيرة، حاول بكرة":"Too many reports, try tomorrow","العمولة اتغيرت، حدّث الصفحة":"The commission changed, refresh the page"});
 function tr(s){
   if(lang!=='en'||!/[\u0600-\u06FF]/.test(s))return s;
   const t=s.trim(); return t?s.replace(t,()=>trText(t)):s;
@@ -211,6 +231,8 @@ if(lang==='en'){
 // and this permission notice appear in all copies. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY. https://lucide.dev/license
 const ICO={
 '🚕':'<path d="M10 2h4"/><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/>',
+'🛒':'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+'🏪':'<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
 '🏠':'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
 '🚗':'<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
 '🛋':'<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/>',
@@ -316,7 +338,7 @@ async function upPhoto(file){
 const back='<button onclick="home()">رجوع</button>';
 
 // مكان الساعة والبطارية: لو الآيفون ما أدانا حجمه والصفحة مالية الشاشة كلها، بنستخدم حجم تقريبي
-const VERSION=60;
+const VERSION=61;
 let barInfo='';
 function fitBar(){
   const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)';
@@ -384,7 +406,7 @@ function drawHome(){
   // ترحيب للزائر الجديد، بيختفي لما يسجل دخوله
   app.innerHTML=topBar()+(user?'':`<div class="hero"><h2>بيع، وأجّر، واشحن في السودان</h2><p>نزّل إعلانك مجاناً، أو اكتب الدايرو وينبهك التطبيق لما يلقاه.</p><div><button class="gold" onclick="go('add')">أضف إعلانك مجاناً</button><button onclick="wanted()">🙋 اكتب طلبك</button></div></div>`)+seg(false)+
   `<div class="sect">${['',...Object.keys(CATS)].map(v=>`<button aria-pressed="${filters.cat===v}" onclick="setMain('${v}')"><span>${ICONS[v]}</span>${v||'الكل'}</button>`).join('')}</div>
-  <div class="go2"><button onclick="go('ride')">🚕 <span><b>مشوارك</b><small>تاكسي وعربيات صغيرة</small></span></button><button onclick="go('transport')">🚚 <span><b>إشحن</b><small>عفش وبضائع</small></span></button></div>
+  <div class="go2"><button class="mkbig" onclick="market()">🛒 <span><b>السوق</b><small>اشتري من متاجر السودان، أو افتح متجرك</small></span></button><button onclick="go('ride')">🚕 <span><b>مشوارك</b><small>تاكسي وعربيات صغيرة</small></span></button><button onclick="go('transport')">🚚 <span><b>إشحن</b><small>عفش وبضائع</small></span></button></div>
   ${filters.cat==='العقارات'?`<div class="cats">${[['','كل العقارات'],['شقة','شقق'],['بيت','بيوت'],['أرض','أراضي'],['مزرعة','مزارع'],['محل','محلات']].map(([v,l])=>`<button aria-pressed="${filters.type===v}" onclick="setCat('${v}')">${l}</button>`).join('')}</div>`:''}
   ${filters.type==='أرض'?`<div class="cats">${[['','كل الأراضي'],['سكنية','سكنية'],['زراعية','زراعية'],['تجارية','تجارية']].map(([v,l])=>`<button aria-pressed="${filters.use===v}" onclick="setUse('${v}')">${l}</button>`).join('')}</div>`:''}
   <form role="search" onsubmit="doSearch(event)" style="display:flex;gap:6px;margin:12px 0;padding:0;border:0;background:none">
@@ -460,7 +482,7 @@ async function openAdmin(){
   const done=a=>a.status==='تم البيع'||a.status==='تم التأجير';
   const bank=await getBank();
   const deeds=await deedSection();
-  const moving=await transportAdmin();
+  const moving=await marketAdmin()+await transportAdmin();
   const ads_=await wantAdmin()+await starAdmin()+await pushAdmin()+await bannerAdmin(), backup=await backupAdmin();
   const reports=await reportSection(), debts=await debtSection(), banned=await bannedSection();
   if(t!==turn)return;
@@ -612,6 +634,10 @@ async function backupNow(btn){
   btn.disabled=true;
   const {data,error}=await sb.rpc('admin_backup');
   if(error){btn.disabled=false;return alert(error.message)}
+  // جداول السوق جزء من النسخة، ولو ما اتجابت ما بنعتبر النسخة كاملة
+  const mkt=await sb.rpc('admin_market_backup');
+  if(mkt.error&&!/find the function/.test(mkt.error.message)){btn.disabled=false;return alert(mkt.error.message)}
+  Object.assign(data.tables,mkt.data||{});
   const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
   a.href=url;a.download='sudandar-backup-'+new Date().toISOString().slice(0,10)+'.json';
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
@@ -861,7 +887,7 @@ function redrawFace(){const el=document.getElementById('myFace');if(el)el.innerH
 function profile(){
   const name=user.user_metadata?.name||'';
   app.innerHTML=`<h2>حسابي</h2>
-  <div class="menu"><button onclick="myAds()">📋 إعلاناتي</button><button onclick="wanted(true)">🙋 طلباتي (مطلوب)</button><button onclick="payPage()">💰 دفع العمولة</button>${admin?'<button onclick="openAdmin()">🛠️ لوحة الإدارة</button><button onclick="usersLog()">👥 سجل المستخدمين</button>':''}</div>
+  <div class="menu"><button onclick="myAds()">📋 إعلاناتي</button><button onclick="wanted(true)">🙋 طلباتي (مطلوب)</button><button onclick="myOrders()">🛒 مشترياتي من السوق</button><button onclick="myShop()">🏪 متجري</button><button onclick="payPage()">💰 دفع العمولة</button>${admin?'<button onclick="openAdmin()">🛠️ لوحة الإدارة</button><button onclick="usersLog()">👥 سجل المستخدمين</button>':''}</div>
   <h2>ملفي الشخصي</h2><form onsubmit="saveName(event)" style="text-align:center"><div id="myFace">${facePart()}</div>
   <input id="pic" type="file" accept="image/*" hidden onchange="savePic(this)">
   <label style="text-align:start">الاسم<input name="name" maxlength="40" autocomplete="name" value="${esc(name)}" required></label>
@@ -1199,19 +1225,19 @@ const seenAt=()=>{try{return localStorage.getItem('seen_'+user.id)||''}catch{ret
 async function countNotes(){
   checkTrip();
   if(!user){unread=0;return drawNav()}
-  const {data}=await sb.rpc('my_notifications'); const seen=seenAt();
+  const {data}=await allNotes(); const seen=seenAt();
   const n=(data||[]).filter(x=>!seen||new Date(x.at)>new Date(seen)).length;
   unread=n;drawNav();
 }
 async function notifications(){
-  const t=turn,{data,error}=await sb.rpc('my_notifications'); if(t!==turn)return; if(error)return alert(error.message);
+  const t=turn,{data,error}=await allNotes(); if(t!==turn)return; if(error)return alert(error.message);
   unread=0;drawNav();
   const seen=seenAt(), text={'سؤال':'سؤال جديد في إعلانك','مناسب':'🎯 إعلان يناسب طلبك','مطلوب':'🙋 زول طالب حاجة زي إعلانك','طلب جديد':'طلب "مطلوب" منتظر موافقتك','طلب شحن':'طلب شحن جديد قريب منك','طلب مشوار':'مشوار جديد قريب منك','قبول شحن':'سواق قبل طلبك، رقمه','قبول مشوار':'سواق قبل طلبك، رقمه','سواق':'سواق جديد منتظر موافقتك','تم توصيل':'✅ تم التوصيل','بلاغ سواق':'🚨 بلاغ عن سواق','دفع سواق':'سواق حوّل العمولة، أكدها','رد':'صاحب الإعلان رد عليك','مستخدم':'مستخدم جديد سجّل'};
   app.innerHTML=`${back}<h2>الإشعارات</h2><div id="pushBox"></div>`+((data||[]).map(x=>{
     const fresh=!seen||new Date(x.at)>new Date(seen);
     return `<div style="border:1px solid #dde5e0;border-radius:12px;padding:10px;margin:8px 0">
-    <b>${fresh?'● ':''}${text[x.kind]}</b>${x.title?`<br><small translate="no">${esc(x.title)}</small>`:''}<p style="margin:6px 0"><bdi translate="no">${esc(x.body)}</bdi></p><small>${day(x.at)}</small>
-    ${x.kind==='مطلوب'?`<br><button onclick="openWant(${x.listing_id})">فتح الطلب</button>`:x.kind==='طلب جديد'?'<br><button onclick="openAdmin()">لوحة الإدارة</button>':x.listing_id?`<br><button onclick="openAd(${x.listing_id})">فتح الإعلان</button>`:''}${x.kind.includes('شحن')?`<br><button onclick="go('transport')">فتح إشحن</button>`:x.kind.includes('مشوار')?`<br><button onclick="go('ride')">فتح مشوارك</button>`:''}${['سواق','تم توصيل','بلاغ سواق','دفع سواق'].includes(x.kind)?'<br><button onclick="openAdmin()">لوحة الإدارة</button>':''}</div>`}).join('')||'<p>ما في إشعارات.</p>');
+    <b>${fresh?'● ':''}${esc(x.head||text[x.kind])}</b>${x.title?`<br><small translate="no">${esc(x.title)}</small>`:''}<p style="margin:6px 0"><bdi translate="no">${esc(x.body)}</bdi></p><small>${day(x.at)}</small>
+    ${x.kind==='مطلوب'?`<br><button onclick="openWant(${x.listing_id})">فتح الطلب</button>`:x.kind==='طلب جديد'?'<br><button onclick="openAdmin()">لوحة الإدارة</button>':x.listing_id?`<br><button onclick="openAd(${x.listing_id})">فتح الإعلان</button>`:''}${x.kind.includes('شحن')?`<br><button onclick="go('transport')">فتح إشحن</button>`:x.kind.includes('مشوار')?`<br><button onclick="go('ride')">فتح مشوارك</button>`:''}${{'سوق بائع':'<br><button onclick="myShop(\'orders\')">فتح متجري</button>','سوق مشتري':'<br><button onclick="myOrders()">فتح مشترياتي</button>','سوق إدارة':'<br><button onclick="openAdmin()">لوحة الإدارة</button>'}[x.kind]||''}${['سواق','تم توصيل','بلاغ سواق','دفع سواق'].includes(x.kind)?'<br><button onclick="openAdmin()">لوحة الإدارة</button>':''}</div>`}).join('')||'<p>ما في إشعارات.</p>');
   if(data?.length)try{localStorage.setItem('seen_'+user.id,data[0].at)}catch{}
   pushBox();
 }
@@ -1233,6 +1259,9 @@ async function shareAd(id){
 function openShared(){
   const q=new URLSearchParams(location.search),page={transport,ride:rides,notes:notifications,admin:openAdmin}[q.get('go')];
   if(page){history.replaceState(null,'','/');turn++;drawNav({transport:'transport',ride:'ride',notes:'notes',admin:'me'}[q.get('go')]);return user?page():login()}
+  const shop=Number(q.get('shop'));
+  if(shop){history.replaceState(null,'','/');return shopPage(shop)}
+  if(q.get('go')==='market'){history.replaceState(null,'','/');return market()}
   const want=Number(q.get('want'));
   if(want){history.replaceState(null,'','/');return openWant(want)}
   const id=Number(q.get('ad')||q.get('id'));
@@ -1575,6 +1604,281 @@ async function removeBanner(id,path){
   const {error}=await sb.from('banners').delete().eq('id',id);
   if(error)return alert(error.message);
   await sb.storage.from('photos').remove([path]);openAdmin();
+}
+
+// ===== السوق: متاجر صغيرة جوه سودان دار =====
+// الدفع مباشر بين الزبون والمتجر، والعمولة بتتسجل على المتجر بعد التسليم
+const MCATS=['إلكترونيات وجوالات','ملابس وأحذية','عطور وتجميل','أجهزة منزلية','أدوات منزلية','مواد غذائية','أطفال وألعاب','كتب وقرطاسية','مستلزمات سيارات','مواد بناء','منتجات سودانية','أخرى'];
+const OFLOW=['جديد','مقبول','قيد التجهيز','خرج للتوصيل','تم التسليم'];
+const mkF={q:'',cat:'',state:'',shops:false};
+let mkRows=[],mkShop=null,mkMine=null,mkOrders=[],mkTab='orders',mkEdit=null,mkLogo='';
+// السلة محفوظة في التلفون: لكل متجر سلة براها
+let mkCart={};
+try{mkCart=JSON.parse(localStorage.getItem('mk_cart'))||{}}catch{}
+const mkSave=()=>{for(const k in mkCart)if(!mkCart[k].items.length)delete mkCart[k];try{localStorage.setItem('mk_cart',JSON.stringify(mkCart))}catch{}};
+const mkCount=()=>Object.values(mkCart).reduce((n,c)=>n+c.items.reduce((m,i)=>m+i.q,0),0);
+const mkTotal=c=>c.items.reduce((n,i)=>n+i.price*i.q,0);
+const mkBack=f=>`<button onclick="${f}">رجوع</button>`;
+const mkPic=p=>p?img(thumb(p)):'<span class="noimg">بدون صورة</span>';
+const mkStars=s=>Number(s.rated)?starText(s.stars,s.rated):'<small>متجر جديد</small>';
+const mkOpen=(title,back_)=>{const t=++turn;drawNav('home');app.innerHTML=`${back_}<h2>${title}</h2><p>جاري التحميل...</p>`;scrollTo(0,0);return t};
+const mkFail=e=>{app.lastElementChild.textContent=/find the function|does not exist/.test(e.message)?'السوق لسه ما اتجهز من الإدارة':arabicMk(e.message)};
+// رسائل قاعدة البيانات بالعربي بتظهر زي ما هي
+const arabicMk=m=>/[\u0600-\u06FF]/.test(m)?m:/check constraint/.test(m)?'في خانة ما صحيحة، راجع البيانات':arabic(m);
+
+async function market(){
+  const t=++turn;drawNav('home');
+  app.innerHTML=`${mkBack("go('home')")}<h2>🛒 السوق</h2>
+  <div class="menu mk3"><button onclick="cartPage()">🛒 السلة${mkCount()?` (${mkCount()})`:''}</button><button onclick="${user?'myOrders()':'login()'}">📋 مشترياتي</button><button onclick="${user?'myShop()':'login()'}">🏪 متجري</button></div>
+  <div class="seg"><button aria-pressed="${!mkF.shops}" onclick="mkF.shops=false;market()">المنتجات</button><button aria-pressed="${mkF.shops}" onclick="mkF.shops=true;market()">المتاجر</button></div>
+  ${mkF.shops?'':`<form role="search" onsubmit="event.preventDefault();mkF.q=this.q.value.trim();this.q.blur();mkLoad()" style="display:flex;gap:6px;margin:12px 0 0;padding:0;border:0;background:none"><input name="q" type="search" enterkeyhint="search" aria-label="كلمة البحث" placeholder="ابحث عن منتج أو متجر" value="${esc(mkF.q)}" style="flex:1;min-width:0;margin:0"><button class="main">بحث</button></form>
+  <div class="cats">${['',...MCATS].map((c,i)=>`<button aria-pressed="${mkF.cat===c}" onclick="mkF.cat=['',...MCATS][${i}];market()">${c||'الكل'}</button>`).join('')}</div>`}
+  <label><select aria-label="الولاية" onchange="mkF.state=this.value;mkLoad()"><option value="">كل الولايات</option>${pick(STATES,mkF.state)}</select></label><div id="mkList"><p>جاري التحميل...</p></div>`;
+  scrollTo(0,0);checkTrip();return mkLoad(false,t);
+}
+async function mkLoad(more_,t=++turn){
+  if(!more_)mkRows=[];
+  const {data,error}=mkF.shops?await sb.rpc('market_shops',{p_state:mkF.state}):await sb.rpc('market_feed',{p_q:mkF.q,p_cat:mkF.cat,p_state:mkF.state,p_from:mkRows.length});
+  const el=document.getElementById('mkList');if(t!==turn||!el)return;
+  if(error){el.innerHTML='<p></p>';return mkFailIn(el,error)}
+  if(mkF.shops){el.innerHTML=data.map(s=>`<button class="want mkrow" onclick="shopPage(${s.id})">${s.logo?img(s.logo):'<span class="noimg">🏪</span>'}<span><b translate="no">${esc(s.name)}</b><small>${esc(s.state)}، <span translate="no">${esc(s.city)}</span></small><small>عدد المنتجات: ${s.products}</small>${mkStars(s)}</span></button>`).join('')||mkEmpty();return}
+  const next=data.length>20;mkRows.push(...data.slice(0,20));
+  el.innerHTML=mkRows.length?`<div id="list">${mkRows.map(mkCard).join('')}</div>${next?'<button class="wide" onclick="mkLoad(true)">عرض المزيد</button>':''}`:mkEmpty();
+}
+const mkFailIn=(el,e)=>{el.firstElementChild.textContent=/find the function|does not exist/.test(e.message)?'السوق لسه ما اتجهز من الإدارة':arabicMk(e.message)};
+const mkEmpty=()=>`<div style="text-align:center;padding:20px 0"><p>${mkF.q||mkF.cat||mkF.state?'ما لقينا حاجة بالمواصفات دي. غيّر البحث.':'لسه ما في متاجر هنا. افتح أول متجر!'}</p><button class="gold" onclick="${user?'myShop()':'login()'}">🏪 افتح متجرك</button></div>`;
+const mkCard=p=>`<button class="ad" onclick="shopPage(${p.shop_id||mkShop?.id},${p.id})">${mkPic(p.photo)}<span class="info"><b translate="no">${esc(p.name)}</b><span class="price">${money(p.price)}</span>${p.stock?'':'<small>خلص</small>'}${p.shop?`<small translate="no">${esc(p.shop)}</small><small>${esc(p.state)}</small>`:''}</span></button>`;
+
+async function shopPage(id,product){
+  const t=mkOpen('🏪 المتجر',mkBack('market()'));
+  const {data:s,error}=await sb.rpc('market_shop',{p_id:id});if(t!==turn)return;
+  if(error)return mkFail(error);
+  if(!s){app.lastElementChild.textContent='المتجر ما ظاهر حالياً';return}
+  mkShop=s;product?productPage(product):drawShop();
+}
+function drawShop(){
+  const s=mkShop,url='https://sudandar.pages.dev/?shop='+s.id;turn++;
+  app.innerHTML=`${mkBack('market()')} <button onclick="cartPage()">🛒 السلة${mkCount()?` (${mkCount()})`:''}</button><div class="head mkrow">${s.logo?img(s.logo):'<span class="noimg">🏪</span>'}<div><h2 translate="no">${esc(s.name)}</h2><small>${esc(s.state)}، <span translate="no">${esc(s.city)}</span></small><br>${mkStars(s)}<br><small>طلبات مكتملة: ${s.sold}</small></div></div>
+  ${s.open?'':'<p><b>المتجر ما بيستقبل طلبات حالياً.</b></p>'}${s.about?`<p translate="no" style="white-space:pre-line">${esc(s.about)}</p>`:''}${s.delivery?`<p>🚚 <b>التوصيل</b><br><span translate="no" style="white-space:pre-line">${esc(s.delivery)}</span></p>`:''}
+  <div class="contact"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(s.name+'\n'+url)}">📤 مشاركة في واتساب</a></div>
+  ${s.products.length?`<div id="list">${s.products.map(mkCard).join('')}</div>`:'<p>ما في منتجات لسه.</p>'}`;
+  scrollTo(0,0);
+}
+function productPage(id){
+  const s=mkShop,p=s.products.find(p=>p.id===id);if(!p)return drawShop();turn++;
+  const can=s.open&&p.stock>0&&!s.mine;
+  app.innerHTML=`${mkBack('market()')} <button onclick="cartPage()">🛒 السلة${mkCount()?` (${mkCount()})`:''}</button>${gallery(p.photos)}<div class="head"><h2 translate="no">${esc(p.name)}</h2><p class="price">${money(p.price)}</p><span class="tag">${esc(p.cat)}</span> <small>${p.stock?`المتوفر: ${p.stock}`:'خلص'}</small></div>
+  ${p.about?`<p translate="no" style="white-space:pre-line">${esc(p.about)}</p>`:''}
+  <button class="want" onclick="drawShop()"><span>🏪 <b translate="no">${esc(s.name)}</b></span><small>${esc(s.state)}، <span translate="no">${esc(s.city)}</span></small>${mkStars(s)}</button>
+  ${s.delivery?`<p>🚚 <b>التوصيل</b><br><span translate="no" style="white-space:pre-line">${esc(s.delivery)}</span></p>`:''}
+  ${s.open?'':'<p><b>المتجر ما بيستقبل طلبات حالياً.</b></p>'}
+  ${s.mine?'':`<button class="danger" onclick="mkReport(null,${p.id})">إبلاغ عن المنتج</button>`}
+  ${can?`<div class="contact cta"><button class="gold" onclick="addCart(${p.id},this)">🛒 أضف للسلة</button><button class="main" onclick="addCart(${p.id});checkout(${s.id})">اطلب الآن</button></div>`:''}`;
+  scrollTo(0,0);
+}
+function addCart(id,btn){
+  const s=mkShop,p=s.products.find(p=>p.id===id),c=mkCart[s.id]??={name:s.name,items:[]},i=c.items.find(i=>i.id===id);
+  if(i){if(btn){if(i.q>=p.stock)return alert('دي كل الكمية المتوفرة');i.q++}}else c.items.push({id,name:p.name,price:p.price,photo:p.photo,stock:p.stock,q:1});
+  mkSave();if(btn){const b=btn;b.textContent='✓ في السلة';setTimeout(()=>{if(b.isConnected)productPage(id)},700)}
+}
+function cartPage(){
+  turn++;drawNav('home');const list=Object.entries(mkCart);
+  app.innerHTML=`${mkBack('market()')}<h2>🛒 السلة</h2>`+(list.map(([id,c])=>box(`<b>🏪 <span translate="no">${esc(c.name)}</span></b>${mkLines(id,c)}<p>المجموع: <b class="price">${money(mkTotal(c))}</b></p><button class="main wide" onclick="${user?`checkout(${Number(id)})`:'login()'}">إتمام الطلب</button>`)).join('')||'<p>السلة فاضية.</p>')+(list.length>1?'<p><small>كل متجر بتطلب منه براهو.</small></p>':'');
+  scrollTo(0,0);
+}
+const mkLines=(id,c)=>c.items.map(i=>`<div class="mkline">${mkPic(i.photo)}<span><b translate="no">${esc(i.name)}</b><small>${money(i.price)}</small></span><span class="mkq"><button aria-label="نقص" onclick="cartQ(${Number(id)},${i.id},-1)">−</button><b>${i.q}</b><button aria-label="زيد" onclick="cartQ(${Number(id)},${i.id},1)">+</button></span></div>`).join('');
+function cartQ(shop,id,n){
+  const c=mkCart[shop],i=c.items.find(i=>i.id===id);
+  if(n>0&&i.q>=i.stock)return alert('دي كل الكمية المتوفرة');
+  i.q+=n;if(i.q<1)c.items=c.items.filter(x=>x!==i);mkSave();cartPage();
+}
+async function checkout(id){
+  if(!user)return login();
+  const t=mkOpen('إتمام الطلب',mkBack('cartPage()'));
+  const {data:s,error}=await sb.rpc('market_shop',{p_id:id});if(t!==turn)return;
+  if(error)return mkFail(error);
+  if(!s?.open){app.lastElementChild.textContent='المتجر ما بيستقبل طلبات حالياً';return}
+  // نراجع الأسعار والكميات قبل ما يأكد
+  const c=mkCart[id];if(!c)return cartPage();let changed=false;
+  c.items=c.items.filter(i=>{const p=s.products.find(p=>p.id===i.id);if(!p||!p.stock){changed=true;return false}if(p.price!==i.price||p.stock<i.q)changed=true;i.price=p.price;i.stock=p.stock;i.q=Math.min(i.q,p.stock);return true});
+  mkSave();if(!c.items.length){alert('المنتجات دي خلصت');return cartPage()}
+  let old={};try{old=JSON.parse(localStorage.getItem('mk_to'))||{}}catch{}
+  app.innerHTML=`${mkBack('cartPage()')}<h2>إتمام الطلب</h2>${changed?'<p>⚠️ <b>في سعر أو كمية اتغيرت، راجع الطلب.</b></p>':''}
+  ${box(`<b>🏪 <span translate="no">${esc(s.name)}</span></b><br>${c.items.map(i=>`<span translate="no">${esc(i.name)}</span> × ${i.q} <small>${money(i.price*i.q)}</small>`).join('<br>')}<p>المجموع: <b class="price">${money(mkTotal(c))}</b></p><small>سعر التوصيل ما محسوب هنا، بتتفق عليه مع المتجر.</small>${s.delivery?`<br><span translate="no" style="white-space:pre-line">${esc(s.delivery)}</span>`:''}`)}
+  <form onsubmit="sendOrder(event,${s.id})">
+  <label>اسمك<input name="name" minlength="2" maxlength="60" autocomplete="name" value="${esc(old.name||user.user_metadata?.name)}" required></label>
+  <label>رقم تلفونك<input name="phone" type="tel" minlength="6" maxlength="20" autocomplete="tel" value="${esc(old.phone)}" required></label>
+  <label>الولاية${stateSelect('state',old.state)}</label>
+  <label>العنوان (المدينة والحي وأقرب معلم)<textarea name="address" minlength="3" maxlength="300" required>${esc(old.address)}</textarea></label>
+  <label>طريقة الدفع<select name="pay"><option>عند الاستلام</option>${s.has_bank?'<option>تحويل بنكي</option>':''}</select></label>
+  ${s.has_bank?'<p><small>حساب المتجر بيظهر ليك بعد ما يقبل الطلب. التحويل بيمشي للمتجر مباشرة، وسودان دار ما بتستلم المبلغ وما بتقدر ترجّعه. لو ما متأكد من المتجر، اختار الدفع عند الاستلام.</small></p>':''}
+  <label>ملاحظات للمتجر (اختياري)<textarea name="note" maxlength="400"></textarea></label>
+  <p><small>اسمك ورقمك وعنوانك بيظهروا للمتجر دا والإدارة بس.</small></p><button class="gold wide">أرسل الطلب</button></form>`;
+  scrollTo(0,0);
+}
+async function sendOrder(e,id){
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),c=mkCart[id],btn=e.submitter;if(!c)return cartPage();btn.disabled=true;
+  const {data,error}=await sb.rpc('market_order',{p_shop:id,p_items:c.items.map(i=>({id:i.id,q:i.q})),p_name:f.name,p_phone:f.phone,p_state:f.state,p_address:f.address,p_note:f.note,p_pay:f.pay,p_total:mkTotal(c)});
+  if(error){btn.disabled=false;alert(arabicMk(error.message));if(/راجع السلة/.test(error.message))checkout(id);return}
+  try{localStorage.setItem('mk_to',JSON.stringify({name:f.name,phone:f.phone,state:f.state,address:f.address}))}catch{}
+  delete mkCart[id];mkSave();alert('وصل طلبك للمتجر');myOrders();
+}
+// تتبع الطلب بالمراحل
+const mkTrack=o=>o.status==='ملغي'?`<p><b style="color:#c62828">ملغي</b>${o.reason?`<br>السبب: <span translate="no">${esc(o.reason)}</span>`:''}</p>`:`<ol class="track">${OFLOW.map((s,i)=>{const at=o.log.find(l=>l.s===s)?.at,done=i<=OFLOW.indexOf(o.status);return `<li class="${done?'done':''}"><span>${s}</span>${at?`<small translate="no">${new Date(at).toLocaleString(lang==='en'?'en-GB':'ar-EG-u-nu-latn',{day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit'})}</small>`:''}</li>`}).join('')}</ol>`;
+const mkItems=o=>o.items.map(i=>`<span translate="no">${esc(i.name)}</span> × ${i.q} <small>${money(i.price*i.q)}</small>`).join('<br>')+`<br>المجموع: <b class="price">${money(o.total)}</b><br>الدفع: ${esc(o.pay)}`;
+async function myOrders(){
+  if(!user)return login();
+  const t=mkOpen('📋 مشترياتي',mkBack('market()'));
+  const {data,error}=await sb.rpc('my_orders');if(t!==turn)return;if(error)return mkFail(error);
+  mkOrders=data;
+  app.innerHTML=`${mkBack('market()')} <button onclick="myOrders()">تحديث</button><h2>📋 مشترياتي</h2>`+(data.map(o=>box(`<b>🏪 <span translate="no">${esc(o.shop_name)}</span></b> <small translate="no">#${o.id}</small><br>${mkItems(o)}${mkTrack(o)}`+
+    (o.bank?`<p><b>حوّل للمتجر على الحساب دا:</b><br><span translate="no" style="white-space:pre-line">${esc(o.bank)}</span><br><small>اتأكد من اسم صاحب الحساب قبل التحويل، واحتفظ بإشعار التحويل.</small></p>`:'')+
+    (o.status==='ملغي'?'':'رقم المتجر:'+call(o.shop_phone))+
+    (['مقبول','قيد التجهيز','خرج للتوصيل'].includes(o.status)?`<button class="main wide" onclick="orderAct(${o.id},'receive')">✓ استلمت الطلب</button>`:'')+
+    (o.status==='جديد'?`<button class="danger" onclick="orderAct(${o.id},'cancel')">إلغاء الطلب</button> `:'')+
+    (o.status==='تم التسليم'?(o.stars?`تقييمك: <span translate="no">${'★'.repeat(o.stars)}</span><br>`:`<p>قيّم المتجر:</p><div class="rate">${[1,2,3,4,5].map(n=>`<button aria-label="${n} من 5" onclick="rateShop(${o.id},${n})">${n} ★</button>`).join('')}</div>`):'')+
+    (o.status==='جديد'||!o.shop_id?'':o.reported?'<small>وصل بلاغك للإدارة</small>':`<button onclick="mkReport(${o.id})">عندي مشكلة في الطلب</button>`))).join('')||'<p>ما طلبت حاجة لسه.</p>');
+}
+async function orderAct(id,action,mine){
+  let reason=null;
+  if(action==='cancel'&&mine){reason=prompt(tr('اكتب سبب الإلغاء، الزبون بيشوفه'));if(reason===null)return}
+  else if(!confirm({cancel:'تلغي الطلب؟',receive:'استلمت الطلب كامل؟',accept:'تقبل الطلب؟ بعد التسليم عليك عمولة 2.5% من قيمة المنتجات.',prepare:'بدأت تجهيز الطلب؟',ship:'الطلب خرج للتوصيل؟',deliver:'الزبون استلم الطلب؟ العمولة بتتسجل عليك هسي.'}[action]))return;
+  const {error}=await sb.rpc('order_action',{p_id:id,p_action:action,p_reason:reason});
+  if(error)alert(arabicMk(error.message));mine?myShop():myOrders();
+}
+async function rateShop(id,n){
+  if(!confirm(`${tr('تقييمك للمتجر')}: ${n}/5\n${tr('ما بتقدر تغيّره بعدين.')}`))return;
+  const {error}=await sb.rpc('rate_shop',{p_order:id,p_stars:n});
+  if(error)return alert(arabicMk(error.message));alert('شكراً على تقييمك');myOrders();
+}
+function mkReport(order,product){
+  if(!user)return login();
+  app.innerHTML=`${mkBack(order?'myOrders()':'drawShop()')}<h2>بلّغ الإدارة</h2><form onsubmit="sendMkReport(event,${order||null},${product||null})">
+  <label>السبب<select name="reason" required><option value="">اختر</option>${options(order?['دفعت وما وصلني الطلب','المنتج مختلف عن الصورة','المنتج خربان أو ناقص','المتجر طلب سعر زيادة','المتجر ما بيرد','استلمت الطلب والمتجر لغاه','سبب تاني']:['منتج ممنوع أو خطر','منتج مقلد أو مغشوش','صور أو معلومات غير صحيحة','محتوى مسيء','سبب تاني'])}</select></label>
+  <label>تفاصيل (اختياري)<textarea name="note" maxlength="400"></textarea></label><button class="main">إرسال البلاغ</button></form>`;scrollTo(0,0);
+}
+async function sendMkReport(e,order,product){
+  e.preventDefault();const f=e.target.elements,btn=e.submitter;btn.disabled=true;
+  const {error}=await sb.rpc('report_market',{p_order:order,p_product:product,p_reason:f.reason.value,p_note:f.note.value});
+  btn.disabled=false;if(error)return alert(arabicMk(error.message));
+  alert('وصل بلاغك للإدارة، شكراً');order?myOrders():drawShop();
+}
+// ===== متجري =====
+async function myShop(tab_=mkTab){
+  if(!user)return login();mkTab=tab_;
+  const t=mkOpen('🏪 متجري',mkBack('market()'));
+  const {data,error}=await sb.rpc('my_shop');if(t!==turn)return;if(error)return mkFail(error);
+  mkMine=data;if(!data)return shopForm();
+  const s=data.shop,stop=Number(s.debt)>=Number(s.debt_limit),open_=data.orders.filter(o=>!['تم التسليم','ملغي'].includes(o.status)).length;
+  app.innerHTML=`${mkBack('market()')} <button onclick="myShop()">تحديث</button><div class="head mkrow">${s.logo?img(s.logo):'<span class="noimg">🏪</span>'}<div><h2 translate="no">${esc(s.name)}</h2><p>${s.approved?(s.active?'✓ متجرك شغال':'متجرك مقفول مؤقتاً'):s.rejected?'الإدارة أوقفت المتجر':'منتظر موافقة الإدارة'}</p></div></div>
+  ${s.debt>0?box(`${stop?'<b style="color:#c62828">متجرك ما ظاهر للزبائن</b><br>':''}عليك عمولة: <b class="price" translate="no">${money(s.debt)}</b><br><small>${stop?'ادفع العمولة عشان يرجع متجرك.':'لو العمولة وصلت الحد دا، المتجر بيختفي لحدي ما تدفع:'}</small>${stop?'':` <small translate="no">${money(s.debt_limit)}</small>`}${s.paid_claim?'<p>✓ بلّغت الإدارة إنك دفعت، منتظر التأكيد.</p>':''}<div class="contact"><button class="gold" onclick="shopDebt()">ادفع العمولة</button></div>`):''}
+  <div class="cats">${[['orders',`الطلبات (${open_})`],['products',`المنتجات (${data.products.length})`],['info','بيانات المتجر']].map(([k,l])=>`<button aria-pressed="${k===tab_}" onclick="myShop('${k}')">${l}</button>`).join('')}</div>`+
+  (tab_==='orders'?data.orders.map(shopOrder).join('')||'<p>ما في طلبات لسه.</p>':
+  tab_==='products'?`<button class="gold wide" onclick="productForm()">➕ أضف منتج</button>`+data.products.map(p=>`<div class="mkline">${mkPic(p.photos[0])}<span><b translate="no">${esc(p.name)}</b><small>${money(p.price)}</small><small>المتوفر: ${p.stock}</small>${p.removed?'<small>أوقفته الإدارة</small>':p.hidden?'<small>مخفي</small>':''}</span><span>${p.removed?'':`<button onclick="productForm(${p.id})">تعديل</button> <button onclick="productAct(${p.id},'${p.hidden?'show':'hide'}')">${p.hidden?'إظهار':'إخفاء'}</button> <button class="danger" onclick="productAct(${p.id},'delete')">حذف</button>`}</span></div>`).join(''):
+  `<div class="menu"><button onclick="shopForm()">✏️ تعديل بيانات المتجر</button><button onclick="shopActive(${!s.active})">${s.active?'اقفل المتجر مؤقتاً':'افتح المتجر'}</button>${s.approved?`<button onclick="shopPage(${s.id})">🏪 شوف متجرك زي الزبون</button>`:''}</div>${s.approved?`<div class="contact"><a class="btn main" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(s.name+'\nhttps://sudandar.pages.dev/?shop='+s.id)}">📤 مشاركة في واتساب</a></div>`:''}`);
+}
+const shopOrder=o=>{const next={'جديد':['accept','أقبل الطلب'],'مقبول':['prepare','بدأت التجهيز'],'قيد التجهيز':['ship','خرج للتوصيل'],'خرج للتوصيل':['deliver','تم التسليم']}[o.status];
+  return box(`<b translate="no">#${o.id}</b> <small>${day(o.created_at)}</small><br>${mkItems(o)}${mkTrack(o)}الزبون: <b translate="no">${esc(o.name)}</b><br>العنوان: ${esc(o.state)}، <span translate="no">${esc(o.address)}</span>${o.note?`<br>ملاحظات: <span translate="no">${esc(o.note)}</span>`:''}`+
+  (next?call(o.phone)+(o.pay==='تحويل بنكي'&&o.status!=='جديد'?'<p>⚠️ <small>اتأكد إن المبلغ وصل حسابك من تطبيق البنك، ما من صورة الإشعار.</small></p>':'')+`<button class="main wide" onclick="orderAct(${o.id},'${next[0]}',true)">${next[1]}</button>${['مقبول','قيد التجهيز'].includes(o.status)?`<button class="wide" onclick="shipFreight(${o.id})">🚚 اطلب عربية من إشحن</button>`:''}<button class="danger wide" onclick="orderAct(${o.id},'cancel',true)">إلغاء الطلب</button>`:'')+
+  (o.status==='تم التسليم'?`<br>العمولة: <b class="price">${money(o.fee)}</b> ${o.paid?'تم التحصيل':''}${o.stars?`<br>تقييم الزبون: <span translate="no">${'★'.repeat(o.stars)}</span>`:''}`:''))};
+// يفتح طلب شحن معبّي بعنوان المتجر والزبون
+function shipFreight(id){
+  const o=mkMine.orders.find(o=>o.id===id),s=mkMine.shop;ride=false;drawNav('transport');jobForm();
+  const f=app.querySelector('form').elements;f.from_state.value=s.state;f.from_city.value=s.city;f.to_state.value=o.state;f.to_city.value=o.address.slice(0,90);f.phone.value=s.phone;
+  f.cargo.value=o.items.map(i=>`${i.name} × ${i.q}`).join('\n').slice(0,500);scrollTo(0,0);
+}
+function shopForm(){
+  const s=mkMine?.shop||{};mkLogo=s.logo||'';turn++;
+  app.innerHTML=`${mkBack(mkMine?'myShop()':'market()')}<h2>${mkMine?'بيانات المتجر':'🏪 افتح متجرك'}</h2>${mkMine?'':'<p>افتح متجرك مجاناً، واعرض بضاعتك لكل السودان. الزبون بيدفع ليك مباشرة، وعليك عمولة 2.5% بعد التسليم بس.</p>'}
+  <form onsubmit="saveShop(event)"><label>اسم المتجر<input name="name" minlength="2" maxlength="60" value="${esc(s.name)}" required></label>
+  <label>شعار أو صورة المتجر (اختياري)<input name="logo" type="file" accept="image/*"></label>
+  <label>عن المتجر (اختياري)<textarea name="about" maxlength="600">${esc(s.about)}</textarea></label>
+  <label>الولاية${stateSelect('state',s.state)}</label>
+  <label>المدينة والحي<input name="city" minlength="2" maxlength="90" value="${esc(s.city)}" required></label>
+  <label>رقم التواصل<input name="phone" type="tel" minlength="6" maxlength="20" value="${esc(s.phone)}" required></label>
+  <p><small>رقمك بيظهر للزبون بعد ما يرسل طلب بس.</small></p>
+  <label>التوصيل: بتوصل وين وبكم؟<textarea name="delivery" maxlength="300" placeholder="مثال: داخل الخرطوم 5000، باقي الولايات بالاتفاق" required>${esc(s.delivery)}</textarea></label>
+  <label>حسابك البنكي لاستلام التحويل (اختياري)<textarea name="bank" maxlength="300">${esc(s.bank)}</textarea></label>
+  <p><small>الحساب بيظهر للزبون بعد ما تقبل طلبه بس. لو خليته فاضي، الدفع بيكون عند الاستلام.</small></p>
+  ${mkMine?'<p><small>لو غيّرت الاسم أو الشعار أو الرقم، الإدارة بتراجع المتجر من جديد.</small></p>':`<p><small>ممنوع بيع السلاح والأدوية والمخدرات والحاجات المسروقة أو المقلدة.</small></p><label><input name="oath" type="checkbox" required style="display:inline;width:auto"> أقسم بالله العظيم أن أدفع 2.5% من قيمة كل طلب يتم تسليمه عمولةً لتطبيق سودان دار.</label>`}
+  <button class="main wide">${mkMine?'حفظ':'افتح المتجر'}</button></form>`;scrollTo(0,0);
+}
+async function saveShop(e){
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),file=e.target.elements.logo.files[0],btn=e.submitter;btn.disabled=true;
+  let logo=mkLogo;
+  const store=sb.storage.from('photos');
+  if(file)try{logo=`${user.id}/${crypto.randomUUID()}.jpg`;const up=await store.upload(logo,await square(file),{contentType:'image/jpeg'});if(up.error)throw up.error}
+    catch(err){btn.disabled=false;return alert('تعذر رفع الصورة: '+err.message)}
+  const {data,error}=await sb.rpc('save_shop',{p_name:f.name,p_about:f.about,p_logo:logo,p_state:f.state,p_city:f.city,p_phone:f.phone,p_delivery:f.delivery,p_bank:f.bank,p_oath:!!f.oath});
+  const extra=file?(error?logo:mkLogo):'';if(extra)await store.remove([extra]);
+  if(error){btn.disabled=false;return alert(arabicMk(error.message))}
+  alert(data==='live'?'تم الحفظ':'تم الحفظ. متجرك بيظهر للناس بعد موافقة الإدارة، وممكن تضيف منتجاتك من هسي.');myShop(mkMine?'info':'products');
+}
+async function shopActive(v){
+  const {error}=await sb.rpc('set_shop_active',{p_active:v});if(error)return alert(arabicMk(error.message));myShop();
+}
+function productForm(id){
+  const p=mkMine.products.find(p=>p.id===id)||{};mkEdit=p;edPics=(p.photos||[]).map(path=>({path}));turn++;
+  app.innerHTML=`${mkBack("myShop('products')")}<h2>${id?'تعديل المنتج':'منتج جديد'}</h2><form onsubmit="saveProduct(event)"><b>صور المنتج</b><div id="edPics" class="pics"></div>
+  <label>أضف صور (من 1 إلى 6)<input name="pics" type="file" accept="image/*" multiple onchange="addPics(this)"></label>
+  <label>اسم المنتج<input name="name" minlength="2" maxlength="120" value="${esc(p.name)}" required></label>
+  <label>التصنيف<select name="cat" required><option value="">اختر</option>${pick(MCATS,p.cat)}</select></label>
+  <label>السعر بالجنيه<input name="price" type="number" min="1" step="any" inputmode="decimal" value="${esc(p.price)}" required></label>
+  <label>الكمية المتوفرة<input name="stock" type="number" min="0" max="100000" inputmode="numeric" value="${esc(p.stock??1)}" required></label>
+  <label>وصف ومواصفات<textarea name="about" maxlength="2000">${esc(p.about)}</textarea></label><button class="main wide">حفظ</button></form>`;drawPics();scrollTo(0,0);
+}
+function addPics(input){
+  const add=[...input.files];input.value='';
+  if(edPics.length+add.length>6)alert('أقصى عدد 6 صور');
+  edPics.push(...add.slice(0,6-edPics.length).map(file=>({file,url:URL.createObjectURL(file)})));drawPics();
+}
+async function saveProduct(e){
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),btn=e.submitter;
+  if(!edPics.length)return alert('أضف صورة واحدة على الأقل');
+  const fail=m=>{btn.disabled=false;btn.textContent='حفظ';alert(m)};btn.disabled=true;btn.textContent='جاري الحفظ...';
+  try{for(const p of edPics)if(!p.path)p.path=await upPhoto(p.file)}catch(err){return fail('تعذر رفع الصورة: '+err.message)}
+  const photos=edPics.map(p=>p.path);
+  const {error}=await sb.rpc('save_product',{p_id:mkEdit.id??null,p_name:f.name,p_about:f.about,p_cat:f.cat,p_price:Number(f.price),p_stock:Number(f.stock),p_photos:photos});
+  if(error)return fail(arabicMk(error.message));
+  await dropPics((mkEdit.photos||[]).filter(p=>!photos.includes(p)));myShop('products');
+}
+const dropPics=async list=>{const all=list.flatMap(p=>[...new Set([p,thumb(p)])]);if(all.length)await sb.storage.from('photos').remove(all)};
+async function productAct(id,action){
+  if(action==='delete'&&!confirm('تحذف المنتج؟'))return;
+  const {error}=await sb.rpc('product_action',{p_id:id,p_action:action});if(error)return alert(arabicMk(error.message));
+  if(action==='delete')await dropPics(mkMine.products.find(p=>p.id===id)?.photos||[]);myShop('products');
+}
+async function shopDebt(){
+  const bank=await getBank();
+  app.innerHTML=`${mkBack('myShop()')}<h2>ادفع العمولة</h2>${box(`عليك عمولة: <b class="price" translate="no">${money(mkMine.shop.debt)}</b>`)}<h2>رقم الحساب البنكي</h2>${bank?`<p><b style="white-space:pre-line" translate="no">${esc(bank)}</b></p>`:'<p>لسه ما تمت إضافة رقم الحساب.</p>'}<p><button class="main" onclick="shopClaim()">حوّلت المبلغ</button></p>`;
+}
+async function shopClaim(){
+  const note=prompt(tr('اكتب رقم العملية من إشعار التحويل'));if(note===null)return;
+  const {error}=await sb.rpc('shop_claim_paid',{p_note:note});if(error)return alert(arabicMk(error.message));
+  alert('وصل للإدارة، وبتأكد المبلغ.');myShop();
+}
+// ===== لوحة الإدارة =====
+async function marketAdmin(){
+  const {data,error}=await sb.rpc('admin_market');if(error||!data?.shops)return '';
+  const who=s=>`<div class="mkrow">${s.logo?img(s.logo):'<span class="noimg">🏪</span>'}<div><b translate="no">${esc(s.name)}</b><br>${esc(s.state)}، <span translate="no">${esc(s.city)}</span><br><bdi dir="ltr">${esc(s.phone)}</bdi></div></div>${s.about?`<span translate="no">${esc(s.about)}</span><br>`:''}عدد المنتجات: ${s.products}<br>`;
+  const wait=data.shops.filter(s=>!s.approved&&!s.rejected),ok=data.shops.filter(s=>s.approved),off=data.shops.filter(s=>s.rejected);
+  const debt=s=>s.debt>0?`الباقي عليه: <b class="price">${money(s.debt)}</b><br>${s.paid_claim?`<b>قال إنه حوّل المبلغ.</b> رقم العملية: <span translate="no">${esc(s.paid_note||'-')}</span><br>`:''}<button onclick="shopPaid(${s.id},${Number(s.debt)})">تم تحصيل كل العمولة</button> `:'';
+  return '<h2>🏪 متاجر منتظرة الموافقة</h2>'+(wait.map(s=>box(who(s)+debt(s)+`<button class="main" onclick="reviewShop(${s.id},true)">موافقة</button> <button onclick="reviewShop(${s.id},false)">رفض</button>`)).join('')||'<p>ما في متاجر منتظرة.</p>')+
+  (data.reports.length?'<h2>🚨 بلاغات السوق</h2>'+data.reports.map(r=>box(`<b>${esc(r.reason)}</b><br><span translate="no">${esc(r.note)}</span><br>المتجر: <b translate="no">${esc(r.shop)}</b> <bdi dir="ltr">${esc(r.shop_phone)}</bdi>${r.product_name?`<br>المنتج: <span translate="no">${esc(r.product_name)}</span>`:''}${r.order_id?`<br>الطلب: <span translate="no">#${r.order_id}</span> ${esc(r.status)}<br>جوال الزبون: <bdi dir="ltr">${esc(r.buyer_phone)}</bdi>`:''}<br>${r.product_id?`<button class="danger" onclick="closeMk(${r.id},true)">إيقاف المنتج</button> `:''}${r.approved?`<button class="danger" onclick="reviewShop(${r.shop_id},false)">إيقاف المتجر</button> `:''}<button onclick="closeMk(${r.id},false)">إغلاق البلاغ</button>`)).join(''):'')+
+  (ok.length?'<h2>المتاجر المقبولة</h2>'+ok.map(s=>box(who(s)+`طلبات مكتملة: ${s.sold}<br>طلبات ملغية: ${s.cancelled}<br>المبيعات: ${money(s.sales)}<br>${debt(s)}<button onclick="shopPage(${s.id})">فتح المتجر</button> <button class="danger" onclick="reviewShop(${s.id},false)">إيقاف المتجر</button>`)).join(''):'')+
+  (off.length?'<h2>متاجر موقوفة</h2>'+off.map(s=>box(who(s)+debt(s)+`<button onclick="reviewShop(${s.id},true)">إرجاع المتجر</button>`)).join(''):'')+
+  (data.gone.length?'<h2>عمولة على متاجر محذوفة</h2>'+data.gone.map(g=>box(`<b translate="no">${esc(g.shop_name)}</b> <bdi dir="ltr">${esc(g.shop_phone)}</bdi><br>${money(g.debt)}`)).join(''):'')+
+  `<form onsubmit="saveLimit(event)"><label>المتجر بيقيف لما عمولته تصل (بالجنيه)<input name="n" type="number" min="1" inputmode="numeric" value="${Number(data.debt_limit)}" required></label><button class="main">حفظ</button></form>`;
+}
+async function mkAdminRun(fn,args){const {error}=await sb.rpc(fn,args);if(error)return alert(arabicMk(error.message));openAdmin()}
+const reviewShop=(id,ok)=>mkAdminRun('admin_shop',{p_id:id,p_ok:ok});
+const shopPaid=(id,n)=>confirm('وصلتك كل العمولة الباقية على المتجر دا؟')&&mkAdminRun('admin_shop_paid',{p_id:id,p_amount:n});
+const closeMk=(id,hide)=>mkAdminRun('admin_market_report',{p_id:id,p_hide:hide});
+const saveLimit=e=>{e.preventDefault();mkAdminRun('admin_market_limit',{p_limit:Number(e.target.elements.n.value)})};
+// إشعارات السوق بتظهر مع باقي الإشعارات
+async function allNotes(){
+  const [a,b]=await Promise.all([sb.rpc('my_notifications'),sb.rpc('market_notes')]);
+  return {error:a.error,data:[...(a.data||[]),...(b.data||[])].sort((x,y)=>new Date(y.at)-new Date(x.at))};
 }
 
 fitBar();
